@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 708" width="1040" height="708" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">judwaa at a glance</title>
+  <desc id="d">One picture of you, kept in your own Notion, read by every AI app you connect. Three walls protect it: private stays private, nothing is saved without you, and it stays clean. Your Vault sits outside, connected to no app.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2B2B2B"/>
+    </marker>
+  </defs>
+
+  <!-- background, so the picture reads in light and dark mode -->
+  <rect x="0" y="0" width="1040" height="708" rx="18" fill="#FFFDF8" stroke="#E8E4DA"/>
+
+  <!-- twin cherries: judwaa means twins -->
+  <g transform="translate(958 18) scale(0.42)">
+    <path d="M70 8 C60 30 46 48 42 62" fill="none" stroke="#5B7A3A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 8 C80 30 94 48 98 62" fill="none" stroke="#5B7A3A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 8 C84 2 100 4 112 14 C98 22 82 20 70 8 Z" fill="#7FA65A"/>
+    <circle cx="42" cy="82" r="22" fill="#D2453F"/>
+    <circle cx="98" cy="82" r="22" fill="#D2453F"/>
+    <ellipse cx="35" cy="73" rx="6" ry="4" fill="#F3A6A0"/>
+    <ellipse cx="91" cy="73" rx="6" ry="4" fill="#F3A6A0"/>
+  </g>
+
+  <!-- every app knows you -->
+  <text x="202" y="52" font-size="20" font-weight="700" fill="#2B2B2B">Every app knows you</text>
+  <text x="202" y="76" font-size="16" fill="#5F5B53">Each one reads this picture before it helps you, so none of them starts from zero.</text>
+
+  <g font-size="15" fill="#2B2B2B" text-anchor="middle">
+    <rect x="202" y="96" width="190" height="52" rx="10" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="297" y="127">Claude</text>
+    <rect x="410" y="96" width="190" height="52" rx="10" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="505" y="127">ChatGPT</text>
+    <rect x="618" y="96" width="190" height="52" rx="10" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="713" y="127">Coding agents</text>
+    <rect x="826" y="96" width="190" height="52" rx="10" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="921" y="118">Any AI app that</text>
+    <text x="921" y="137">connects to Notion</text>
+  </g>
+
+  <g fill="none" stroke="#2B2B2B" stroke-width="1.5" marker-end="url(#head)">
+    <path d="M297 148 C297 178 450 172 450 202"/>
+    <path d="M505 148 C505 178 560 172 560 202"/>
+    <path d="M713 148 C713 178 660 172 660 202"/>
+    <path d="M921 148 C921 178 770 172 770 202"/>
+  </g>
+
+  <!-- the hub: one picture of you -->
+  <rect x="378" y="204" width="462" height="320" rx="14" fill="#F3F2EE" stroke="#DDD9CF"/>
+  <text x="392" y="236" font-size="19" font-weight="700" fill="#2B2B2B">One picture of you</text>
+
+  <g font-size="15" fill="#2B2B2B">
+    <rect x="392" y="252" width="434" height="44" rx="10" fill="#D6E4FA"/>
+    <text x="408" y="280"><tspan font-weight="700">Core</tspan> · who you are and how you like to work</text>
+    <rect x="392" y="304" width="434" height="44" rx="10" fill="#D6E4FA"/>
+    <text x="408" y="332"><tspan font-weight="700">Work</tspan> · projects, decisions, people you work with</text>
+    <rect x="392" y="356" width="434" height="44" rx="10" fill="#D6E4FA"/>
+    <text x="408" y="384"><tspan font-weight="700">Personal</tspan> · plans, interests, what you care about</text>
+    <rect x="392" y="416" width="434" height="44" rx="10" fill="#FCEFB4"/>
+    <text x="408" y="444"><tspan font-weight="700">Inbox</tspan> · each suggested change waits for your OK</text>
+  </g>
+  <g font-size="14" fill="#5F5B53">
+    <text x="392" y="486">Lives in your own Notion: read, edit or delete any of it.</text>
+    <text x="392" y="506">judwaa has no server of its own.</text>
+  </g>
+
+  <!-- wall: private stays private -->
+  <rect x="202" y="204" width="160" height="320" rx="4" fill="#E4E1D9"/>
+  <g fill="#2B2B2B">
+    <text x="216" y="236" font-size="17" font-weight="700">Private stays</text>
+    <text x="216" y="258" font-size="17" font-weight="700">private</text>
+    <g font-size="14">
+      <text x="216" y="288">Passwords, ID</text>
+      <text x="216" y="308">numbers, health,</text>
+      <text x="216" y="328">money and other</text>
+      <text x="216" y="348">people's private</text>
+      <text x="216" y="368">details are never</text>
+      <text x="216" y="388">saved here. Truly</text>
+      <text x="216" y="408">private things go</text>
+      <text x="216" y="428">in your Vault.</text>
+    </g>
+  </g>
+
+  <!-- wall: nothing saved without you -->
+  <rect x="856" y="204" width="160" height="320" rx="4" fill="#E4E1D9"/>
+  <g fill="#2B2B2B">
+    <text x="870" y="236" font-size="17" font-weight="700">Nothing saved</text>
+    <text x="870" y="258" font-size="17" font-weight="700">without you</text>
+    <g font-size="14">
+      <text x="870" y="288">Apps only suggest</text>
+      <text x="870" y="308">changes. Each one</text>
+      <text x="870" y="328">waits in your</text>
+      <text x="870" y="348">Inbox until you</text>
+      <text x="870" y="368">approve it.</text>
+    </g>
+  </g>
+
+  <!-- wall: it stays clean -->
+  <rect x="202" y="540" width="814" height="92" rx="4" fill="#E4E1D9"/>
+  <g fill="#2B2B2B">
+    <text x="218" y="566" font-size="17" font-weight="700">It stays clean</text>
+    <g font-size="14">
+      <text x="218" y="590">Repeats are merged, clashes come to you to decide, and things with an end date are archived</text>
+      <text x="218" y="612">when they expire. A weekly check asks what has changed. Anything you reject never comes back.</text>
+    </g>
+  </g>
+
+  <!-- the Vault, outside every wall -->
+  <g transform="translate(70 204) scale(0.55)">
+    <path d="M38 52 V34 C38 20 48 12 60 12 C72 12 82 20 82 34 V52" fill="none" stroke="#444444" stroke-width="8" stroke-linecap="round"/>
+    <rect x="22" y="50" width="76" height="54" rx="10" fill="#E89BB0"/>
+    <circle cx="60" cy="72" r="7" fill="#444444"/>
+    <rect x="57" y="74" width="6" height="16" rx="3" fill="#444444"/>
+  </g>
+  <rect x="24" y="279" width="160" height="170" rx="10" fill="#F8D3DE"/>
+  <g fill="#2B2B2B">
+    <text x="37" y="311" font-size="17" font-weight="700">Your Vault</text>
+    <g font-size="14">
+      <text x="37" y="335">A separate Notion</text>
+      <text x="37" y="354">space for your</text>
+      <text x="37" y="373">most private</text>
+      <text x="37" y="392">things. No AI app</text>
+      <text x="37" y="411">is ever connected</text>
+      <text x="37" y="430">to it.</text>
+    </g>
+  </g>
+
+  <!-- honest note -->
+  <g font-size="14" font-style="italic" fill="#5F5B53">
+    <text x="202" y="664">Honest note: the Vault is the one wall no app can cross, because no app is ever connected to it.</text>
+    <text x="202" y="684">The other walls are rules every app reads before it starts, and you can see everything that gets saved in Notion.</text>
+  </g>
+</svg>

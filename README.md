@@ -6,28 +6,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 
 ## How it works
 
-```mermaid
-flowchart LR
-    you(("You"))
-    setup["Setup app<br/>Claude or ChatGPT"]
-    others["Your other AI apps<br/>read-only"]
-
-    subgraph J["judwaa, in your Notion"]
-        context["Your context<br/>Core · Work · Personal<br/>plus Start Here and the rules"]
-        inbox["Inboxes<br/>proposed changes"]
-    end
-
-    vault[("Vault<br/>separate workspace<br/>no app connected")]
-
-    others -->|read before every task| context
-    setup -->|read before every task| context
-    setup -->|propose what it learns| inbox
-    you -->|approve or reject| inbox
-    setup -->|file what you approved| context
-    setup -->|weekly check-in| you
-    others -.->|tell you what is new| you
-    you -.->|kept by hand only| vault
-```
+![judwaa at a glance: one picture of you, kept in your own Notion and read by every AI app you connect. Three walls protect it: private stays private, nothing is saved without you, and it stays clean. Your Vault sits outside, connected to no app.](assets/judwaa-at-a-glance.svg)
 
 - **One Notion workspace holds your context**, in three sections: **Core** (who you are and how agents should work with you), **Work** and **Personal**.
 - **Every connected assistant reads it** before helping you, so you stop re-explaining yourself.
