@@ -68,6 +68,8 @@ Each app gets its own long random key. One way: open your browser's developer co
 
 If you prefer the command line: copy `wrangler.toml.example` to `wrangler.toml`, fill it in, run `npx wrangler deploy`, then `npx wrangler secret put NOTION_TOKEN` and `npx wrangler secret put APP_KEYS`.
 
+To fill the "What each app sees right now" box straight away, open `https://judwaa-gatekeeper.<your-subdomain>.workers.dev/refresh/<your setup app's key>`. It rebuilds the box and tells you what went wrong if it can't. Only the key of the app whose Role is Setup app works there.
+
 ### 6. Connect each app
 
 Each app's address is `https://judwaa-gatekeeper.<your-subdomain>.workers.dev/mcp/<that app's key>`.

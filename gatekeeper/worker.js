@@ -51,11 +51,15 @@ export default {
         if (String(env.AUTO_FILE || "").toLowerCase() === "on") {
           try {
             await autoFile(env);
-          } catch {}
+          } catch (err) {
+            console.error("judwaa: filing failed:", err && err.message);
+          }
         }
         try {
           await refreshAccessView(env);
-        } catch {}
+        } catch (err) {
+          console.error("judwaa: access view failed:", err && err.message);
+        }
       })(),
     );
   },
@@ -70,6 +74,7 @@ export async function handleRequest(request, env) {
   if (parts.length === 0) {
     return new Response("judwaa gatekeeper is running.\n", { headers: { "content-type": "text/plain" } });
   }
+  if (parts[0] === "refresh" && parts.length === 2) return refreshNow(parts[1], env);
   if (parts[0] !== "mcp" || parts.length > 2) return notFound();
 
   const key = parts[1] || bearer(request);
@@ -97,6 +102,23 @@ export async function handleRequest(request, env) {
   }
   if (replies.length === 0) return new Response(null, { status: 202 });
   return json(Array.isArray(body) ? replies : replies[0]);
+}
+
+// Open /refresh/<the setup app's key> in a browser to rebuild the Access page box now
+// and see any error, instead of waiting for the next scheduled run.
+async function refreshNow(key, env) {
+  const appName = appForKey(key, env);
+  if (!appName) return notFound();
+  const policy = await policyFor({ env, appName, policy: null });
+  if (!policy.isSetupApp) return notFound();
+  const say = (text, status = 200) => new Response(text + "\n", { status, headers: { "content-type": "text/plain" } });
+  try {
+    if (!config(env).access_page) return say('JUDWAA_CONFIG has no "access_page" yet. Add the judwaa · Access page ID to it.', 400);
+    const changed = await refreshAccessView(env);
+    return say(changed ? "Done: the box on judwaa · Access was rebuilt." : "Nothing changed since the last rebuild.");
+  } catch (err) {
+    return say(`Couldn't rebuild the box: ${(err && err.message) || "unknown error"}`, 500);
+  }
 }
 
 function bearer(request) {

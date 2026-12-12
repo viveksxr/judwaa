@@ -386,3 +386,11 @@ test("the access view lists what each app sees, and doesn't rewrite when nothing
   const box2 = blocks["access-page"].filter((b) => b.type === "callout");
   assert.equal(box2.length, 1, "the same box is reused");
 });
+
+test("/refresh/<setup app key> rebuilds the box; other keys get 404", async () => {
+  const ok = await worker.fetch(new Request("https://gk.example/refresh/claude-key-0123456789abcdef"), env);
+  assert.equal(ok.status, 200);
+  assert.match(await ok.text(), /rebuilt/);
+  const no = await worker.fetch(new Request("https://gk.example/refresh/chatgpt-key-0123456789abcdef"), env);
+  assert.equal(no.status, 404);
+});
