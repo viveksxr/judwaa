@@ -25,8 +25,8 @@ Status: early, built for one person, and running on one live workspace. Tests: `
 
 First set up judwaa itself with the main guide (the Open setup), if you haven't. The gatekeeper builds on it. Then pick one of two ways:
 
-- **Let your setup app do it.** It does the Notion work for you and walks you through the rest. About 45 minutes.
-- **Do it yourself.** Follow the steps below. About an hour.
+- **Let your setup app do it.** It does the Notion work for you and walks you through the rest.
+- **Do it yourself.** Follow the steps below.
 
 Either way, a few things only you can do, because they involve passwords and keys that should never pass through a chat: making the gatekeeper's Notion connection, making the app keys, creating the Worker on Cloudflare, and connecting each app.
 
