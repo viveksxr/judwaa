@@ -16,7 +16,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 
 ## Two ways to run judwaa
 
-- **Simple (this guide).** Every assistant you connect can read all of your judwaa: Core, Work and Personal. No server, and about an hour to set up. Anything no assistant should see goes in your Vault.
+- **Simple (this guide).** Every assistant you connect can read all of your judwaa: Core, Work and Personal.
 - **Selective (early, being tested).** A small gatekeeper runs on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and sensitivity level you allow, and only the apps you choose can suggest changes. Code and steps are in [`gatekeeper/`](gatekeeper/README.md); it hasn't been tested against a live workspace yet.
 
 ## Before you start
