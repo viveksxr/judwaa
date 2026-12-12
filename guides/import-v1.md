@@ -4,8 +4,8 @@ Use this when the person gives you a memory export (from `prompts/export.md`) or
 
 ## Before you start
 
-- Find **judwaa · Core** and read Start Here (for Who sees what and how much work detail goes in Work) and the Agent Operating Guide.
-- Open each section's **Active** view and **To review** view once, and keep what's there in mind. Don't run a query per line: on Notion's free plan, every connected app shares one query allowance.
+- Find **judwaa · Core** and read Start Here (for how much work detail goes in Work), the **Who sees what** table and the Agent Operating Guide.
+- Open each section's **Active** view, and each Inbox's **To review** and **History** views, once, and keep what's there in mind. Don't run a query per line: on Notion's free plan, every connected app shares one query allowance.
 
 ## 1. Sort each line
 
