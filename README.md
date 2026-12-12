@@ -43,7 +43,7 @@ These tools are listed so you can find a better fit, not as endorsements. They c
 ## Two ways to run judwaa
 
 - **Open (this guide).** Every assistant you connect reads all of your judwaa: Core, Work and Personal. Nothing to host.
-- **Controlled (early).** Each assistant gets only the sections and items you allow, and only the apps you choose can suggest changes. The judwaa gatekeeper enforces this: a small server on your own free Cloudflare account, between your assistants and Notion. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md). You can set it up yourself, or paste one sentence into your setup app and let it walk you through.
+- **Controlled.** Each assistant gets only the sections and items you allow, and only the apps you choose can suggest changes. The judwaa gatekeeper enforces this: a small server on your own free Cloudflare account, between your assistants and Notion. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md). You can set it up yourself, or paste one sentence into your setup app and let it walk you through.
 
 ## Sections and who can see what
 
