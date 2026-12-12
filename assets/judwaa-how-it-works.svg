@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1140" width="1600" height="1140" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" role="img" aria-labelledby="t d">
 <title id="t">How judwaa works</title>
 <desc id="d">Your judwaa, kept in your own Notion, has three sections: Core, with Work and Personal. Claude, ChatGPT and any other AI app read it. Each week they suggest what they learned; suggestions wait in the Inbox, and only what you approve on the Review page updates your judwaa. Nothing is saved without your approval, private details are never saved, and a weekly check-in keeps it current.</desc>
 <defs><marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1l9 5-9 5" fill="none" stroke="#5B6573" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ahb" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1l9 5-9 5" fill="none" stroke="#3F6FB5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<rect width="1600" height="1140" fill="#F7F6F1"/>
+<rect width="1600" height="1200" fill="#F7F6F1"/>
 <rect x="112" y="116" width="600" height="600" rx="28" fill="#000" opacity="0.05"/><rect x="110" y="110" width="600" height="600" rx="28" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/><line x1="110" y1="215" x2="710" y2="215" stroke="#D7DBE1" stroke-width="2"/>
 <g transform="translate(154,141)"><g fill="none" stroke="#1E2A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="30" height="40" rx="4"/><path d="M2 10h7M2 18h7M2 26h7M2 34h7"/><circle cx="21" cy="17" r="5"/><path d="M13 32c0-5 4-8 8-8s8 3 8 8"/></g></g>
 <text x="214" y="180" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="44" font-weight="700" fill="#1E2A3B" text-anchor="start" >your judwaa</text>
@@ -39,10 +39,22 @@
 <text x="300" y="905" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="28" font-weight="600" fill="#2F5C9E" text-anchor="middle" >You approve</text>
 <g transform="translate(394.4921875,886)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
 <text x="300" y="945" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="28" font-weight="500" fill="#1E2A3B" text-anchor="middle" >on the Review page</text>
-<g transform="translate(105.4453125,1054)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="137.4453125" y="1072" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="500" fill="#5B6573" text-anchor="start" >Nothing saved without your approval</text>
-<g transform="translate(646.5390625,1054)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="678.5390625" y="1072" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="500" fill="#5B6573" text-anchor="start" >Private details never saved</text>
-<g transform="translate(1070.1640625,1054)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="1102.1640625" y="1072" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="500" fill="#5B6573" text-anchor="start" >Weekly check-in keeps it current</text>
+<rect x="112.0" y="1045" width="444.0" height="120" rx="22" fill="#000" opacity="0.05"/>
+<rect x="110.0" y="1040" width="444.0" height="120" rx="22" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/>
+<circle cx="160.0" cy="1100.0" r="24" fill="#E3F4EA"/>
+<g transform="translate(149.5,1091.0)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="200.0" y="1092" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="27" font-weight="600" fill="#1E2A3B" text-anchor="start" >You approve everything</text>
+<text x="200.0" y="1126" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="400" fill="#5B6573" text-anchor="start" >Nothing is saved without you</text>
+<rect x="580.0" y="1045" width="444.0" height="120" rx="22" fill="#000" opacity="0.05"/>
+<rect x="578.0" y="1040" width="444.0" height="120" rx="22" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/>
+<circle cx="628.0" cy="1100.0" r="24" fill="#E3F4EA"/>
+<g transform="translate(617.5,1091.0)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="668.0" y="1092" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="27" font-weight="600" fill="#1E2A3B" text-anchor="start" >Private stays private</text>
+<text x="668.0" y="1126" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="400" fill="#5B6573" text-anchor="start" >Sensitive details never saved</text>
+<rect x="1048.0" y="1045" width="444.0" height="120" rx="22" fill="#000" opacity="0.05"/>
+<rect x="1046.0" y="1040" width="444.0" height="120" rx="22" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/>
+<circle cx="1096.0" cy="1100.0" r="24" fill="#E3F4EA"/>
+<g transform="translate(1085.5,1091.0)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1136.0" y="1092" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="27" font-weight="600" fill="#1E2A3B" text-anchor="start" >Always up to date</text>
+<text x="1136.0" y="1126" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="22" font-weight="400" fill="#5B6573" text-anchor="start" >A short weekly check-in</text>
 </svg>
