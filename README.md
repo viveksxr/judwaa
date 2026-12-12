@@ -6,7 +6,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 
 ## How it works
 
-![judwaa at a glance: every AI app you connect reads one picture of you, kept in your own Notion. Nothing is saved without you, private details are never saved, it stays clean, and a weekly check-in keeps it up to date.](assets/judwaa-at-a-glance.svg)
+![judwaa at a glance: every AI app you connect reads one picture of you, kept in your own Notion. Nothing is saved without you, private details are never saved, it stays clean, and a weekly check-in keeps it up to date.](assets/judwaa-overview.svg)
 
 - **One Notion workspace holds your context**, in three sections: **Core** (who you are and how agents should work with you), **Work** and **Personal**.
 - **Every connected assistant reads it** before helping you, so you stop re-explaining yourself. You choose which sections each one may use by ticking boxes in a **Who sees what** table.
