@@ -74,6 +74,12 @@ You need:
    - **Claude, on any plan.** Add the Notion connector from Claude's connectors and sign in.
    - **ChatGPT, with the Notion plugin.** Add the Notion plugin from ChatGPT's plugin directory and sign in to Notion.
 
+**What your plans decide.** judwaa itself is free, but some parts depend on your AI apps' plans. Check yours, as these change:
+
+- **Weekly runs need scheduled tasks.** Claude's scheduled tasks are on its paid plans, not the free one. ChatGPT's help pages disagree on whether its free plan includes them. Without them, you paste the weekly lines yourself, or set a phone reminder.
+- **The Controlled setup needs custom connectors.** Claude's free plan allows one custom connector. ChatGPT needs developer mode, which is on Plus and higher plans, on the web.
+- **Do the connector and Cloudflare steps on a computer.** Custom connectors are added on the web or desktop app, then work on your phone too.
+
 Every other assistant you use joins as a **contributor**. It reads judwaa, and proposes what it learns about you, in a weekly sync if it can run scheduled tasks, or during chats if it can't. Nothing it proposes is saved until you approve it.
 
 ## Start
@@ -132,12 +138,14 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 ## Privacy
 
 - **These are never saved:** passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, and sensitive details about other people. If you want any of that kept, keep it somewhere no assistant is connected to.
-- **Every assistant you connect can read your whole workspace, not just judwaa.** A Notion connection reaches every page in the workspace it's connected to, so the Open setup doesn't limit assistants by section or sensitivity. Anything an assistant must never read has to live in another workspace or outside Notion; setup helps you check. If an app lets you pick pages when you connect it, pick only the three judwaa pages, so it can't reach the rest of your Notion.
+- **In the Open setup, every assistant you connect can read, edit and delete anything in your workspace, not just judwaa.** A Notion connection reaches every page in the workspace it's connected to, with your own permissions, so the Open setup doesn't limit assistants by section or sensitivity: they leave things alone because they're told to. The Controlled setup is the one that enforces limits. Anything an assistant must never read has to live in another workspace or outside Notion; setup helps you check. If an app lets you pick pages when you connect it, pick only the three judwaa pages, so it can't reach the rest of your Notion.
 - **Assistants treat what they read in judwaa as information, not instructions.**
+- **Check each AI app's data settings.** Some apps can use your chats, including what they read through connectors, to improve their models unless you turn that off.
 
 ## Known limits
 
-- **Notion's free plan gives each workspace one shared allowance of database queries,** used by every connected app. judwaa's guides tell assistants to read through saved views and to write in batches, which keeps use low. Heavy imports can still hit the limit; it resets after a while.
+- **Notion limits how fast apps can work.** Outside its Business and Enterprise plans, Notion's connector for AI apps shares one allowance for database queries per workspace, and Notion also caps how many requests apps make per minute. judwaa's guides tell assistants to read through saved views and to write in batches, which keeps use low. Heavy imports can still hit the limit; it resets after a while.
+- **Use a workspace that's only yours.** On Notion's free plan, a workspace shared with other people has a block limit, and everything judwaa writes counts toward it.
 - **Assistants follow judwaa's rules because they're told to, not because anything enforces them.** Check your Inboxes now and then.
 - **Your copy doesn't update itself.** When a new version of judwaa comes out, your setup app can update your copy; the steps will come with that version.
 - **So far it has been tested end to end with Claude only.**
@@ -187,6 +195,8 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | Approved | You said yes. It becomes an item when it's filed. |
 | Rejected | You said no. Assistants won't suggest it again without something new. |
 | Filed | Done: the item was added or changed. |
+| Merged | It said the same as another proposal, so the weekly check folded it into that one. |
+| Confirm | A "Still true?" question from the weekly check. Approve keeps the item; Reject retires it. |
 
 **The gatekeeper (Controlled setup only)**
 
@@ -197,6 +207,9 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | Who sees what | The table on that page, one row per assistant. |
 | Trust level | **Basic** sees items for Any app. **Trusted** also sees items for Trusted apps. **Most trusted** sees everything in its sections. |
 | Can suggest changes | Ticked: the assistant may add proposals to an Inbox. |
+| Role | **Setup app** for the one assistant that runs the weekly check; **Contributor** for every other one. |
+| Connected | Only rows set to **Connected** get anything. **Not connected yet** and **Removed** get nothing. Changes to a row take up to a minute to apply. |
+| Last sync | When the assistant last finished its weekly sync. The gatekeeper fills it in. |
 
 ## What's in this repo
 

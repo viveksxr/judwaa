@@ -77,7 +77,7 @@ After each export, give a short summary:
 
    Otherwise, create the item in the section's Items table from the Change text, with Status Active and Last confirmed today. Fill Related if the proposal names related items.
 3. **Update:** change only the fields the proposal names on the Target item, and set Last confirmed to today.
-4. **Retire:** set the Target's Status to Archived, or to Superseded with Superseded by set.
+4. **Retire:** set the Target's Status to Archived, or to Superseded with Superseded by set to the item named in the Change ("New superseded by: <item id>").
 5. **Link:** add the named items to each other's Related.
 6. Set each filed proposal's Status to Filed, Decided on to today, and Target to the item.
 7. Never file proposals that are Pending or Rejected.

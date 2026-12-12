@@ -74,7 +74,7 @@ When unsure, pick the narrower one.
    | Connected | Select | Connected, Not connected yet, Removed |
    | Notes | Text | |
 
-3. Add one row per app, with Connected set to Not connected yet. Your setup app gets Role Setup app; every other app gets Contributor. Tick only the sections each app needs. Tick Can suggest changes for every app that should hand over what it learns; leave it off for apps you trust least.
+3. Add one row per app, with Connected set to Not connected yet. An app gets nothing until its row says Connected, and a change to a row takes up to a minute to apply. Your setup app gets Role Setup app; every other app gets Contributor. Tick only the sections each app needs. Tick Can suggest changes for every app that should hand over what it learns; leave it off for apps you trust least.
 
 If you don't have a **judwaa · Review** page in judwaa · Core yet, make it too, as the structure spec describes (`spec/v1.md`, section 3): it's where you approve or reject everything, and the gatekeeper writes its weekly line there.
 
@@ -128,7 +128,7 @@ Then write the keys as JSON, with each app's name exactly as in Who sees what:
 1. In the Cloudflare dashboard, go to **Workers & Pages**, create a Worker from the "Hello World" starter, and name it `judwaa-gatekeeper`.
 2. Edit its code, replace everything with the contents of `gatekeeper/worker.js`, and deploy.
 3. In the Worker's settings, under **Variables and Secrets**, add:
-   - `NOTION_TOKEN` as a **secret**: the token from step 4
+   - `NOTION_TOKEN` as a **secret**: the token from step 4 (check it says Secret, not Text, before saving)
    - `APP_KEYS` as a **secret**: the JSON from step 6
    - `JUDWAA_CONFIG` as text: the JSON from step 5
    - `TIMEZONE` as text, for example `Asia/Kolkata`
@@ -160,7 +160,7 @@ I keep my context in a system called judwaa, reached through the "judwaa" connec
 
    If the app can suggest changes, add one line: "When I ask you to run the weekly judwaa sync, call sync_steps on the judwaa connector and follow them." if it can run scheduled tasks, or "When you learn something lasting about me, suggest it with suggest_change and tell me." if it can't. For a syncing app, schedule a weekly task in it, the day before your weekly check: `Run the weekly judwaa sync: call sync_steps on the judwaa connector and follow them.` The steps come from the gatekeeper itself, so the app doesn't need to open any web page.
 
-4. Test it (step 10), then set its row's Connected to Connected.
+4. Set its row's Connected to Connected, then test it (step 10).
 
 Do your setup app last, with this standing instruction instead. Through the gatekeeper it also gets the tools for the weekly check: reading the Inboxes, merging proposals that say the same thing, seeing which apps ran their sync, filing what you approved, confirming, archiving or retiring items, and saving the check-in. It never approves or rejects anything: you do that in Notion.
 
@@ -172,7 +172,7 @@ If an app can't connect to a custom server, it can't read judwaa in the Controll
 
 #### 9. Cut what's left
 
-In Notion, under **Settings > Connections**, disconnect everything that reaches this workspace except "judwaa gatekeeper". On **judwaa · Setup progress**, add a line "Controlled setup since" with today's date.
+In Notion, under **Settings > Connections**, disconnect everything that reaches this workspace except "judwaa gatekeeper". On **judwaa · Setup progress**, add the "Controlled setup" checklist from the structure spec (`spec/v1.md`, section 6), with "Controlled setup since" and today's date, and tick what you've done.
 
 #### 10. Test it
 

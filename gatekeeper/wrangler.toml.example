@@ -6,7 +6,7 @@ compatibility_date = "2026-12-01"
 [vars]
 TIMEZONE = "Asia/Kolkata"
 AUTO_FILE = "on"
-# Data source IDs from your own Notion (step 3 of gatekeeper/README.md).
+# Data source IDs from your own Notion (step 5 of gatekeeper/README.md).
 JUDWAA_CONFIG = '''
 {
   "items":   { "core": "CORE_ITEMS_ID", "work": "WORK_ITEMS_ID", "personal": "PERSONAL_ITEMS_ID" },

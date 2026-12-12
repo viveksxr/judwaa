@@ -80,8 +80,8 @@ For each app except you:
 
    If it can suggest changes, add the sync line from the gatekeeper steps (step 8): the weekly sync line if it can run scheduled tasks, plus the sync as a scheduled task for the day before the weekly check, or the "during chats" line if it can't. Through the gatekeeper it ends each sync with `finish_sync`, which fills in its Last sync date.
 
-4. In a new chat in that app, they ask it to run `my_access`, then ask about something its row doesn't allow. It should list exactly its row and not know the other thing.
-5. Set its row's Connected to Connected. **WAIT** before the next app.
+4. Set its row's Connected to Connected: until then the gatekeeper gives it nothing. Changes to a row take up to a minute.
+5. In a new chat in that app, they ask it to run `my_access`, then ask about something its row doesn't allow. It should list exactly its row and not know the other thing. **WAIT** before the next app.
 
 If an app can't connect to a custom server, it can't read judwaa in the Controlled setup. Set its row to Removed and tell the person.
 
