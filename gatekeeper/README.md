@@ -45,7 +45,7 @@ It checks your labels with you, builds the Access page, updates Start Here and t
 
 ### Do it yourself
 
-You need your judwaa in Notion, a free Cloudflare account, and about an hour.
+You need your judwaa in Notion and a free Cloudflare account.
 
 #### 1. Check the labels
 

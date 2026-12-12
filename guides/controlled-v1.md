@@ -23,7 +23,7 @@ Fetch these when their step comes up:
 1. Check you can reach **judwaa · Core** in Notion with tools that can create pages and tables. If you can't, stop and tell the person this guide needs their setup app with its Notion connection.
 2. Explain, in a few lines:
    - Today every connected app reads everything in their Notion workspace. Afterwards, each app gets only the sections and items they allow, and no app connects to Notion directly, you included.
-   - They'll need a free Cloudflare account and about 45 minutes, mostly copying and pasting.
+   - They'll need a free Cloudflare account. Most of it is copying and pasting.
    - The labels on their items start to matter: "Who can see it" decides which apps get each item.
 3. Ask whether to go ahead. **WAIT.**
 

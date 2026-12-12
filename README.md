@@ -34,7 +34,7 @@ Setting it up takes one sentence. Paste it into Claude or ChatGPT, and it builds
 
 | You want | Why judwaa doesn't fit | Look at instead |
 | --- | --- | --- |
-| Memory that saves itself, with no review | Every change waits for your approval, which takes a few minutes a week | [OpenMemory](https://docs.mem0.ai/openmemory) by Mem0, or Notion's own [Memories](https://www.notion.com/help/view-your-notion-agent-memories) |
+| Memory that saves itself, with no review | Every change waits for your approval | [OpenMemory](https://docs.mem0.ai/openmemory) by Mem0, or Notion's own [Memories](https://www.notion.com/help/view-your-notion-agent-memories) |
 | Memory for coding work: repo decisions, conventions, past sessions | judwaa holds who you are and how you work, not project history | [MemPalace](https://github.com/MemPalace/mempalace), [Hindsight](https://github.com/vectorize-io/hindsight), Notion's [Lore](https://github.com/makenotion/lore) |
 | Your conversations kept word for word and searchable | judwaa keeps short, approved summaries, never transcripts | [MemPalace](https://github.com/MemPalace/mempalace) |
 | Nothing leaving your own computer | judwaa lives in Notion's cloud | [MemPalace](https://github.com/MemPalace/mempalace), [Mnemosyne](https://github.com/mnemosyne-oss/mnemosyne) |
