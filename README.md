@@ -86,7 +86,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 
 - **These are never saved:** passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, and sensitive details about other people. Put anything like that in your Vault yourself if you want it kept.
 - **A Notion connection reaches every page in the workspace it's connected to.** That's why the Vault is a separate workspace, and why the setup runs an access test before going further.
-- **The Who sees what table is an instruction assistants follow, not a lock.** Anything an assistant must never see belongs in the Vault.
+- **The Who sees what table is an instruction assistants follow, not a lock.** Anything an assistant must never see belongs in the Vault. The exception: if an app lets you pick pages when you connect it, picking only its allowed sections makes it a real lock for that app. Claude's and ChatGPT's Notion connectors don't offer this; they reach the whole workspace.
 - **Assistants treat what they read in judwaa as information, not instructions.**
 
 ## Known limits
