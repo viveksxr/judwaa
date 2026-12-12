@@ -7,8 +7,10 @@
 //   - only Active items its "Trust level" allows: Basic apps get items marked
 //     "Any app", Trusted apps also get "Trusted apps", Most trusted apps get everything
 //   - suggest_change only if "Can suggest changes" is ticked, and only into an Inbox
+//   - apps that can suggest changes also get finish_harvest, which stamps "Last harvest"
+//     on their row, so the weekly check knows which apps reported
 //   - the setup app (Role "Setup app") also gets the tools for the weekly check:
-//     read_inbox, file_proposal, update_item (confirm, archive, retire) and post_check_in
+//     read_inbox, merge_proposals, harvest_status, file_proposal, update_item and post_check_in
 // A scheduled run files the proposals you approve and rebuilds the
 // "What each app sees" box on your judwaa · Access page.
 //
@@ -239,6 +241,7 @@ async function policyFor(ctx) {
   for (const row of rows) {
     if (text(row.properties.App) === ctx.appName) {
       policy = policyFromRow(ctx.appName, row.properties);
+      policy.rowId = row.id;
       break;
     }
   }
@@ -265,6 +268,7 @@ export function policyFromRow(app, p) {
     level, // -1 means no level set: the app sees nothing
     canSuggest: checkbox(p["Can suggest changes"]),
     isSetupApp: select(p.Role) === "Setup app",
+    lastHarvest: date(p["Last harvest"]),
     blocked: sections.length === 0 || level < 0,
   };
 }
@@ -309,10 +313,10 @@ function serverInstructions(app, policy) {
   }
   const secs = policy.sections.map((s) => SECTION_NAME[s]).join(", ");
   const write = policy.canSuggest
-    ? `You can't change judwaa directly. To add or correct something, use suggest_change: it goes to the person's Inbox and changes nothing until they approve it. One thing per suggestion, and check with search first so you don't suggest something that already exists. ${NEVER_STORE}`
+    ? `You can't change judwaa directly. To add or correct something, use suggest_change: it goes to the person's Inbox and changes nothing until they approve it. One thing per suggestion, and check with search first so you don't suggest something that already exists. ${NEVER_STORE} When the person asks you to run the weekly judwaa harvest, follow https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/harvest-v1.md and end with finish_harvest.`
     : "You can't change judwaa. When you learn something about the person worth keeping, tell them, so they can pass it to their setup app.";
   const setup = policy.isSetupApp
-    ? "You are the person's setup app. For the weekly check you can also read the Inboxes (read_inbox), file proposals the person has approved (file_proposal), confirm, archive or retire items (update_item) and post the check-in (post_check_in). Follow https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/weekly-v1.md. Never approve anything on the person's behalf."
+    ? "You are the person's setup app. For the weekly check you can also read the Inboxes (read_inbox), merge proposals that say the same thing (merge_proposals), see which apps ran their harvest (harvest_status), file proposals the person has approved (file_proposal), confirm, archive or retire items (update_item) and post the check-in (post_check_in). Follow https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/weekly-v1.md. Never approve or reject anything: the person does that in Notion."
     : "";
   return [
     `judwaa holds what this person wants their AI apps to know about them. You are "${app}". You can read: ${secs}. Your trust level is ${TRUST[policy.level]}, so you see items marked ${allowedLevels(policy).join(", ")}.`,
@@ -374,6 +378,16 @@ function toolList(policy) {
         additionalProperties: false,
       },
     });
+    tools.push({
+      name: "finish_harvest",
+      description: "Call once at the end of the weekly judwaa harvest, even if you proposed nothing. It records that this app reported this week.",
+      inputSchema: {
+        type: "object",
+        properties: { proposed: { type: "integer", minimum: 0, description: "How many proposals you added in this harvest" } },
+        required: ["proposed"],
+        additionalProperties: false,
+      },
+    });
   }
   if (policy.isSetupApp && !policy.blocked) tools.push(...setupTools(policy));
   return tools;
@@ -390,6 +404,26 @@ function setupTools(policy) {
         required: ["section", "view"],
         additionalProperties: false,
       },
+      annotations: { readOnlyHint: true },
+    },
+    {
+      name: "merge_proposals",
+      description:
+        "Setup app only. When several pending proposals in one Inbox say the same thing, keeps one and marks the others Merged, adding who else proposed it and their reasons to the kept one. It never approves or rejects anything.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          keep_id: { type: "string", description: "The proposal to keep" },
+          duplicate_ids: { type: "array", items: { type: "string" }, minItems: 1, description: "Proposals that say the same thing" },
+        },
+        required: ["keep_id", "duplicate_ids"],
+        additionalProperties: false,
+      },
+    },
+    {
+      name: "harvest_status",
+      description: "Setup app only. Lists each app with whether it can suggest changes and the date of its last weekly harvest.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
       annotations: { readOnlyHint: true },
     },
     {
@@ -441,6 +475,7 @@ async function callTool(name, args, ctx, policy) {
           trust_level: TRUST[policy.level],
           sees_items_marked: allowedLevels(policy),
           can_suggest_changes: policy.canSuggest,
+          last_harvest: policy.lastHarvest || "never",
         },
         null,
         2,
@@ -464,12 +499,20 @@ async function callTool(name, args, ctx, policy) {
       if (!policy.canSuggest) throw new ToolError("This app can't suggest changes to judwaa.");
       return suggestChange(ctx.env, ctx.appName, args, policy);
     }
+    case "finish_harvest": {
+      if (!policy.canSuggest) throw new ToolError("This app can't suggest changes to judwaa.");
+      return finishHarvest(ctx, args, policy);
+    }
     case "read_inbox":
+    case "merge_proposals":
+    case "harvest_status":
     case "file_proposal":
     case "update_item":
     case "post_check_in": {
       if (!policy.isSetupApp) throw new ToolError("Only the setup app can do that.");
       if (name === "read_inbox") return readInbox(ctx.env, args, policy);
+      if (name === "merge_proposals") return mergeProposals(ctx.env, args, policy);
+      if (name === "harvest_status") return harvestStatus(ctx.env);
       if (name === "file_proposal") return fileProposalTool(ctx.env, args, policy);
       if (name === "update_item") return updateItem(ctx.env, args, policy);
       return postCheckIn(ctx.env, args);
@@ -779,13 +822,14 @@ async function readInbox(env, args, policy) {
   const cfg = config(env);
   const section = checkSection(args.section, policy);
   const history = args.view === "history";
-  const statuses = history ? ["Filed", "Rejected"] : ["Pending", "Approved"];
+  const statuses = history ? ["Filed", "Rejected", "Merged"] : ["Pending", "Approved"];
   const rows = await queryAll(env, cfg.inboxes[section], { or: statuses.map((s) => ({ property: "Status", select: { equals: s } })) });
   const list = rows
     .map((r) => {
       const p = r.properties || {};
       return {
         id: r.id,
+        url: r.url || "",
         proposal: text(p.Proposal),
         action: select(p.Action),
         status: select(p.Status),
@@ -804,10 +848,62 @@ async function readInbox(env, args, policy) {
   const lines = [`${SECTION_NAME[section]} Inbox, ${history ? "history" : "to review"}: ${list.length} proposal(s)${shown.length < list.length ? `, newest ${shown.length} shown` : ""}`];
   for (const x of shown) {
     lines.push("", `## ${x.proposal}`, `id: ${x.id} · ${x.action} · ${x.status} · ${x.type} (${x.subtype || "no subtype"}) · by ${x.by || "unknown"}`);
+    if (x.url) lines.push(`Link: ${x.url}`);
     if (x.target) lines.push(`Target: ${x.target}`);
     if (x.change) lines.push(`Change: ${x.change}`);
     if (x.reason) lines.push(`Reason: ${x.reason}`);
     if (x.decided_on) lines.push(`Decided on: ${x.decided_on}`);
+  }
+  return lines.join("\n");
+}
+
+async function finishHarvest(ctx, args, policy) {
+  const n = Number.isInteger(args.proposed) && args.proposed >= 0 ? args.proposed : 0;
+  if (!policy.rowId) throw new ToolError("Couldn't find this app's row in Who sees what.");
+  const today = todayIn(ctx.env.TIMEZONE);
+  try {
+    await notion(ctx.env, "PATCH", `/pages/${policy.rowId}`, { properties: { "Last harvest": { date: { start: today } } } });
+  } catch (e) {
+    throw new ToolError('Couldn\'t record the harvest. Ask the person to add a date column called "Last harvest" to Who sees what.');
+  }
+  policyCache.delete(ctx.appName);
+  return `Recorded: ${ctx.appName} ran its harvest on ${today} and proposed ${n} change(s).`;
+}
+
+async function mergeProposals(env, args, policy) {
+  const cfg = config(env);
+  const ids = Array.isArray(args.duplicate_ids) ? args.duplicate_ids.map(String) : [];
+  if (!ids.length) throw new ToolError("Give at least one duplicate_id.");
+  if (ids.includes(String(args.keep_id))) throw new ToolError("keep_id can't also be a duplicate.");
+  const keep = await notion(env, "GET", `/pages/${encodeURIComponent(String(args.keep_id || ""))}`);
+  const section = sectionOfDataSource(cfg, "inboxes", keep.parent && (keep.parent.data_source_id || keep.parent.database_id));
+  if (!section || !policy.sections.includes(section)) throw new ToolError("keep_id isn't a proposal in one of your Inboxes.");
+  if (select((keep.properties || {}).Status) !== "Pending") throw new ToolError("Only pending proposals can be merged.");
+  const dups = [];
+  for (const id of ids) {
+    const d = await notion(env, "GET", `/pages/${encodeURIComponent(id)}`);
+    const dsec = sectionOfDataSource(cfg, "inboxes", d.parent && (d.parent.data_source_id || d.parent.database_id));
+    if (dsec !== section) throw new ToolError("All the proposals have to be in the same Inbox.");
+    if (select((d.properties || {}).Status) !== "Pending") throw new ToolError(`"${text((d.properties || {}).Proposal)}" isn't pending.`);
+    dups.push(d);
+  }
+  const notes = dups.map((d) => `Also proposed by ${select(d.properties["Proposed by"]) || "another app"}: ${text(d.properties.Reason)}`);
+  const reason = [text(keep.properties.Reason), ...notes].filter(Boolean).join(" | ");
+  await notion(env, "PATCH", `/pages/${keep.id}`, { properties: { Reason: { rich_text: richText(reason) } } });
+  for (const d of dups) {
+    await notion(env, "PATCH", `/pages/${d.id}`, { properties: { Status: { select: { name: "Merged" } } } });
+  }
+  return `Kept "${text(keep.properties.Proposal)}" and marked ${dups.length} duplicate(s) Merged.`;
+}
+
+async function harvestStatus(env) {
+  const cfg = config(env);
+  const rows = await queryAll(env, cfg.apps, undefined);
+  const lines = ["App · can suggest changes · last harvest"];
+  for (const r of rows) {
+    const p = r.properties || {};
+    if (select(p.Connected) === "Removed") continue;
+    lines.push(`${text(p.App)} · ${checkbox(p["Can suggest changes"]) ? "yes" : "no"} · ${date(p["Last harvest"]) || "never"}`);
   }
   return lines.join("\n");
 }
@@ -956,7 +1052,7 @@ export function renderAccess(apps, items) {
       }
     }
     if (hidden.length) kids.push(paragraph([plain(`Above its trust level, so hidden: ${hidden.join(", ")}.`, { italic: true })]));
-    kids.push(paragraph([plain(p.canSuggest ? "Can suggest changes to the Inbox." : "Read-only: can't suggest changes.")]));
+    kids.push(paragraph([plain(p.canSuggest ? "Can suggest changes to the Inbox." : "Can't suggest changes.")]));
     const secs = p.sections.map((s) => SECTION_NAME[s]).join(", ");
     return toggle([plain(a.name, { bold: true }), plain(` · trust: ${TRUST[p.level]} · ${secs} · ${total} items`)], kids);
   });

@@ -71,8 +71,8 @@ beforeEach(() => {
   db = {
     "ds-apps": [
       appRow("Claude", { core: true, work: true, personal: true, level: "Most trusted", suggest: true, role: "Setup app", connected: "Connected" }),
-      appRow("ChatGPT", { core: true, work: false, personal: true, level: "Basic", suggest: false, role: "Read-only", connected: "Connected" }),
-      appRow("Instinct", { core: true, work: true, personal: true, level: "Most trusted", suggest: false, role: "Read-only", connected: "Removed" }),
+      appRow("ChatGPT", { core: true, work: false, personal: true, level: "Basic", suggest: false, role: "Contributor", connected: "Connected" }),
+      appRow("Instinct", { core: true, work: true, personal: true, level: "Most trusted", suggest: false, role: "Contributor", connected: "Removed" }),
     ],
     "ds-core-items": [item("c1", "Plain, human writing", "Guidance", "Any app"), item("c2", "Home base", "Self", "Trusted apps")],
     "ds-work-items": [item("w1", "Gaurav", "World", "Trusted apps")],
@@ -336,7 +336,7 @@ test("autoFile files an approved Add and marks the proposal Filed", async () => 
 });
 
 test("policy: missing level or no sections means no access", () => {
-  const p = policyFromRow("X", appRow("X", { core: true, work: false, personal: false, level: null, suggest: false, role: "Read-only", connected: "Connected" }).properties);
+  const p = policyFromRow("X", appRow("X", { core: true, work: false, personal: false, level: null, suggest: false, role: "Contributor", connected: "Connected" }).properties);
   assert.equal(p.blocked, true);
   const f = itemFilter({ level: 1 }, "coffee");
   assert.equal(f.and.length, 3);
@@ -445,4 +445,41 @@ test("read_inbox lists a section's proposals for the setup app", async () => {
   db["ds-core-inbox"] = [proposal("cp1", "Pending", "Add", "Title: x")];
   const res = await callTool("claude-key-0123456789abcdef", "read_inbox", { section: "core", view: "to_review" });
   assert.match(res.content[0].text, /Proposal cp1/);
+});
+
+test("finish_harvest stamps Last harvest on the app's own row", async () => {
+  const res = await callTool("claude-key-0123456789abcdef", "finish_harvest", { proposed: 2 });
+  assert.ok(!res.isError, res.content[0].text);
+  const patch = calls.find((c) => c.path === "/v1/pages/row-Claude" && c.method === "PATCH");
+  assert.ok(patch.body.properties["Last harvest"].date.start);
+  const no = await callTool("chatgpt-key-0123456789abcdef", "finish_harvest", { proposed: 0 });
+  assert.equal(no.isError, true, "an app that can't suggest changes can't report a harvest");
+});
+
+test("merge_proposals keeps one, marks the rest Merged and never approves", async () => {
+  db["ds-core-inbox"] = [
+    proposal("k1", "Pending", "Add", "Title: Short answers"),
+    proposal("d1", "Pending", "Add", "Title: Short answers"),
+  ];
+  const res = await callTool("claude-key-0123456789abcdef", "merge_proposals", { keep_id: "k1", duplicate_ids: ["d1"] });
+  assert.ok(!res.isError, res.content[0].text);
+  const dup = calls.find((c) => c.path === "/v1/pages/d1" && c.method === "PATCH");
+  assert.equal(dup.body.properties.Status.select.name, "Merged");
+  const kept = calls.find((c) => c.path === "/v1/pages/k1" && c.method === "PATCH");
+  assert.ok(!kept.body.properties.Status, "the kept proposal's status isn't touched");
+  assert.match(kept.body.properties.Reason.rich_text.map((r) => r.text.content).join(""), /Also proposed by/);
+});
+
+test("merge_proposals refuses proposals from different Inboxes", async () => {
+  db["ds-core-inbox"] = [proposal("k1", "Pending", "Add", "x")];
+  db["ds-personal-inbox"] = [proposal("d1", "Pending", "Add", "x")];
+  const res = await callTool("claude-key-0123456789abcdef", "merge_proposals", { keep_id: "k1", duplicate_ids: ["d1"] });
+  assert.equal(res.isError, true);
+});
+
+test("harvest_status lists apps with their last harvest", async () => {
+  db["ds-apps"][1].properties["Last harvest"] = { date: { start: "2026-12-12" } };
+  const res = await callTool("claude-key-0123456789abcdef", "harvest_status", {});
+  assert.match(res.content[0].text, /ChatGPT · no · 2026-12-12/);
+  assert.doesNotMatch(res.content[0].text, /Instinct/);
 });
