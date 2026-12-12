@@ -17,7 +17,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 ## Two ways to run judwaa
 
 - **Simple (this guide).** Every assistant you connect can read all of your judwaa: Core, Work and Personal. No server, and about an hour to set up. Anything no assistant should see goes in your Vault.
-- **Selective (being built).** A small gatekeeper runs on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and sensitivity level you allow, and only your setup app can suggest changes. The steps will be added here once it's ready.
+- **Selective (early, being tested).** A small gatekeeper runs on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and sensitivity level you allow, and only the apps you choose can suggest changes. Code and steps are in [`gatekeeper/`](gatekeeper/README.md); it hasn't been tested against a live workspace yet.
 
 ## Before you start
 
@@ -111,6 +111,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | `guides/weekly-v1.md` | Your setup app | The weekly check |
 | `prompts/standing-instruction.md` | You | The instruction to paste into each assistant's settings |
 | `prompts/export.md` | You | The prompt that gets an assistant to list what it knows about you |
+| `gatekeeper/` | Cloudflare | The selective option: the gatekeeper's code, tests and setup steps |
 
 The guides are versioned. The one-liners point to `v1`, so a later change to the repo never silently changes what an existing setup follows.
 

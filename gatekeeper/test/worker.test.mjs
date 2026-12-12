@@ -1,0 +1,308 @@
+// Run with: node --test gatekeeper/test
+import { test, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import worker, { parseChange, autoFile, _clearPolicyCache, itemFilter, policyFromRow } from "../worker.js";
+
+const IDS = {
+  items: { core: "ds-core-items", work: "ds-work-items", personal: "ds-personal-items" },
+  inboxes: { core: "ds-core-inbox", work: "ds-work-inbox", personal: "ds-personal-inbox" },
+  apps: "ds-apps",
+};
+const KEYS = {
+  "claude-key-0123456789abcdef": "Claude",
+  "chatgpt-key-0123456789abcdef": "ChatGPT",
+  "instinct-key-0123456789abcd": "Instinct",
+};
+const env = {
+  NOTION_TOKEN: "secret_test",
+  APP_KEYS: JSON.stringify(KEYS),
+  JUDWAA_CONFIG: JSON.stringify(IDS),
+  TIMEZONE: "Asia/Kolkata",
+};
+
+const t = (s) => [{ plain_text: s }];
+const sel = (s) => ({ select: s ? { name: s } : null });
+const cb = (b) => ({ checkbox: b });
+
+function appRow(name, { core, work, personal, level, suggest, role, connected }) {
+  return {
+    id: `row-${name}`,
+    properties: {
+      App: { title: t(name) },
+      Core: cb(core),
+      Work: cb(work),
+      Personal: cb(personal),
+      "Sensitivity up to": sel(level),
+      "Can suggest changes": cb(suggest),
+      Role: sel(role),
+      Connected: sel(connected),
+    },
+  };
+}
+
+function item(id, name, type, sensitivity, status = "Active", summary = "") {
+  return {
+    id,
+    parent: {},
+    properties: {
+      Name: { title: t(name) },
+      Type: sel(type),
+      Subtype: sel(type.toLowerCase() + " · x"),
+      Summary: { rich_text: t(summary || name) },
+      Details: { rich_text: [] },
+      Domain: { multi_select: [] },
+      Lifespan: sel("Permanent"),
+      Sensitivity: sel(sensitivity),
+      Status: sel(status),
+      "Last confirmed": { date: { start: "2026-12-12" } },
+    },
+  };
+}
+
+let calls;
+let db;
+
+beforeEach(() => {
+  _clearPolicyCache();
+  calls = [];
+  db = {
+    "ds-apps": [
+      appRow("Claude", { core: true, work: true, personal: true, level: "Private", suggest: true, role: "Setup app", connected: "Connected" }),
+      appRow("ChatGPT", { core: true, work: false, personal: true, level: "Shareable", suggest: false, role: "Read-only", connected: "Connected" }),
+      appRow("Instinct", { core: true, work: true, personal: true, level: "Private", suggest: false, role: "Read-only", connected: "Removed" }),
+    ],
+    "ds-core-items": [item("c1", "Plain, human writing", "Guidance", "Shareable"), item("c2", "Home base", "Self", "Internal")],
+    "ds-work-items": [item("w1", "Gaurav", "World", "Internal")],
+    "ds-personal-items": [
+      item("p1", "Coffee", "Self", "Shareable"),
+      item("p2", "Resume and LinkedIn refresh", "Work", "Private"),
+      item("p3", "Old trip", "Work", "Shareable", "Archived"),
+    ],
+    "ds-core-inbox": [],
+    "ds-work-inbox": [],
+    "ds-personal-inbox": [],
+  };
+  globalThis.fetch = async (url, init) => {
+    const u = new URL(url);
+    const body = init.body ? JSON.parse(init.body) : undefined;
+    calls.push({ method: init.method, path: u.pathname, body });
+    assert.equal(init.headers.authorization, "Bearer secret_test");
+    const q = u.pathname.match(/^\/v1\/data_sources\/([^/]+)\/query$/);
+    if (q && init.method === "POST") {
+      // A deliberately sloppy fake: ignores the filter, so the worker's own checks are tested.
+      return Response.json({ results: db[q[1]] || [], has_more: false });
+    }
+    const pg = u.pathname.match(/^\/v1\/pages\/([^/]+)$/);
+    if (pg && init.method === "GET") {
+      for (const [ds, rows] of Object.entries(db)) {
+        const r = rows.find((x) => x.id === pg[1]);
+        if (r) return Response.json({ ...r, parent: { type: "data_source_id", data_source_id: ds } });
+      }
+      return new Response("{}", { status: 404 });
+    }
+    if (u.pathname === "/v1/pages" && init.method === "POST") return Response.json({ id: "new-page" });
+    if (pg && init.method === "PATCH") return Response.json({ id: pg[1] });
+    return new Response("{}", { status: 400 });
+  };
+});
+
+async function rpc(key, method, params, id = 1) {
+  const res = await worker.fetch(
+    new Request(`https://gk.example/mcp/${key}`, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+      body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
+    }),
+    env,
+  );
+  return { status: res.status, body: res.status === 200 ? await res.json() : null };
+}
+
+async function callTool(key, name, args = {}) {
+  const r = await rpc(key, "tools/call", { name, arguments: args });
+  return r.body.result;
+}
+
+test("unknown or short keys get 404", async () => {
+  assert.equal((await rpc("nope-nope-nope-nope-nope", "tools/list")).status, 404);
+  assert.equal((await rpc("short", "tools/list")).status, 404);
+  const res = await worker.fetch(new Request("https://gk.example/mcp", { method: "POST", body: "{}" }), env);
+  assert.equal(res.status, 404);
+});
+
+test("bearer header works as well as the key in the path", async () => {
+  const res = await worker.fetch(
+    new Request("https://gk.example/mcp", {
+      method: "POST",
+      headers: { authorization: "Bearer claude-key-0123456789abcdef", "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }),
+    }),
+    env,
+  );
+  assert.equal(res.status, 200);
+});
+
+test("initialize echoes the protocol version and notifications get 202", async () => {
+  const r = await rpc("claude-key-0123456789abcdef", "initialize", { protocolVersion: "2025-06-18" });
+  assert.equal(r.body.result.protocolVersion, "2025-06-18");
+  assert.match(r.body.result.instructions, /You are "Claude"/);
+  const res = await worker.fetch(
+    new Request("https://gk.example/mcp/claude-key-0123456789abcdef", {
+      method: "POST",
+      body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+    }),
+    env,
+  );
+  assert.equal(res.status, 202);
+});
+
+test("a read-only app doesn't get suggest_change", async () => {
+  const r = await rpc("chatgpt-key-0123456789abcdef", "tools/list");
+  const names = r.body.result.tools.map((x) => x.name);
+  assert.deepEqual(names, ["my_access", "get_context", "search"]);
+  const r2 = await rpc("claude-key-0123456789abcdef", "tools/list");
+  assert.ok(r2.body.result.tools.some((x) => x.name === "suggest_change"));
+});
+
+test("an app can't read a section that isn't ticked for it", async () => {
+  const res = await callTool("chatgpt-key-0123456789abcdef", "get_context", { section: "work" });
+  assert.equal(res.isError, true);
+  assert.match(res.content[0].text, /can't read Work/);
+  assert.ok(!calls.some((c) => c.path.includes("ds-work-items")), "Work items were never queried");
+});
+
+test("items above an app's sensitivity never come back, even if Notion returned them", async () => {
+  const res = await callTool("chatgpt-key-0123456789abcdef", "get_context", { section: "personal" });
+  const out = res.content[0].text;
+  assert.match(out, /Coffee/);
+  assert.doesNotMatch(out, /Resume/);
+  assert.doesNotMatch(out, /Old trip/, "archived items are left out");
+  const q = calls.find((c) => c.path.includes("ds-personal-items"));
+  assert.deepEqual(q.body.filter.and[1], { or: [{ property: "Sensitivity", select: { equals: "Shareable" } }] });
+});
+
+test("search only covers the app's own sections", async () => {
+  await callTool("chatgpt-key-0123456789abcdef", "search", { query: "Gaurav" });
+  const queried = calls.filter((c) => c.path.includes("/query")).map((c) => c.path);
+  assert.ok(queried.some((p) => p.includes("ds-core-items")));
+  assert.ok(queried.some((p) => p.includes("ds-personal-items")));
+  assert.ok(!queried.some((p) => p.includes("ds-work-items")));
+});
+
+test("the setup app sees Private items", async () => {
+  const res = await callTool("claude-key-0123456789abcdef", "get_context", { section: "personal" });
+  assert.match(res.content[0].text, /Resume/);
+});
+
+test("a removed app gets nothing", async () => {
+  const res = await callTool("instinct-key-0123456789abcd", "get_context", { section: "core" });
+  assert.equal(res.isError, true);
+  assert.ok(!calls.some((c) => c.path.includes("items")));
+});
+
+test("a read-only app can't suggest a change even by calling the tool directly", async () => {
+  const res = await callTool("chatgpt-key-0123456789abcdef", "suggest_change", {
+    section: "core", action: "Add", proposal: "x", proposed_type: "Self", proposed_subtype: "self · taste", change: "Title: x", reason: "y",
+  });
+  assert.equal(res.isError, true);
+  assert.ok(!calls.some((c) => c.path === "/v1/pages"));
+});
+
+test("suggest_change creates a pending proposal in the right Inbox", async () => {
+  const res = await callTool("claude-key-0123456789abcdef", "suggest_change", {
+    section: "personal",
+    action: "Update",
+    proposal: "Coffee: now two cups",
+    proposed_type: "Self",
+    proposed_subtype: "self · taste",
+    change: "New summary: Two cups a day.\nEverything else unchanged.",
+    reason: "Said so today.",
+    target_item_id: "p1",
+  });
+  assert.ok(!res.isError, res.content[0].text);
+  const post = calls.find((c) => c.path === "/v1/pages" && c.method === "POST");
+  assert.equal(post.body.parent.data_source_id, "ds-personal-inbox");
+  assert.equal(post.body.properties.Status.select.name, "Pending");
+  assert.equal(post.body.properties["Proposed by"].select.name, "Claude");
+  assert.deepEqual(post.body.properties.Target.relation, [{ id: "p1" }]);
+});
+
+test("suggest_change refuses a target from another section and Vault-level content", async () => {
+  const wrong = await callTool("claude-key-0123456789abcdef", "suggest_change", {
+    section: "personal", action: "Retire", proposal: "x", proposed_type: "World", proposed_subtype: "world · person",
+    change: "New status: Archived", reason: "y", target_item_id: "w1",
+  });
+  assert.equal(wrong.isError, true);
+  const vault = await callTool("claude-key-0123456789abcdef", "suggest_change", {
+    section: "core", action: "Add", proposal: "x", proposed_type: "Self", proposed_subtype: "self · health",
+    change: "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Vault", reason: "y",
+  });
+  assert.equal(vault.isError, true);
+  assert.ok(!calls.some((c) => c.path === "/v1/pages" && c.method === "POST"));
+});
+
+test("parseChange: add, update, retire, and refusals", () => {
+  const add = parseChange("Add", "Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Living\nReview every (days): 365\nSensitivity: Shareable\nDomain: Home, Travel\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian");
+  assert.equal(add.props.Name.title[0].text.content, "Diet: eggetarian");
+  assert.equal(add.props["Review every (days)"].number, 365);
+  assert.deepEqual(add.props.Domain.multi_select, [{ name: "Home" }, { name: "Travel" }]);
+  assert.equal(add.props.Details.rich_text[0].text.content, "diet: eggetarian");
+
+  const upd = parseChange("Update", "New details: diet: eggetarian (see Diet in Core)<br />Everything else unchanged.");
+  assert.equal(upd.props.Details.rich_text[0].text.content, "diet: eggetarian (see Diet in Core)");
+
+  const append = parseChange("Update", "Add to summary: Sometimes works remotely.\nEverything else unchanged.");
+  assert.equal(append.appendSummary, "Sometimes works remotely.");
+
+  const retire = parseChange("Retire", "New status: Archived");
+  assert.equal(retire.props.Status.select.name, "Archived");
+
+  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Vault"), null, "Vault is refused");
+  assert.equal(parseChange("Update", "Please change the summary to something nicer"), null, "free text is left for a person");
+  assert.equal(parseChange("Retire", "New status: Active"), null);
+  assert.equal(parseChange("Add", "Title: only a title"), null, "an Add needs the core fields");
+});
+
+test("autoFile files an approved Add and marks the proposal Filed", async () => {
+  db["ds-core-inbox"] = [
+    {
+      id: "prop1",
+      properties: {
+        Action: sel("Add"),
+        Status: sel("Approved"),
+        "Proposed type": sel("Self"),
+        "Proposed subtype": { rich_text: t("self · taste") },
+        Change: { rich_text: t("Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Living\nReview every (days): 365\nSensitivity: Shareable\nDomain: Home\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian") },
+        Target: { relation: [] },
+      },
+    },
+    {
+      id: "prop2",
+      properties: {
+        Action: sel("Add"),
+        Status: sel("Approved"),
+        "Proposed type": sel("Self"),
+        "Proposed subtype": { rich_text: t("self · taste") },
+        Change: { rich_text: t("Something vague the setup app should file by hand") },
+        Target: { relation: [] },
+      },
+    },
+  ];
+  const filed = await autoFile(env);
+  assert.equal(filed, 1);
+  const create = calls.find((c) => c.path === "/v1/pages" && c.method === "POST");
+  assert.equal(create.body.parent.data_source_id, "ds-core-items");
+  assert.equal(create.body.properties.Status.select.name, "Active");
+  assert.equal(create.body.properties.Type.select.name, "Self");
+  const mark = calls.find((c) => c.path === "/v1/pages/prop1" && c.method === "PATCH");
+  assert.equal(mark.body.properties.Status.select.name, "Filed");
+  assert.deepEqual(mark.body.properties.Target.relation, [{ id: "new-page" }]);
+  assert.ok(!calls.some((c) => c.path === "/v1/pages/prop2"), "unclear proposals are left alone");
+});
+
+test("policy: missing level or no sections means no access", () => {
+  const p = policyFromRow("X", appRow("X", { core: true, work: false, personal: false, level: null, suggest: false, role: "Read-only", connected: "Connected" }).properties);
+  assert.equal(p.blocked, true);
+  const f = itemFilter({ level: 1 }, "coffee");
+  assert.equal(f.and.length, 3);
+});

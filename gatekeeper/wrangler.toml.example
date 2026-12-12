@@ -1,0 +1,23 @@
+# Copy to wrangler.toml (don't commit it) and fill in your own values.
+name = "judwaa-gatekeeper"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+TIMEZONE = "Asia/Kolkata"
+AUTO_FILE = "on"
+# Data source IDs from your own Notion (step 3 of gatekeeper/README.md).
+JUDWAA_CONFIG = '''
+{
+  "items":   { "core": "CORE_ITEMS_ID", "work": "WORK_ITEMS_ID", "personal": "PERSONAL_ITEMS_ID" },
+  "inboxes": { "core": "CORE_INBOX_ID", "work": "WORK_INBOX_ID", "personal": "PERSONAL_INBOX_ID" },
+  "apps": "WHO_SEES_WHAT_ID"
+}
+'''
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+# Secrets are set with `npx wrangler secret put NAME`, never written here:
+#   NOTION_TOKEN  token of the "judwaa gatekeeper" Notion connection
+#   APP_KEYS      {"long-random-key": "Claude", "another-key": "ChatGPT"}
