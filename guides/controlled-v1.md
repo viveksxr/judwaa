@@ -62,7 +62,7 @@ Fetch these when their step comes up:
 
 ## Step 4. Set up the gatekeeper
 
-1. Fetch the gatekeeper setup steps and use the "Do it yourself" part. Walk the person through steps 4, 6 and 7: the gatekeeper's own Notion connection, one key per app, and the Worker on Cloudflare. Skip steps 1 to 3 (you did them) and step 5: give them the `JUDWAA_CONFIG` yourself, filled in with the data source IDs of the six Items and Inbox tables and Who sees what, and the page ID of judwaa · Access, in the shape step 5 shows.
+1. Fetch the gatekeeper setup steps and use the "Do it yourself" part. Walk the person through steps 4, 6 and 7: the gatekeeper's own Notion connection, one key per app, and the Worker on Cloudflare. Skip steps 1 to 3 (you did them) and step 5: give them the `JUDWAA_CONFIG` yourself, filled in with the data source IDs of the six Items and Inbox tables and Who sees what, and the page IDs of judwaa · Access and judwaa · Review, in the shape step 5 shows.
 2. When their Worker's address says "judwaa gatekeeper is running", ask them to open `/refresh/<your key>` on it. It should say the box was rebuilt. Fetch judwaa · Access and check that the "What each app sees right now" box matches the table. If anything's wrong, help them fix it before going on. **WAIT.**
 
 ## Step 5. Move the other apps, one at a time

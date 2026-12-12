@@ -394,7 +394,7 @@ function toolList(policy) {
         type: "object",
         properties: {
           section: { type: "string", enum: SECTIONS, description: "Which section's Inbox: core, work or personal. In a section this app can't read, only Add is allowed" },
-          action: { type: "string", enum: ["Add", "Update", "Retire", "Link"] },
+          action: { type: "string", enum: ["Add", "Update", "Retire", "Link", "Confirm"], description: "Confirm is for the setup app's weekly \"Still true?\" questions: approving it confirms the item, rejecting it retires it" },
           proposal: { type: "string", description: "Short title naming the thing" },
           proposed_type: { type: "string", enum: TYPE_ORDER },
           proposed_subtype: { type: "string", description: "Exactly one subtype, e.g. 'self · taste'" },
@@ -492,7 +492,7 @@ function setupTools(policy) {
     },
     {
       name: "post_check_in",
-      description: "Setup app only. Saves the weekly check-in as a page called 'Check-in <today>' in judwaa · Core. One line of text per paragraph.",
+      description: "Setup app only. Writes the check-in's one footer line (for example 'Reported: ChatGPT, Gemini · Missing: Claude Personal') at the top of the judwaa · Review page and returns that page's link for your email. Without a Review page, saves the text as a page 'Check-in <today>' in judwaa · Core.",
       inputSchema: { type: "object", properties: { text: { type: "string" } }, required: ["text"], additionalProperties: false },
     },
   ];
@@ -636,7 +636,8 @@ function formatItems(items, heading) {
 async function suggestChange(env, appName, args, policy) {
   const cfg = config(env);
   const action = String(args.action || "");
-  if (!["Add", "Update", "Retire", "Link"].includes(action)) throw new ToolError("Action must be Add, Update, Retire or Link.");
+  if (!["Add", "Update", "Retire", "Link", "Confirm"].includes(action)) throw new ToolError("Action must be Add, Update, Retire, Link or Confirm.");
+  if (action === "Confirm" && !policy.isSetupApp) throw new ToolError("Only the setup app asks \"Still true?\" (Confirm).");
   const wanted = String(args.section || "").toLowerCase();
   if (!SECTIONS.includes(wanted)) throw new ToolError("Section must be core, work or personal.");
   const canRead = policy.sections.includes(wanted);
@@ -790,8 +791,25 @@ export async function autoFile(env) {
   for (const section of SECTIONS) {
     const approved = await queryAll(env, cfg.inboxes[section], { property: "Status", select: { equals: "Approved" } });
     for (const row of approved) {
+      if (select((row.properties || {}).Status) !== "Approved") continue; // never trust the filter alone
       const result = await fileOne(env, section, row, {});
       if (result.ok) filed++;
+    }
+    // Rejected proposals get their Decided on date; a rejected "Still true?" (Confirm) retires its item.
+    const rejected = await queryAll(env, cfg.inboxes[section], {
+      and: [{ property: "Status", select: { equals: "Rejected" } }, { property: "Decided on", date: { is_empty: true } }],
+    });
+    for (const row of rejected) {
+      const p = row.properties || {};
+      if (select(p.Status) !== "Rejected" || date(p["Decided on"])) continue;
+      const target = relationIds(p.Target)[0];
+      if (select(p.Action) === "Confirm" && target) {
+        const item = await notion(env, "GET", `/pages/${target}`);
+        if (select((item.properties || {}).Status) === "Active") {
+          await notion(env, "PATCH", `/pages/${target}`, { properties: { Status: { select: { name: "Archived" } } } });
+        }
+      }
+      await notion(env, "PATCH", `/pages/${row.id}`, { properties: { "Decided on": { date: { start: today } } } });
     }
   }
   return filed;
@@ -803,6 +821,15 @@ async function fileOne(env, section, row, { change, targetItemId }) {
   const today = todayIn(env.TIMEZONE);
   const p = row.properties || {};
   let action = select(p.Action);
+  if (action === "Confirm") {
+    const target = relationIds(p.Target)[0];
+    if (!target) return { ok: false, why: "It has no Target item." };
+    await notion(env, "PATCH", `/pages/${target}`, { properties: { "Last confirmed": { date: { start: today } } } });
+    await notion(env, "PATCH", `/pages/${row.id}`, {
+      properties: { Status: { select: { name: "Filed" } }, "Decided on": { date: { start: today } } },
+    });
+    return { ok: true, itemId: target };
+  }
   if (!["Add", "Update", "Retire"].includes(action)) return { ok: false, why: `${action || "This"} proposals can't be filed automatically.` };
   const changeText = change || text(p.Change);
   const parsed = parseChange(action, changeText);
@@ -999,6 +1026,17 @@ async function updateItem(env, args, policy) {
 
 async function postCheckIn(env, args) {
   const cfg = config(env);
+  if (cfg.review_page) {
+    const line = String(args.text || "").replace(/\s+/g, " ").trim().slice(0, 1800);
+    if (!line) throw new ToolError("The check-in line is empty.");
+    const kids = await notion(env, "GET", `/blocks/${cfg.review_page}/children?page_size=100`);
+    const box = (kids.results || []).find((b) => b.type === "callout");
+    const rt = [{ type: "text", text: { content: "This week: " }, annotations: { bold: true } }, { type: "text", text: { content: line } }];
+    if (box) await notion(env, "PATCH", `/blocks/${box.id}`, { callout: { rich_text: rt } });
+    else await notion(env, "PATCH", `/blocks/${cfg.review_page}/children`, { children: [{ object: "block", type: "callout", callout: { rich_text: rt, icon: { type: "emoji", emoji: "📬" }, color: "gray_background" } }] });
+    const page = await notion(env, "GET", `/pages/${cfg.review_page}`);
+    return `Updated the line on judwaa · Review: ${page.url || cfg.review_page}. Link to this page in your email.`;
+  }
   if (!cfg.access_page) throw new ToolError('Add "access_page" to JUDWAA_CONFIG first; the check-in goes next to it, in judwaa · Core.');
   const access = await notion(env, "GET", `/pages/${cfg.access_page}`);
   const core = access.parent && access.parent.page_id;

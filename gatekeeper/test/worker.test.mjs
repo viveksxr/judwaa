@@ -510,3 +510,56 @@ test("an app can add proposals to a section it can't read, but not change items 
   const ctx = await callTool("chatgpt-key-0123456789abcdef", "get_context", { section: "work" });
   assert.equal(ctx.isError, true, "and still can't read Work");
 });
+
+test("an approved Confirm refreshes Last confirmed; a rejected one retires the item", async () => {
+  db["ds-core-inbox"] = [
+    { ...proposal("cf1", "Approved", "Confirm", "Still true?", "c1") },
+    { ...proposal("cf2", "Rejected", "Confirm", "Still true?", "c2") },
+  ];
+  await autoFile(env);
+  const c1 = calls.find((c) => c.path === "/v1/pages/c1" && c.method === "PATCH");
+  assert.ok(c1.body.properties["Last confirmed"]);
+  const c2 = calls.find((c) => c.path === "/v1/pages/c2" && c.method === "PATCH");
+  assert.equal(c2.body.properties.Status.select.name, "Archived");
+  const filed = calls.find((c) => c.path === "/v1/pages/cf1" && c.method === "PATCH");
+  assert.equal(filed.body.properties.Status.select.name, "Filed");
+  const dated = calls.find((c) => c.path === "/v1/pages/cf2" && c.method === "PATCH");
+  assert.ok(dated.body.properties["Decided on"].date.start);
+});
+
+test("only the setup app can ask Still true? (Confirm)", async () => {
+  db["ds-apps"][1].properties["Can suggest changes"] = cb(true);
+  const res = await callTool("chatgpt-key-0123456789abcdef", "suggest_change", {
+    section: "core", action: "Confirm", proposal: "Still true?", proposed_type: "Self", proposed_subtype: "self · x",
+    change: "Still true?", reason: "r", target_item_id: "c1",
+  });
+  assert.equal(res.isError, true);
+});
+
+test("post_check_in writes the one line on the Review page", async () => {
+  const withReview = { ...env, JUDWAA_CONFIG: JSON.stringify({ ...IDS, review_page: "review-page" }) };
+  blocks["review-page"] = [{ id: "box", type: "callout", callout: { rich_text: t("This week: nothing yet") }, has_children: false }];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const u = new URL(url);
+    if (u.pathname === "/v1/blocks/box" && init.method === "PATCH") {
+      calls.push({ method: "PATCH", path: u.pathname, body: JSON.parse(init.body) });
+      return Response.json({ id: "box" });
+    }
+    if (u.pathname === "/v1/pages/review-page" && init.method === "GET") return Response.json({ id: "review-page", url: "https://notion.so/review" });
+    return real(url, init);
+  };
+  const res = await worker.fetch(
+    new Request("https://gk.example/mcp/claude-key-0123456789abcdef", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "post_check_in", arguments: { text: "Reported: ChatGPT · Missing: Gemini" } } }),
+    }),
+    withReview,
+  );
+  const out = await res.json();
+  assert.match(out.result.content[0].text, /notion.so\/review/);
+  const patch = calls.find((c) => c.path === "/v1/blocks/box");
+  assert.match(patch.body.callout.rich_text.map((r) => r.text.content).join(""), /Missing: Gemini/);
+  assert.ok(!calls.some((c) => c.path === "/v1/pages" && c.method === "POST"), "no new page each week");
+});

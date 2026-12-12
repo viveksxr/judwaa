@@ -95,15 +95,15 @@ The App name must match the name you give its key in step 6. An app with no trus
 
 #### 5. Note your IDs
 
-The gatekeeper needs the ID of seven tables and one page:
+The gatekeeper needs the ID of seven tables and two pages:
 
 - **Each table** (Core Items, Core Inbox, Work Items, Work Inbox, Personal Items, Personal Inbox, Who sees what): open the table, open its settings menu, choose **Manage data sources**, open the ••• menu next to the data source, and choose **Copy data source ID**.
-- **The judwaa · Access page:** copy its link. The ID is the last 32 letters and numbers.
+- **The judwaa · Access and judwaa · Review pages:** copy each one's link. The ID is the last 32 letters and numbers.
 
 Put them into this JSON, which you'll paste into Cloudflare as `JUDWAA_CONFIG`:
 
 ```json
-{"items":{"core":"CORE_ITEMS_ID","work":"WORK_ITEMS_ID","personal":"PERSONAL_ITEMS_ID"},"inboxes":{"core":"CORE_INBOX_ID","work":"WORK_INBOX_ID","personal":"PERSONAL_INBOX_ID"},"apps":"WHO_SEES_WHAT_ID","access_page":"ACCESS_PAGE_ID"}
+{"items":{"core":"CORE_ITEMS_ID","work":"WORK_ITEMS_ID","personal":"PERSONAL_ITEMS_ID"},"inboxes":{"core":"CORE_INBOX_ID","work":"WORK_INBOX_ID","personal":"PERSONAL_INBOX_ID"},"apps":"WHO_SEES_WHAT_ID","access_page":"ACCESS_PAGE_ID","review_page":"REVIEW_PAGE_ID"}
 ```
 
 #### 6. Make one key per app

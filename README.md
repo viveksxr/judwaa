@@ -12,7 +12,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 - **Every connected assistant reads it** before helping you, so you stop re-explaining yourself.
 - **Assistants never change it on their own.** They propose changes in an Inbox, and nothing is saved until you approve. Once you decide, a proposal moves out of sight into the Inbox's History.
 - **Some things are never saved:** passwords, ID numbers, health and money details, and other people's private details. Assistants tell you instead of saving them.
-- **Every assistant hands over what it learns.** Once a week, each one proposes what it learned about you. The next day your setup app merges duplicates and sends you one check-in listing everything waiting for you, with a link to each proposal.
+- **Every assistant hands over what it learns.** Once a week, each one proposes what it learned about you. The next day your setup app merges duplicates and emails you a short list. You approve or reject everything on one page, one tap each.
 - **A weekly check keeps it fresh.** It files what you approved, archives what expired, suggests merges for anything saved twice, and asks you about anything that may be out of date.
 
 ## Two ways to run judwaa
@@ -131,7 +131,8 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | Setup app | The one assistant that builds judwaa, turns your approvals into items and runs the weekly check. |
 | Contributor | Every other assistant. It reads judwaa and proposes what it learns, in its weekly harvest or during chats. |
 | Weekly harvest | A weekly run in each contributor, the day before the weekly check: it proposes what it learned about you that week. |
-| Weekly check | A weekly run by your setup app: files what you approved, merges proposals that say the same thing, archives what ended, flags what needs a re-check, and sends you a check-in listing everything waiting for you. |
+| Weekly check | A weekly run by your setup app: files what you approved, merges proposals that say the same thing, archives what ended, asks "Still true?" about what may be out of date, and emails you a short list of what's waiting, only when something is. |
+| judwaa · Review | The one page where you decide: every waiting proposal and "Still true?" question as a row with Approve and Reject buttons, plus Approve all. Past decisions stay in each Inbox's History view. |
 | Start Here | The page every assistant reads first. It explains these words to the assistants. |
 | Agent Operating Guide | The rules every assistant follows when it reads or suggests changes. |
 
