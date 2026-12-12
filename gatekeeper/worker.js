@@ -35,7 +35,6 @@ const TRUST = ["Basic", "Trusted", "Most trusted"];
 const SECTIONS = ["core", "work", "personal"];
 const SECTION_NAME = { core: "Core", work: "Work", personal: "Personal" };
 const TYPE_ORDER = ["Guidance", "Self", "Intent", "Work", "World", "Record", "Knowledge"];
-const PROPOSED_BY_OPTIONS = ["Claude", "ChatGPT", "Gemini", "Instinct"];
 const POLICY_TTL_MS = 60 * 1000;
 const NEVER_STORE =
   "Never suggest saving passwords, one-time codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, or sensitive details about other people: tell the person instead.";
@@ -640,11 +639,11 @@ async function suggestChange(env, appName, args, policy) {
   return `Added to the ${SECTION_NAME[section]} Inbox as a pending proposal: "${args.proposal}". Nothing changes until the person approves it.`;
 }
 
+// The app's own name, so two accounts of the same assistant (say "Claude Office" and
+// "Claude Personal") stay apart. Notion adds the option the first time it's used.
 function proposedByOption(appName) {
-  for (const opt of PROPOSED_BY_OPTIONS) {
-    if (appName.toLowerCase().startsWith(opt.toLowerCase())) return opt;
-  }
-  return "Other";
+  const name = String(appName || "").replace(/,/g, " ").trim().slice(0, 100);
+  return name || "Other";
 }
 
 // ---------------------------------------------------------------- auto-filing
