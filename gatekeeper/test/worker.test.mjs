@@ -1,7 +1,7 @@
 // Run with: node --test gatekeeper/test/worker.test.mjs
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import worker, { parseChange, autoFile, refreshAccessView, normalizeLevel, _clearPolicyCache, itemFilter, policyFromRow } from "../worker.js";
+import worker, { parseChange, autoFile, refreshAccessView, normalizeLevel, _clearPolicyCache, itemFilter, policyFromRow, runScheduled, looksSecret, validSubtype } from "../worker.js";
 
 const IDS = {
   items: { core: "ds-core-items", work: "ds-work-items", personal: "ds-personal-items" },
@@ -573,4 +573,110 @@ test("auto-filing never makes a second item with the same title", async () => {
   for (const id of ["a1", "a3"]) {
     assert.ok(!calls.some((c) => c.path === `/v1/pages/${id}` && c.method === "PATCH"), `${id} is left Approved for the setup app`);
   }
+});
+
+// ---------------------------------------------------------------- audit fixes
+
+const addChange = (title, level = "Any app") => `Title: ${title}\nSummary: s\nLifespan: Changes often\nWho can see it: ${level}`;
+
+test("GET answers the same for any key, so it can't be used to test keys", async () => {
+  for (const key of ["claude-key-0123456789abcdef", "nope-nope-nope-nope-nope"]) {
+    const res = await worker.fetch(new Request(`https://gk.example/mcp/${key}`, { method: "GET" }), env);
+    assert.equal(res.status, 405);
+  }
+});
+
+test("oversized batches are refused", async () => {
+  const batch = Array.from({ length: 21 }, (_, i) => ({ jsonrpc: "2.0", id: i, method: "ping" }));
+  const res = await worker.fetch(new Request("https://gk.example/mcp/claude-key-0123456789abcdef", { method: "POST", body: JSON.stringify(batch) }), env);
+  assert.equal(res.status, 400);
+});
+
+test("suggest_change refuses secrets, unknown subtypes, and gives one answer for any unusable target", async () => {
+  const base = { section: "core", action: "Add", proposal: "x", proposed_type: "Self", proposed_subtype: "self · taste", reason: "r" };
+  const secret = await callTool("claude-key-0123456789abcdef", "suggest_change", { ...base, change: addChange("Contact") + "\nDetails: mail me at a.b@example.com" });
+  assert.equal(secret.isError, true);
+  assert.match(secret.content[0].text, /email/);
+  const badSub = await callTool("claude-key-0123456789abcdef", "suggest_change", { ...base, proposed_subtype: "self · mood", change: addChange("x") });
+  assert.equal(badSub.isError, true);
+  db["ds-core-items"].push(item("c3", "Old", "Self", "Any app", "Archived"));
+  const upd = { ...base, action: "Update", change: "New summary: y\nEverything else unchanged." };
+  const archived = await callTool("claude-key-0123456789abcdef", "suggest_change", { ...upd, target_item_id: "c3" });
+  const missing = await callTool("claude-key-0123456789abcdef", "suggest_change", { ...upd, target_item_id: "does-not-exist" });
+  const traversal = await callTool("claude-key-0123456789abcdef", "suggest_change", { ...upd, target_item_id: "../blocks/x" });
+  assert.equal(archived.content[0].text, missing.content[0].text);
+  assert.equal(missing.content[0].text, traversal.content[0].text);
+  assert.ok(!calls.some((c) => c.path.includes("/blocks/x")));
+});
+
+test("file_proposal can't rewrite an approved change that is already readable", async () => {
+  db["ds-core-inbox"] = [proposal("ap1", "Approved", "Add", addChange("Late nights", "Most trusted apps"))];
+  const res = await callTool("claude-key-0123456789abcdef", "file_proposal", { proposal_id: "ap1", change: addChange("Late nights", "Any app") });
+  assert.ok(!res.isError, res.content[0].text);
+  const created = calls.find((c) => c.path === "/v1/pages" && c.method === "POST");
+  assert.equal(created.body.properties["Who can see it"].select.name, "Most trusted apps");
+});
+
+test("file_proposal keeps the approved text when it rewrites an unreadable one", async () => {
+  db["ds-core-inbox"] = [proposal("ap2", "Approved", "Add", "please remember late nights")];
+  const res = await callTool("claude-key-0123456789abcdef", "file_proposal", { proposal_id: "ap2", change: addChange("Late nights") });
+  assert.ok(!res.isError, res.content[0].text);
+  const mark = calls.find((c) => c.path === "/v1/pages/ap2" && c.method === "PATCH");
+  assert.match(mark.body.properties.Reason.rich_text.map((r) => r.text.content).join(""), /please remember late nights/);
+});
+
+test("update_item only confirms, or archives items whose end date has passed", async () => {
+  const p = item("p9", "Trip", "Work", "Any app");
+  p.properties.Lifespan = sel("Ends on a date");
+  p.properties["Expires on"] = { date: { start: "2020-01-01" } };
+  const q = item("p10", "Plan", "Work", "Any app");
+  q.properties.Lifespan = sel("Ends on a date");
+  q.properties["Expires on"] = { date: { start: "2999-01-01" } };
+  db["ds-personal-items"].push(p, q);
+  assert.ok(!(await callTool("claude-key-0123456789abcdef", "update_item", { item_id: "p9", action: "archive" })).isError);
+  assert.equal((await callTool("claude-key-0123456789abcdef", "update_item", { item_id: "p10", action: "archive" })).isError, true);
+  assert.equal((await callTool("claude-key-0123456789abcdef", "update_item", { item_id: "p1", action: "done" })).isError, true);
+});
+
+test("the duplicate check ignores punctuation and case, and works in any script", async () => {
+  db["ds-personal-inbox"] = [
+    proposal("d1", "Approved", "Add", addChange("Coffee!")),
+    proposal("d2", "Approved", "Add", addChange("जुड़वाँ")),
+    proposal("d3", "Approved", "Add", addChange("परिवार")),
+  ];
+  await autoFile(env);
+  const created = calls.filter((c) => c.path === "/v1/pages" && c.method === "POST").map((c) => c.body.properties.Name.title[0].text.content);
+  assert.deepEqual(created.sort(), ["जुड़वाँ", "परिवार"].sort());
+});
+
+test("a scheduled run stays under Cloudflare's 50-request limit", async () => {
+  db["ds-core-inbox"] = Array.from({ length: 30 }, (_, i) => proposal(`b${i}`, "Approved", "Add", addChange(`Thing ${i}`)));
+  const out = await runScheduled({ ...env, AUTO_FILE: "on" }, Date.UTC(2026, 11, 12, 10, 0));
+  assert.ok(calls.length <= 50, `made ${calls.length} requests`);
+  assert.ok(out.filed > 0 && out.filed <= 10);
+});
+
+test("apps marked Not connected yet, or listed twice, get nothing", async () => {
+  db["ds-apps"][1].properties.Connected = sel("Not connected yet");
+  assert.match((await callTool("chatgpt-key-0123456789abcdef", "my_access", {})).content[0].text, /no access|can't/i);
+  _clearPolicyCache();
+  db["ds-apps"][1].properties.Connected = sel("Connected");
+  db["ds-apps"].push(appRow("ChatGPT", { core: true, work: true, personal: true, level: "Most trusted", suggest: true, role: "Contributor", connected: "Connected" }));
+  const res = await callTool("chatgpt-key-0123456789abcdef", "get_context", { section: "core" });
+  assert.equal(res.isError, true);
+});
+
+test("parseChange: no empty titles, wrapped lines continue, Superseded by only on a Retire", () => {
+  assert.equal(parseChange("Add", "Title: \nSummary: s\nLifespan: Changes often\nWho can see it: Any app"), null);
+  const wrapped = parseChange("Add", "Title: T\nSummary: first line\nsecond line\nLifespan: Changes often\nWho can see it: Any app");
+  assert.equal(wrapped.props.Summary.rich_text[0].text.content, "first line second line");
+  assert.equal(parseChange("Retire", "New status: Superseded\nNew superseded by: abc-123").supersededBy, "abc-123");
+  assert.equal(parseChange("Update", "New summary: x\nNew superseded by: abc-123"), null);
+});
+
+test("helpers: secrets and subtypes", () => {
+  assert.equal(looksSecret("Card 4111 1111 1111 1111"), "a card number");
+  assert.equal(looksSecret("Prefers short answers, met on 2026-12-12"), null);
+  assert.equal(validSubtype("Guidance", "guidance · memory_rule"), "guidance · memory_rule");
+  assert.equal(validSubtype("Self", "guidance · rule"), null);
 });
