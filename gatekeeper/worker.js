@@ -72,7 +72,7 @@ export async function handleRequest(request, env) {
   const parts = url.pathname.split("/").filter(Boolean);
 
   if (parts.length === 0) {
-    return new Response("judwaa gatekeeper is running.\n", { headers: { "content-type": "text/plain" } });
+    return new Response("judwaa gatekeeper is running.\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
   }
   if (parts[0] === "refresh" && parts.length === 2) return refreshNow(parts[1], env);
   if (parts[0] !== "mcp" || parts.length > 2) return notFound();
@@ -111,7 +111,7 @@ async function refreshNow(key, env) {
   if (!appName) return notFound();
   const policy = await policyFor({ env, appName, policy: null });
   if (!policy.isSetupApp) return notFound();
-  const say = (text, status = 200) => new Response(text + "\n", { status, headers: { "content-type": "text/plain" } });
+  const say = (text, status = 200) => new Response(text + "\n", { status, headers: { "content-type": "text/plain; charset=utf-8" } });
   try {
     if (!config(env).access_page) return say('JUDWAA_CONFIG has no "access_page" yet. Add the judwaa · Access page ID to it.', 400);
     const changed = await refreshAccessView(env);
