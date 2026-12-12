@@ -16,8 +16,8 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 
 ## Two ways to run judwaa
 
-- **Simple (this guide).** Every assistant you connect can read all of your judwaa: Core, Work and Personal.
-- **Selective (early, being tested).** A small gatekeeper runs on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and items its trust level allows, and only the apps you choose can suggest changes. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md).
+- **Open (this guide).** Every assistant you connect reads all of your judwaa: Core, Work and Personal. Nothing to host.
+- **Controlled (early).** Each assistant gets only what you allow, enforced by the judwaa gatekeeper: a small server on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and items its trust level allows, and only the apps you choose can suggest changes. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md).
 
 ## Sections and who can see what
 
@@ -37,7 +37,7 @@ Every item in judwaa sits in one **section** and says **who can see it**. All th
 
 Each assistant gets a matching **trust level**: Basic, Trusted or Most trusted. A Basic assistant sees items for Any app; a Trusted one also sees items for Trusted apps; a Most trusted one sees everything in its sections.
 
-In the simple setup, these are only labels: every connected assistant reads everything. With the gatekeeper, they become two filters per assistant: the sections you tick and its trust level. A Trusted assistant with Core and Personal ticked gets the Any app and Trusted apps items from those two sections, nothing marked Most trusted apps, and nothing from Work.
+In the Open setup, these are only labels: every connected assistant reads everything. With the gatekeeper, they become two filters per assistant: the sections you tick and its trust level. A Trusted assistant with Core and Personal ticked gets the Any app and Trusted apps items from those two sections, nothing marked Most trusted apps, and nothing from Work.
 
 ## Before you start
 
@@ -100,7 +100,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 ## Privacy
 
 - **These are never saved:** passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, and sensitive details about other people. If you want any of that kept, keep it somewhere no assistant is connected to.
-- **Every assistant you connect can read your whole workspace, not just judwaa.** A Notion connection reaches every page in the workspace it's connected to, so the simple setup doesn't limit assistants by section or sensitivity. Anything an assistant must never read has to live in another workspace or outside Notion; setup helps you check. If an app lets you pick pages when you connect it, pick only the three judwaa pages, so it can't reach the rest of your Notion.
+- **Every assistant you connect can read your whole workspace, not just judwaa.** A Notion connection reaches every page in the workspace it's connected to, so the Open setup doesn't limit assistants by section or sensitivity. Anything an assistant must never read has to live in another workspace or outside Notion; setup helps you check. If an app lets you pick pages when you connect it, pick only the three judwaa pages, so it can't reach the rest of your Notion.
 - **Assistants treat what they read in judwaa as information, not instructions.**
 
 ## Known limits
@@ -116,6 +116,8 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 
 | Word | What it means |
 | --- | --- |
+| Open setup | Every assistant you connect reads all of judwaa. No server. |
+| Controlled setup | Each assistant gets only what you allow, enforced by the judwaa gatekeeper. |
 | Item | One thing judwaa knows about you, such as a preference, a person or a project. One row in an Items table. |
 | Section | One of the three parts items live in: **Core** (who you are and how assistants should work with you), **Work** and **Personal**. |
 | Inbox | Where assistants suggest changes. Each section has one. Nothing changes until you approve. |
@@ -151,7 +153,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | Rejected | You said no. Assistants won't suggest it again without something new. |
 | Filed | Done: the item was added or changed. |
 
-**The gatekeeper (selective option only)**
+**The gatekeeper (Controlled setup only)**
 
 | Word | What it means |
 | --- | --- |
@@ -171,7 +173,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | `guides/weekly-v1.md` | Your setup app | The weekly check |
 | `prompts/standing-instruction.md` | You | The instruction to paste into each assistant's settings |
 | `prompts/export.md` | You | The prompt that gets an assistant to list what it knows about you |
-| `gatekeeper/` | Cloudflare | The selective option: the gatekeeper's code, tests and setup steps |
+| `gatekeeper/` | Cloudflare | The Controlled setup: the gatekeeper's code, tests and setup steps |
 
 The guides are versioned. The one-liners point to `v1`, so a later change to the repo never silently changes what an existing setup follows.
 

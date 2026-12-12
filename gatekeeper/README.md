@@ -1,4 +1,4 @@
-# judwaa gatekeeper (selective option)
+# judwaa gatekeeper (Controlled setup)
 
 The gatekeeper is a small server that sits between your AI apps and your judwaa in Notion. Apps stop connecting to Notion directly. Each one connects to the gatekeeper with its own key, and the gatekeeper gives it only what its row in your **Who sees what** table allows. That table lives on one page, **judwaa · Access**, together with a box showing exactly what each app sees.
 
