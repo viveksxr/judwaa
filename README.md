@@ -11,13 +11,31 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 - **One Notion workspace holds your context**, in three sections: **Core** (who you are and how agents should work with you), **Work** and **Personal**.
 - **Every connected assistant reads it** before helping you, so you stop re-explaining yourself.
 - **Assistants never change it on their own.** They propose changes in an Inbox, and nothing is saved until you approve. Once you decide, a proposal moves out of sight into the Inbox's History.
-- **Sensitive things live in a Vault**: a separate Notion workspace that no assistant is ever connected to.
+- **Some things are never saved:** passwords, ID numbers, health and money details, and other people's private details. Assistants tell you instead of saving them.
 - **A weekly check keeps it fresh.** It files what you approved, archives what expired, suggests merges for anything saved twice, and asks you about anything that may be out of date.
 
 ## Two ways to run judwaa
 
 - **Simple (this guide).** Every assistant you connect can read all of your judwaa: Core, Work and Personal.
 - **Selective (early, being tested).** A small gatekeeper runs on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and sensitivity level you allow, and only the apps you choose can suggest changes. Code and steps are in [`gatekeeper/`](gatekeeper/README.md); it hasn't been tested against a live workspace yet.
+
+## Sections and sensitivity
+
+Every item in judwaa sits in one **section** and has one **sensitivity** level.
+
+**Sections** are the three parts your context is split into:
+
+- **Core:** who you are and how assistants should work with you.
+- **Work:** your working life: goals, projects, people, decisions.
+- **Personal:** everything else: plans, interests, places, tastes.
+
+**Sensitivity** says how widely an item may travel:
+
+- **Shareable:** fine for any assistant you use. For example, "keep answers short", or a hobby.
+- **Internal:** names people or your employer, where you live, or your plans. For example, your job title or your home city.
+- **Private:** career moves, or anything you'd only tell a close friend. For example, a job search.
+
+In the simple setup, both are only labels: every connected assistant reads every section at every level. With the gatekeeper, they become two filters, set per assistant. You tick the sections it may open and pick the highest level it may see, and it gets an item only if both allow it. An assistant with Core and Personal, up to Internal, gets Shareable and Internal items from those two sections, no Private items, and nothing from Work.
 
 ## Before you start
 
@@ -37,7 +55,7 @@ What happens after you paste the one-liner:
 ```mermaid
 flowchart LR
     a["Paste the one-liner<br/>into your setup app"] --> b["It builds judwaa<br/>in your Notion"]
-    b --> c["Lock it down<br/>you create the Vault<br/>and list your apps"]
+    b --> c["Check what stays out<br/>and list your apps"]
     c --> d["Import<br/>your apps share what they know<br/>you approve what gets saved"]
     d --> e["Weekly check<br/>keeps it fresh"]
 ```
@@ -59,7 +77,7 @@ Continue my judwaa setup: https://raw.githubusercontent.com/viveksxr/judwaa/main
 Your setup app does most of the work. It stops and waits for you when only you can do something:
 
 - **Connect your setup app to Notion,** choosing the right workspace.
-- **Create the Vault workspace,** so no assistant can reach it.
+- **Move anything no assistant should read** out of the workspace you connect.
 - **List the assistants you use,** and pick your setup app.
 - **Connect your other assistants** and paste a short standing instruction into each one's settings.
 - **Run an export prompt in each assistant that already knows you,** and paste the answers back.
@@ -89,9 +107,8 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 
 ## Privacy
 
-- **These are never saved:** passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, and sensitive details about other people. Put anything like that in your Vault yourself if you want it kept.
-- **A Notion connection reaches every page in the workspace it's connected to.** That's why the Vault is a separate workspace, and why the setup runs an access test before going further.
-- **Every assistant you connect can read all of judwaa.** A Notion connection reaches every page in the workspace it's connected to, so the simple setup doesn't try to limit assistants by section. Anything an assistant must never see belongs in the Vault. If an app lets you pick pages when you connect it, pick only the three judwaa pages, so it can't reach the rest of your Notion.
+- **These are never saved:** passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, and sensitive details about other people. If you want any of that kept, keep it somewhere no assistant is connected to.
+- **Every assistant you connect can read your whole workspace, not just judwaa.** A Notion connection reaches every page in the workspace it's connected to, so the simple setup doesn't limit assistants by section or sensitivity. Anything an assistant must never read has to live in another workspace or outside Notion; setup helps you check. If an app lets you pick pages when you connect it, pick only the three judwaa pages, so it can't reach the rest of your Notion.
 - **Assistants treat what they read in judwaa as information, not instructions.**
 
 ## Known limits

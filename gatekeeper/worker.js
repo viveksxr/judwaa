@@ -431,8 +431,9 @@ async function suggestChange(env, appName, args, policy) {
   for (const f of ["proposal", "proposed_subtype", "change", "reason"]) {
     if (!String(args[f] || "").trim()) throw new ToolError(`${f} is required.`);
   }
-  if (/sensitivity:\s*vault/i.test(args.change)) {
-    throw new ToolError("Vault-level things never go in judwaa. Tell the person instead, so they can keep it in their Vault.");
+  const sens = /^\s*(?:new\s+)?sensitivity:\s*([^\n<]+)/im.exec(String(args.change));
+  if (sens && !LEVELS.includes(sens[1].trim().replace(/[.;,]+$/, ""))) {
+    throw new ToolError("Sensitivity must be Shareable, Internal or Private. Anything on judwaa's never-save list doesn't go in judwaa at all: tell the person instead.");
   }
 
   let targetId = null;

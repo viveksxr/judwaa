@@ -2,8 +2,10 @@
 
 The gatekeeper is a small server that sits between your AI apps and your judwaa in Notion. Apps stop connecting to Notion directly. Each one connects to the gatekeeper with its own key, and the gatekeeper gives it only what its row in your **Who sees what** table allows:
 
-- **Sections:** only Core, Work or Personal if ticked for that app.
-- **Sensitivity:** only Active items at or below its "Sensitivity up to" level (Shareable, then Internal, then Private). Vault-level things never reach judwaa at all.
+- **Sections:** the parts of judwaa it may open. Tick Core, Work and Personal separately. If Work isn't ticked, the app gets no Work item at all.
+- **Sensitivity up to:** inside those sections, the highest level it may see. Every item is labelled Shareable, Internal or Private (see the main README). "Up to Internal" means Shareable and Internal items, never Private ones. Only Active items are ever returned.
+An item reaches an app only if both allow it. For example, an app with Core and Personal ticked, up to Shareable, gets the Shareable items in Core and Personal and nothing else.
+
 - **Changes:** only apps with "Can suggest changes" ticked can add proposals, and only to an Inbox. Nothing changes until you approve.
 - **Filing:** every ten minutes, it files the proposals you approved, if they're written in judwaa's format. Anything it can't read clearly is left for your setup app.
 
@@ -29,7 +31,7 @@ In judwaa · Core, the Who sees what table needs these columns: App, Core, Work,
 1. Go to notion.so/profile/integrations and create a new **internal** integration called "judwaa gatekeeper" in your main workspace.
 2. Under capabilities, allow **Read content**, **Update content** and **Insert content**. Leave comments and user information off.
 3. Copy its token. You'll paste it into Cloudflare in step 5; don't paste it anywhere else.
-4. On each of the three pages judwaa · Core, judwaa · Work and judwaa · Personal: open the ••• menu, then **Connections**, and add "judwaa gatekeeper". Add it to nothing else, and never to your Vault.
+4. On each of the three pages judwaa · Core, judwaa · Work and judwaa · Personal: open the ••• menu, then **Connections**, and add "judwaa gatekeeper". Add it to nothing else.
 
 ### 3. Note your data source IDs
 

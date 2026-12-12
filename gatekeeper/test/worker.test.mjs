@@ -227,14 +227,14 @@ test("suggest_change creates a pending proposal in the right Inbox", async () =>
   assert.deepEqual(post.body.properties.Target.relation, [{ id: "p1" }]);
 });
 
-test("suggest_change refuses a target from another section and Vault-level content", async () => {
+test("suggest_change refuses a target from another section and an unknown sensitivity level", async () => {
   const wrong = await callTool("claude-key-0123456789abcdef", "suggest_change", {
     section: "personal", action: "Retire", proposal: "x", proposed_type: "World", proposed_subtype: "world · person",
     change: "New status: Archived", reason: "y", target_item_id: "w1",
   });
   assert.equal(wrong.isError, true);
   const vault = await callTool("claude-key-0123456789abcdef", "suggest_change", {
-    section: "core", action: "Add", proposal: "x", proposed_type: "Self", proposed_subtype: "self · health",
+    section: "core", action: "Add", proposal: "x", proposed_type: "Self", proposed_subtype: "self · taste",
     change: "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Vault", reason: "y",
   });
   assert.equal(vault.isError, true);
@@ -257,7 +257,7 @@ test("parseChange: add, update, retire, and refusals", () => {
   const retire = parseChange("Retire", "New status: Archived");
   assert.equal(retire.props.Status.select.name, "Archived");
 
-  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Vault"), null, "Vault is refused");
+  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Vault"), null, "unknown level is refused");
   assert.equal(parseChange("Update", "Please change the summary to something nicer"), null, "free text is left for a person");
   assert.equal(parseChange("Retire", "New status: Active"), null);
   assert.equal(parseChange("Add", "Title: only a title"), null, "an Add needs the core fields");
