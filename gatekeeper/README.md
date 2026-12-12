@@ -46,7 +46,14 @@ Ask your setup app: "Give me the data source IDs of judwaa's Core Items, Core In
 
 ### 4. Make one key per app
 
-Each app gets its own long random key. One way: open your browser's developer console and run `crypto.randomUUID() + crypto.randomUUID()` once per app. Then write them as JSON, with each app's name exactly as in Who sees what:
+Each app gets its own long random key. Make one per app in either of these ways:
+
+- **Password manager** (easiest, works on a phone): use the password generator in 1Password, Bitwarden, Apple Passwords or similar. Set it to at least 32 characters, letters and numbers only: symbols such as `/ ? # & %` can break the link, because the key goes inside it. Save each key there under a name like "judwaa key: ChatGPT", so you can find it again.
+- **Terminal** (on a Mac or Linux computer): run `openssl rand -hex 32`. It prints a 64-character key made of letters and numbers.
+
+Don't use key-generator websites, which could keep a copy, and don't make up a key yourself. Any key shorter than 16 characters is refused.
+
+Then write the keys as JSON, with each app's name exactly as in Who sees what:
 
 ```json
 { "first-long-random-key": "Claude", "second-long-random-key": "ChatGPT" }
