@@ -1,6 +1,6 @@
 # judwaa weekly check, v1
 
-The person's setup app runs this once a week, on a schedule or when the person pastes the one-liner. Their other apps run their weekly sync (`guides/sync-v1.md`) the day before, so this check is the cutoff: proposals that arrive later wait for next week.
+The person's setup app runs this once a week, on a schedule or when the person pastes the one-liner. Their other apps run their weekly sync (`https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/sync-v1.md`) the day before, so this check is the cutoff: proposals that arrive later wait for next week.
 
 Read through saved views (Active, Needs attention, To review) rather than running queries: on Notion's free plan, every connected app shares one query allowance.
 
@@ -9,8 +9,8 @@ You must be connected to judwaa with write access. If you aren't, tell the perso
 ## Steps
 
 1. **Read the rules.** Find **judwaa · Core**, then read Start Here and the Agent Operating Guide.
-2. **Run your own sync.** You learn things too: follow `guides/sync-v1.md` for yourself first, but skip its final reply; this check writes its own.
-3. **File decisions.** In each Inbox's **To review** view, file every Approved proposal, following section 5 of `guides/import-v1.md` (an approved Confirm sets the item's Last confirmed to today). For each Rejected proposal with no Decided on date, set it to today; if it's a Confirm, set its Target item's Status to Archived.
+2. **Run your own sync.** You learn things too: follow `https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/sync-v1.md` for yourself first, but skip its final reply; this check writes its own.
+3. **File decisions.** In each Inbox's **To review** view, file every Approved proposal, following section 5 of `https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/import-v1.md` (an approved Confirm sets the item's Last confirmed to today). For each Rejected proposal with no Decided on date, set it to today; if it's a Confirm, set its Target item's Status to Archived.
 4. **Merge duplicate proposals.** In each Inbox's **To review** view, find Pending proposals that say the same thing (usually from different apps). For each group, keep the clearest one, add "Also proposed by <app>: <their reason>" for each of the others to its Reason, and set the others' Status to Merged. Only merge proposals in the same Inbox. If two proposals disagree, don't merge them: leave both for the person.
 5. **Archive expired items.** In each Items table's **Needs attention** view, set Status to Archived on Ends on a date items whose Expires on date has passed.
 6. **Ask "Still true?"** From the same views, take Changes often items whose Last confirmed date plus Review every (days) has passed (the view uses a one-month window, so check each item's own interval). For up to ten of them, oldest first, add a proposal to the item's Inbox: Action **Confirm**, Proposal "Still true? (Reject retires it) " followed by the item's summary in a few words, Target the item, Proposed by your app's name. Skip any item that already has a pending Confirm. Approving it confirms the item; rejecting it retires the item.

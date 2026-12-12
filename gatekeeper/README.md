@@ -36,7 +36,7 @@ Either way, a few things only you can do, because they involve passwords and key
 Paste this into your setup app, in a new chat:
 
 ```
-Move my judwaa to the Controlled setup. Follow this guide step by step: https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/controlled-v1.md
+Move my judwaa to the Controlled setup. Follow this guide step by step: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/controlled-v1.md
 ```
 
 It checks your labels with you, builds the Access page, updates Start Here and the Agent Operating Guide, and gives you the settings to paste into Cloudflare. When a step needs you, it tells you which step below to follow and waits. It moves itself over last, so it can edit Notion for you until the end.

@@ -1,6 +1,6 @@
 # judwaa import and filing rules, v1
 
-Use this when the person gives you a memory export (from `prompts/export.md`) or any notes about themselves, and whenever you file proposals they've approved. You must be their setup app, connected to judwaa with write access. If you aren't, tell them and stop.
+Use this when the person gives you a memory export (from `https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/prompts/export.md`) or any notes about themselves, and whenever you file proposals they've approved. You must be their setup app, connected to judwaa with write access. If you aren't, tell them and stop.
 
 ## Before you start
 

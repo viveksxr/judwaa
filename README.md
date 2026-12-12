@@ -87,13 +87,13 @@ Every other assistant you use joins as a **contributor**. It reads judwaa, and p
 Paste this into your setup app, in a new chat:
 
 ```
-Set up judwaa for me in Notion. Follow this guide step by step: https://raw.githubusercontent.com/viveksxr/judwaa/main/setup/v1.md
+Set up judwaa for me in Notion. Follow this guide step by step: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/setup/v1.md
 ```
 
 To continue a setup you stopped partway:
 
 ```
-Continue my judwaa setup: https://raw.githubusercontent.com/viveksxr/judwaa/main/setup/v1.md
+Continue my judwaa setup: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/setup/v1.md
 ```
 
 ## What you'll do yourself
@@ -112,25 +112,25 @@ Your setup app does most of the work. It stops and waits for you when only you c
 Each contributor that can run scheduled tasks runs its weekly sync. Schedule it for the day before your weekly check:
 
 ```
-Run the weekly judwaa sync: https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/sync-v1.md
+Run the weekly judwaa sync: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/sync-v1.md
 ```
 
 Then run the weekly check. Your setup app can schedule it if it supports scheduled tasks; otherwise paste this once a week. Its reply is your alert: a short list of what's waiting and a link to judwaa · Review, where you approve or reject each row. Turn on notifications for your setup app so the reply reaches your phone; if it can send email, it emails you the list too. If your app can't schedule or notify, set a weekly reminder on your phone or calendar for an hour after the check, with the Review page's link.
 
 ```
-Run the judwaa weekly check: https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/weekly-v1.md
+Run the judwaa weekly check: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/weekly-v1.md
 ```
 
 After you approve or reject proposals in your Inboxes, your apps only see the approved ones once they're filed. To file them right away instead of waiting for the weekly check, paste this into your setup app:
 
 ```
-File what I approved in judwaa, following section 5 of https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/import-v1.md
+File what I approved in judwaa, following section 5 of https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/import-v1.md
 ```
 
 To add more about yourself later, such as a new assistant's memory or your own notes:
 
 ```
-Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/import-v1.md
+Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/import-v1.md
 
 [paste here]
 ```
@@ -147,7 +147,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 - **Notion limits how fast apps can work.** Outside its Business and Enterprise plans, Notion's connector for AI apps shares one allowance for database queries per workspace, and Notion also caps how many requests apps make per minute. judwaa's guides tell assistants to read through saved views and to write in batches, which keeps use low. Heavy imports can still hit the limit; it resets after a while.
 - **Use a workspace that's only yours.** On Notion's free plan, a workspace shared with other people has a block limit, and everything judwaa writes counts toward it.
 - **Assistants follow judwaa's rules because they're told to, not because anything enforces them.** Check your Inboxes now and then.
-- **Your copy doesn't update itself.** When a new version of judwaa comes out, your setup app can update your copy; the steps will come with that version.
+- **Your copy doesn't update itself, on purpose.** Every link your assistants follow points to a fixed release (v1.0.0 for this one), so a later change to this repo, good or bad, never reaches your setup until you choose. Each new release comes with one line to paste into your setup app; the Controlled setup also needs the new `worker.js` deployed.
 - **So far it has been tested end to end with Claude only.**
 - **judwaa doesn't use Notion's own reminders or automations.** Notion reminders can't repeat, and database automations other than Slack need a paid Notion plan. If you're on a paid plan, you can add one yourself (for example, a notification when a page is added to an Inbox), but judwaa doesn't depend on it.
 

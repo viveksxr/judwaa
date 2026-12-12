@@ -6,8 +6,8 @@ Work through the steps in order, one at a time. Before each step, tell the perso
 
 Fetch these when their step comes up:
 
-- Gatekeeper setup steps: `https://raw.githubusercontent.com/viveksxr/judwaa/main/gatekeeper/README.md`
-- Structure spec, for column names: `https://raw.githubusercontent.com/viveksxr/judwaa/main/spec/v1.md`
+- Gatekeeper setup steps: `https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/gatekeeper/README.md`
+- Structure spec, for column names: `https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/spec/v1.md`
 
 ## Ground rules
 
