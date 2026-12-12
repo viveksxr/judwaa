@@ -70,7 +70,12 @@ After each export, give a short summary:
 ## 5. File what the person approved
 
 1. Open each Inbox's **To review** view again first. The person may have edited proposals, so file exactly what they approved, including their edits. If an edit contradicts itself (for example, two different values), file the more explicit one and tell them.
-2. **Add:** create the item in the section's Items table from the Change text, with Status Active and Last confirmed today. Fill Related if the proposal names related items.
+2. **Add:** first check the section's **Active** view for an item about the same thing (the same person, project or preference, even under a different title).
+   - **Already there:** apply the proposal as an Update to that item instead of creating a second one, and tell the person.
+   - **Two approved Adds about the same thing:** file them as one item.
+   - **The same thing in another section:** file it, and ask the person which section should keep it.
+
+   Otherwise, create the item in the section's Items table from the Change text, with Status Active and Last confirmed today. Fill Related if the proposal names related items.
 3. **Update:** change only the fields the proposal names on the Target item, and set Last confirmed to today.
 4. **Retire:** set the Target's Status to Archived, or to Superseded with Superseded by set.
 5. **Link:** add the named items to each other's Related.

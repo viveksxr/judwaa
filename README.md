@@ -12,7 +12,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 - **Every connected assistant reads it** before helping you, so you stop re-explaining yourself. You choose which sections each one may use by ticking boxes in a **Who sees what** table.
 - **Assistants never change it on their own.** They propose changes in an Inbox, and nothing is saved until you approve. Once you decide, a proposal moves out of sight into the Inbox's History.
 - **Sensitive things live in a Vault**: a separate Notion workspace that no assistant is ever connected to.
-- **A weekly check keeps it fresh.** It files what you approved, archives what expired, and asks you about anything that may be out of date.
+- **A weekly check keeps it fresh.** It files what you approved, archives what expired, suggests merges for anything saved twice, and asks you about anything that may be out of date.
 
 ## Before you start
 
@@ -66,6 +66,12 @@ Run the weekly check. Your setup app can schedule it if it supports scheduled ta
 
 ```
 Run the judwaa weekly check: https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/weekly-v1.md
+```
+
+After you approve or reject proposals in your Inboxes, your apps only see the approved ones once they're filed. To file them right away instead of waiting for the weekly check, paste this into your setup app:
+
+```
+File what I approved in judwaa, following section 5 of https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/import-v1.md
 ```
 
 To add more about yourself later, such as a new assistant's memory or your own notes:
