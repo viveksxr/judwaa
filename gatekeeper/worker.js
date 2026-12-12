@@ -6,7 +6,9 @@
 //   - only the sections ticked for it (Core, Work, Personal)
 //   - only Active items its "Trust level" allows: Basic apps get items marked
 //     "Any app", Trusted apps also get "Trusted apps", Most trusted apps get everything
-//   - suggest_change only if "Can suggest changes" is ticked, and only into an Inbox
+//   - suggest_change only if "Can suggest changes" is ticked, and only into an Inbox. An app may
+//     add new proposals to any section's Inbox, even one it can't read (write-only: it sees nothing
+//     there); updates, retires and links only in sections it can read
 //   - apps that can suggest changes also get finish_harvest, which stamps "Last harvest"
 //     on their row, so the weekly check knows which apps reported
 //   - the setup app (Role "Setup app") also gets the tools for the weekly check:
@@ -52,16 +54,16 @@ Steps:
 1. Call get_context for each section you can read (my_access lists them).
 2. Look back over what you learned about the person since your last harvest, or the last 7 days: from your own memory of them and the chats you can see. Keep only lasting things: who they are, how they like to work, their people, projects, plans and preferences. Leave out one-off questions, finished errands and advice they didn't adopt.
 3. For each thing, call search first. If an item already says it, skip it; if it says something older, propose an Update with target_item_id. You can't see other apps' pending proposals, so duplicates are fine: the setup app merges them before the person sees them.
-4. Propose each thing with suggest_change, one thing per call, in a section you can read:
+4. Propose each thing with suggest_change, one thing per call, in the section it belongs to:
    - Core: who the person is (Self) and how to work with them (Guidance).
    - Work: their working life. Personal: everything else.
    - Lifespan: Rarely changes (identity, values, rules), Changes often (current situation, projects, tastes; add Review every (days) of 30 to 365), or Ends on a date (a dated plan; add Expires on).
    - Who can see it: Any app by default; Trusted apps if it names people, an employer, where they live or their plans; Most trusted apps for career moves or anything they'd only tell a close friend.
    - Source: Stated if they told you, Inferred if you concluded it (with Confidence Medium or Low).
    - Start the reason with "Weekly harvest:", then when and where you learned it.
-   - Something that belongs in a section you can't read: don't propose it; list it in your reply instead.
+   - You may propose new things (Add) in any section, even one you can't read. There you can't check what's already saved, so just add it: the setup app merges duplicates and the person decides.
 5. Call finish_harvest with the number of proposals you added, even if it's 0.
-6. Reply in two or three lines: how many proposals, in which sections, and anything you couldn't propose.`;
+6. Reply in two or three lines: how many proposals, in which sections, and anything left for next week.`;
 
 const NEVER_STORE =
   "Never suggest saving passwords, one-time codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, or sensitive details about other people: tell the person instead.";
@@ -391,7 +393,7 @@ function toolList(policy) {
       inputSchema: {
         type: "object",
         properties: {
-          section: sectionSchema(policy),
+          section: { type: "string", enum: SECTIONS, description: "Which section's Inbox: core, work or personal. In a section this app can't read, only Add is allowed" },
           action: { type: "string", enum: ["Add", "Update", "Retire", "Link"] },
           proposal: { type: "string", description: "Short title naming the thing" },
           proposed_type: { type: "string", enum: TYPE_ORDER },
@@ -633,9 +635,15 @@ function formatItems(items, heading) {
 
 async function suggestChange(env, appName, args, policy) {
   const cfg = config(env);
-  const section = checkSection(args.section, policy);
   const action = String(args.action || "");
   if (!["Add", "Update", "Retire", "Link"].includes(action)) throw new ToolError("Action must be Add, Update, Retire or Link.");
+  const wanted = String(args.section || "").toLowerCase();
+  if (!SECTIONS.includes(wanted)) throw new ToolError("Section must be core, work or personal.");
+  const canRead = policy.sections.includes(wanted);
+  if (!canRead && action !== "Add") {
+    throw new ToolError(`This app can't read ${SECTION_NAME[wanted]}, so it can only propose new things there (Add), not change existing items.`);
+  }
+  const section = wanted;
   if (!TYPE_ORDER.includes(args.proposed_type)) throw new ToolError("proposed_type must be one of the seven judwaa types.");
   for (const f of ["proposal", "proposed_subtype", "change", "reason"]) {
     if (!String(args[f] || "").trim()) throw new ToolError(`${f} is required.`);
@@ -665,7 +673,7 @@ async function suggestChange(env, appName, args, policy) {
     "Proposed subtype": { rich_text: richText(args.proposed_subtype) },
     "Proposed by": { select: { name: proposedByOption(appName) } },
     Change: { rich_text: richText(args.change) },
-    Reason: { rich_text: richText(`Via the judwaa gatekeeper, from ${appName}. ${args.reason}`) },
+    Reason: { rich_text: richText(`Via the judwaa gatekeeper, from ${appName}${canRead ? "" : `, which can't read ${SECTION_NAME[section]}`}. ${args.reason}`) },
   };
   if (targetId) properties.Target = { relation: [{ id: targetId }] };
 
@@ -1088,7 +1096,7 @@ export function renderAccess(apps, items) {
       }
     }
     if (hidden.length) kids.push(paragraph([plain(`Above its trust level, so hidden: ${hidden.join(", ")}.`, { italic: true })]));
-    kids.push(paragraph([plain(p.canSuggest ? "Can suggest changes to the Inbox." : "Can't suggest changes.")]));
+    kids.push(paragraph([plain(p.canSuggest ? "Can suggest changes, and add new proposals to any section's Inbox." : "Can't suggest changes.")]));
     const secs = p.sections.map((s) => SECTION_NAME[s]).join(", ");
     return toggle([plain(a.name, { bold: true }), plain(` · trust: ${TRUST[p.level]} · ${secs} · ${total} items`)], kids);
   });

@@ -490,3 +490,23 @@ test("harvest_steps serves the harvest guide without the web", async () => {
   const no = await callTool("chatgpt-key-0123456789abcdef", "harvest_steps", {});
   assert.equal(no.isError, true);
 });
+
+test("an app can add proposals to a section it can't read, but not change items there", async () => {
+  db["ds-apps"][1].properties["Can suggest changes"] = cb(true); // ChatGPT: Core and Personal only
+  const add = await callTool("chatgpt-key-0123456789abcdef", "suggest_change", {
+    section: "work", action: "Add", proposal: "New project", proposed_type: "Work", proposed_subtype: "work · project",
+    change: "Title: New project\nSummary: x\nLifespan: Changes often\nWho can see it: Any app", reason: "Weekly harvest: test",
+  });
+  assert.ok(!add.isError, add.content[0].text);
+  const post = calls.find((c) => c.path === "/v1/pages" && c.method === "POST");
+  assert.equal(post.body.parent.data_source_id, "ds-work-inbox");
+  assert.match(post.body.properties.Reason.rich_text.map((r) => r.text.content).join(""), /can't read Work/);
+  const upd = await callTool("chatgpt-key-0123456789abcdef", "suggest_change", {
+    section: "work", action: "Update", proposal: "x", proposed_type: "World", proposed_subtype: "world · person",
+    change: "New summary: y\nEverything else unchanged.", reason: "r", target_item_id: "w1",
+  });
+  assert.equal(upd.isError, true);
+  assert.ok(!calls.some((c) => c.method === "GET" && c.path === "/v1/pages/w1"), "it never reads the Work item");
+  const ctx = await callTool("chatgpt-key-0123456789abcdef", "get_context", { section: "work" });
+  assert.equal(ctx.isError, true, "and still can't read Work");
+});

@@ -7,7 +7,7 @@ The gatekeeper is a small server that sits between your AI apps and your judwaa 
 
 An item reaches an app only if both allow it. For example, a Basic app with Core and Personal ticked gets the Any app items in Core and Personal and nothing else.
 
-- **Changes:** only apps with "Can suggest changes" ticked can add proposals, and only to an Inbox. Nothing changes until you approve.
+- **Changes:** only apps with "Can suggest changes" ticked can add proposals, and only to an Inbox. Nothing changes until you approve. Such an app can add new proposals to any section's Inbox, even one it can't read, so everything it learns reaches you; it still sees nothing in that section, and can only change existing items in sections it can read.
 - **Weekly harvest:** apps that can suggest changes report each harvest, and the gatekeeper writes the date in their row's Last harvest column, so the check-in can say which apps reported.
 - **Setup app:** the app whose Role is Setup app also gets the tools for the weekly check, so no app needs its own Notion connection.
 - **Filing:** every ten minutes, it files the proposals you approved, if they're written in judwaa's format. Anything it can't read clearly is left for your setup app.
