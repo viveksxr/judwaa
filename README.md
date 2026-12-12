@@ -49,7 +49,7 @@ You need:
    - **Claude, on any plan.** Add the Notion connector from Claude's connectors and sign in.
    - **ChatGPT, with the Notion plugin.** Add the Notion plugin from ChatGPT's plugin directory and sign in to Notion.
 
-Every other assistant you use joins as a **contributor**. It reads judwaa, and proposes what it learns about you, in a weekly harvest if it can run scheduled tasks, or during chats if it can't. Nothing it proposes is saved until you approve it.
+Every other assistant you use joins as a **contributor**. It reads judwaa, and proposes what it learns about you, in a weekly sync if it can run scheduled tasks, or during chats if it can't. Nothing it proposes is saved until you approve it.
 
 ## Start
 
@@ -72,16 +72,16 @@ Your setup app does most of the work. It stops and waits for you when only you c
 - **Connect your setup app to Notion,** choosing the right workspace.
 - **Move anything no assistant should read** out of the workspace you connect.
 - **List the assistants you use,** and pick your setup app.
-- **Connect your other assistants,** paste a short standing instruction into each one's settings, and schedule its weekly harvest if it can.
+- **Connect your other assistants,** paste a short standing instruction into each one's settings, and schedule its weekly sync if it can.
 - **Run an export prompt in each assistant that already knows you,** and paste the answers back.
 - **Approve or reject every proposed change.**
 
 ## After setup
 
-Each contributor that can run scheduled tasks runs its weekly harvest. Schedule it for the day before your weekly check:
+Each contributor that can run scheduled tasks runs its weekly sync. Schedule it for the day before your weekly check:
 
 ```
-Run the weekly judwaa harvest: https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/harvest-v1.md
+Run the weekly judwaa sync: https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/sync-v1.md
 ```
 
 Then run the weekly check. Your setup app can schedule it if it supports scheduled tasks; otherwise paste this once a week:
@@ -129,8 +129,8 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | Section | One of the three parts items live in: **Core** (who you are and how assistants should work with you), **Work** and **Personal**. |
 | Inbox | Where assistants suggest changes. Each section has one. Nothing changes until you approve. |
 | Setup app | The one assistant that builds judwaa, turns your approvals into items and runs the weekly check. |
-| Contributor | Every other assistant. It reads judwaa and proposes what it learns, in its weekly harvest or during chats. |
-| Weekly harvest | A weekly run in each contributor, the day before the weekly check: it proposes what it learned about you that week. |
+| Contributor | Every other assistant. It reads judwaa and proposes what it learns, in its weekly sync or during chats. |
+| Weekly sync | A weekly run in each contributor, the day before the weekly check: it proposes what it learned about you that week. |
 | Weekly check | A weekly run by your setup app: files what you approved, merges proposals that say the same thing, archives what ended, asks "Still true?" about what may be out of date, and emails you a short list of what's waiting, only when something is. |
 | judwaa · Review | The one page where you decide: every waiting proposal and "Still true?" question as a row whose Status you set to Approved or Rejected. Past decisions stay in each Inbox's History view. |
 | Start Here | The page every assistant reads first. It explains these words to the assistants. |
@@ -180,7 +180,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | `spec/v1.md` | Your setup app | Everything to build in Notion, plus the text of Start Here and the Agent Operating Guide |
 | `guides/import-v1.md` | Your setup app | How to turn exports and notes into proposals, and how to file what you approve |
 | `guides/weekly-v1.md` | Your setup app | The weekly check |
-| `guides/harvest-v1.md` | Every other app | The weekly harvest |
+| `guides/sync-v1.md` | Every other app | The weekly sync |
 | `guides/controlled-v1.md` | Your setup app | Moves an Open setup to the Controlled setup |
 | `prompts/standing-instruction.md` | You | The instruction to paste into each assistant's settings |
 | `prompts/export.md` | You | The prompt that gets an assistant to list what it knows about you |

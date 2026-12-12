@@ -447,13 +447,13 @@ test("read_inbox lists a section's proposals for the setup app", async () => {
   assert.match(res.content[0].text, /Proposal cp1/);
 });
 
-test("finish_harvest stamps Last harvest on the app's own row", async () => {
-  const res = await callTool("claude-key-0123456789abcdef", "finish_harvest", { proposed: 2 });
+test("finish_sync stamps Last sync on the app's own row", async () => {
+  const res = await callTool("claude-key-0123456789abcdef", "finish_sync", { proposed: 2 });
   assert.ok(!res.isError, res.content[0].text);
   const patch = calls.find((c) => c.path === "/v1/pages/row-Claude" && c.method === "PATCH");
-  assert.ok(patch.body.properties["Last harvest"].date.start);
-  const no = await callTool("chatgpt-key-0123456789abcdef", "finish_harvest", { proposed: 0 });
-  assert.equal(no.isError, true, "an app that can't suggest changes can't report a harvest");
+  assert.ok(patch.body.properties["Last sync"].date.start);
+  const no = await callTool("chatgpt-key-0123456789abcdef", "finish_sync", { proposed: 0 });
+  assert.equal(no.isError, true, "an app that can't suggest changes can't report a sync");
 });
 
 test("merge_proposals keeps one, marks the rest Merged and never approves", async () => {
@@ -477,17 +477,17 @@ test("merge_proposals refuses proposals from different Inboxes", async () => {
   assert.equal(res.isError, true);
 });
 
-test("harvest_status lists apps with their last harvest", async () => {
-  db["ds-apps"][1].properties["Last harvest"] = { date: { start: "2026-12-12" } };
-  const res = await callTool("claude-key-0123456789abcdef", "harvest_status", {});
+test("sync_status lists apps with their last sync", async () => {
+  db["ds-apps"][1].properties["Last sync"] = { date: { start: "2026-12-12" } };
+  const res = await callTool("claude-key-0123456789abcdef", "sync_status", {});
   assert.match(res.content[0].text, /ChatGPT · no · 2026-12-12/);
   assert.doesNotMatch(res.content[0].text, /Instinct/);
 });
 
-test("harvest_steps serves the harvest guide without the web", async () => {
-  const res = await callTool("claude-key-0123456789abcdef", "harvest_steps", {});
-  assert.match(res.content[0].text, /finish_harvest/);
-  const no = await callTool("chatgpt-key-0123456789abcdef", "harvest_steps", {});
+test("sync_steps serves the sync guide without the web", async () => {
+  const res = await callTool("claude-key-0123456789abcdef", "sync_steps", {});
+  assert.match(res.content[0].text, /finish_sync/);
+  const no = await callTool("chatgpt-key-0123456789abcdef", "sync_steps", {});
   assert.equal(no.isError, true);
 });
 
@@ -495,7 +495,7 @@ test("an app can add proposals to a section it can't read, but not change items 
   db["ds-apps"][1].properties["Can suggest changes"] = cb(true); // ChatGPT: Core and Personal only
   const add = await callTool("chatgpt-key-0123456789abcdef", "suggest_change", {
     section: "work", action: "Add", proposal: "New project", proposed_type: "Work", proposed_subtype: "work · project",
-    change: "Title: New project\nSummary: x\nLifespan: Changes often\nWho can see it: Any app", reason: "Weekly harvest: test",
+    change: "Title: New project\nSummary: x\nLifespan: Changes often\nWho can see it: Any app", reason: "Weekly sync: test",
   });
   assert.ok(!add.isError, add.content[0].text);
   const post = calls.find((c) => c.path === "/v1/pages" && c.method === "POST");
