@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1140" width="1600" height="1140" role="img" aria-labelledby="t d">
+<title id="t">How judwaa works</title>
+<desc id="d">Your judwaa, kept in your own Notion, has three sections: Core, with Work and Personal. Claude, ChatGPT and any other AI app read it. Each week they suggest what they learned; suggestions wait in the Inbox, and only what you approve on the Review page updates your judwaa. Nothing is saved without your approval, private details are never saved, and a weekly check-in keeps it current.</desc>
+<defs><marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1l9 5-9 5" fill="none" stroke="#5B6573" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1600" height="1140" fill="#F7F6F1"/>
+<rect x="112" y="116" width="600" height="600" rx="28" fill="#000" opacity="0.05"/><rect x="110" y="110" width="600" height="600" rx="28" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/><line x1="110" y1="215" x2="710" y2="215" stroke="#D7DBE1" stroke-width="2"/>
+<g transform="translate(154,141)"><g fill="none" stroke="#1E2A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="30" height="40" rx="4"/><path d="M2 10h7M2 18h7M2 26h7M2 34h7"/><circle cx="21" cy="17" r="5"/><path d="M13 32c0-5 4-8 8-8s8 3 8 8"/></g></g>
+<text x="214" y="180" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="44" font-weight="700" fill="#1E2A3B" text-anchor="start" >your judwaa</text>
+<g transform="translate(360.5,260) scale(1.1)" stroke="#1E2A3B" stroke-width="3" stroke-linejoin="round"><path d="M30 92h30l6 74h-14l-7-52-7 52H24z" fill="#4C7CC4"/><path d="M14 40c4-10 14-14 31-14s27 4 31 14l8 30-12 4-6-18v38H24V56l-6 18-12-4z" fill="#A9CBEF"/><circle cx="45" cy="12" r="20" fill="#F6C9A6"/><path d="M25 8c2-12 12-18 22-16 9 1 16 6 18 14-8-3-16-2-22 2-6-3-12-3-18 0z" fill="#1E2A3B"/></g>
+<rect x="260.0" y="445" width="300" height="96" rx="18" fill="#DCE9F7" stroke="#9DBCE0" stroke-width="2.5"/><g transform="translate(342.3828125,476.0)"><g fill="none" stroke="#1E2A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="10" r="8"/><path d="M3 34c0-8 6-13 14-13s14 5 14 13"/></g></g><text x="394.3828125" y="506.0" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="36" font-weight="600" fill="#1E2A3B" text-anchor="start" >Core</text>
+<rect x="150" y="570" width="250" height="96" rx="18" fill="#DCE9F7" stroke="#9DBCE0" stroke-width="2.5"/><g transform="translate(202.90625,601.0)"><g fill="none" stroke="#1E2A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="32" height="23" rx="4"/><path d="M12 9V5h12v4M2 19h32"/><rect x="15" y="16" width="6" height="6" rx="1"/></g></g><text x="254.90625" y="631.0" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="36" font-weight="600" fill="#1E2A3B" text-anchor="start" >Work</text>
+<rect x="420" y="570" width="250" height="96" rx="18" fill="#DCE9F7" stroke="#9DBCE0" stroke-width="2.5"/><g transform="translate(442.8203125,601.0)"><g fill="none" stroke="#1E2A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5L13 12z"/></g></g><text x="494.8203125" y="631.0" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="36" font-weight="600" fill="#1E2A3B" text-anchor="start" >Personal</text>
+<rect x="892" y="116" width="600" height="600" rx="28" fill="#000" opacity="0.05"/><rect x="890" y="110" width="600" height="600" rx="28" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/><line x1="890" y1="215" x2="1490" y2="215" stroke="#D7DBE1" stroke-width="2"/>
+<g transform="translate(934,140)"><g fill="none" stroke="#1E2A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="34" height="26" rx="8"/><path d="M21 12V5"/><circle cx="21" cy="4" r="2.5"/><circle cx="14" cy="24" r="2.5" fill="#1E2A3B"/><circle cx="28" cy="24" r="2.5" fill="#1E2A3B"/><path d="M15 31h12M1 22v6M41 22v6"/></g></g>
+<text x="994" y="180" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="44" font-weight="700" fill="#1E2A3B" text-anchor="start" >Your AI apps</text>
+<rect x="930" y="250" width="520" height="120" rx="20" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/>
+<rect x="956" y="274" width="72" height="72" rx="16" fill="#FBE7DF"/>
+<g transform="translate(972,290)"><g fill="none" stroke="#B5603F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M11 16h18M11 22h11"/></g></g>
+<text x="1056" y="322" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="36" font-weight="600" fill="#1E2A3B" text-anchor="start" >Claude</text>
+<rect x="930" y="395" width="520" height="120" rx="20" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/>
+<rect x="956" y="419" width="72" height="72" rx="16" fill="#DDF1EA"/>
+<g transform="translate(972,435)"><g fill="none" stroke="#2E7D64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M11 16h18M11 22h11"/></g></g>
+<text x="1056" y="467" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="36" font-weight="600" fill="#1E2A3B" text-anchor="start" >ChatGPT</text>
+<rect x="930" y="540" width="520" height="120" rx="20" fill="#fff" stroke="#D7DBE1" stroke-width="2.5"/>
+<rect x="956" y="564" width="72" height="72" rx="16" fill="#ECEEF2"/>
+<g transform="translate(972,580)"><g fill="none" stroke="#1E2A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><circle cx="32" cy="10" r="5"/><circle cx="12" cy="34" r="5"/><circle cx="34" cy="32" r="5"/><path d="M12 11l7 7M28 13l-7 6M15 30l5-9M30 28l-8-8"/></g></g>
+<text x="1056" y="596" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="36" font-weight="600" fill="#1E2A3B" text-anchor="start" >Any AI app</text>
+<text x="1056" y="632" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="24" font-weight="400" fill="#5B6573" text-anchor="start" >Gemini, coding agents and more</text>
+<line x1="718" y1="400.0" x2="880" y2="400.0" stroke="#5B6573" stroke-width="3" marker-end="url(#ah)"/>
+<text x="800" y="382.0" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="28" font-weight="500" fill="#5B6573" text-anchor="middle" font-style="italic">Read by</text>
+<circle cx="800" cy="880" r="132" fill="#F2D35B" opacity="0.18"/>
+<circle cx="800" cy="880" r="118" fill="#FFF4C7" stroke="#F2D35B" stroke-width="5"/>
+<g transform="translate(768,810)"><g fill="none" stroke="#6B4F10" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h44l8 26v22a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V32z"/><path d="M2 32h18l4 8h16l4-8h18"/></g></g>
+<text x="800" y="930" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="40" font-weight="700" fill="#6B4F10" text-anchor="middle" >Inbox</text>
+<path d="M1190.0 716 C 1190.0 840, 1068 880, 930 880" fill="none" stroke="#5B6573" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M676 880 C 532 880, 410.0 840, 410.0 722" fill="none" stroke="#5B6573" stroke-width="3" marker-end="url(#ah)"/>
+<text x="1300" y="905" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="28" font-weight="500" fill="#1E2A3B" text-anchor="middle" >Each week they suggest</text>
+<text x="1300" y="945" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="28" font-weight="500" fill="#1E2A3B" text-anchor="middle" >what they learned</text>
+<text x="300" y="905" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="28" font-weight="500" fill="#1E2A3B" text-anchor="middle" >You approve</text>
+<g transform="translate(393.7421875,886)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="300" y="945" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="28" font-weight="500" fill="#1E2A3B" text-anchor="middle" >on the Review page</text>
+<g transform="translate(105.4453125,1054)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="137.4453125" y="1072" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="500" fill="#5B6573" text-anchor="start" >Nothing saved without your approval</text>
+<g transform="translate(646.5390625,1054)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="678.5390625" y="1072" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="500" fill="#5B6573" text-anchor="start" >Private details never saved</text>
+<g transform="translate(1070.1640625,1054)"><path d="M0 10l7 7L21 2" fill="none" stroke="#2F9E5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1102.1640625" y="1072" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="25" font-weight="500" fill="#5B6573" text-anchor="start" >Weekly check-in keeps it current</text>
+</svg>

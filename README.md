@@ -6,7 +6,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 
 ## How it works
 
-![How judwaa works: one picture of you, kept in your own Notion, that Claude, ChatGPT, coding agents and any AI app connected to Notion read from. Changes they suggest wait in an Inbox, and only what you approve goes back into the picture. Nothing is saved without you, private details are never saved, it stays clean, and a weekly check-in keeps it up to date.](assets/judwaa-how-it-works.jpg)
+![How judwaa works: your judwaa, kept in your own Notion, has three sections, Core with Work and Personal. Claude, ChatGPT and any other AI app read it. Each week they suggest what they learned; the suggestions wait in the Inbox, and only what you approve on the Review page updates your judwaa. Nothing is saved without your approval, private details are never saved, and a weekly check-in keeps it current.](assets/judwaa-how-it-works.png)
 
 - **One Notion workspace holds your context**, in three sections: **Core** (who you are and how agents should work with you), **Work** and **Personal**.
 - **Every connected assistant reads it** before helping you, so you stop re-explaining yourself.
