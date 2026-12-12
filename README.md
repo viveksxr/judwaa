@@ -23,12 +23,12 @@ Setting it up takes one sentence. Paste it into Claude or ChatGPT, and it builds
 
 **judwaa is for you if:**
 
-- You use more than one AI app, like Claude, ChatGPT or Gemini, and you're tired of explaining yourself to each one.
-- You want to read and fix what your apps know about you. In judwaa, it's all plain Notion pages.
+- You use more than one AI assistant, like Claude, ChatGPT or Gemini, and you're tired of explaining yourself to each one.
+- You want to read and fix what your assistants know about you. In judwaa, it's all plain Notion pages.
 - You want to approve every change before it's saved.
 - You already use Notion, or don't mind starting. The free plan works.
 - You don't want to install or run anything on your computer.
-- You want some apps to see less than others. That's what the Controlled setup is for.
+- You want some assistants to see less than others. That's what the Controlled setup is for.
 
 **It's not the right fit if you want one of these.** Each row says why, and what to look at instead.
 
@@ -39,7 +39,7 @@ Setting it up takes one sentence. Paste it into Claude or ChatGPT, and it builds
 | Your conversations kept word for word and searchable | judwaa keeps short, approved summaries, never transcripts | [MemPalace](https://github.com/MemPalace/mempalace) |
 | Nothing leaving your own computer | judwaa lives in Notion's cloud | [MemPalace](https://github.com/MemPalace/mempalace), [Mnemosyne](https://github.com/mnemosyne-oss/mnemosyne) |
 | One shared memory for a team | judwaa is built for one person | Notion's [Lore](https://github.com/makenotion/lore) |
-| A memory API for an agent you're building | judwaa is set up and used through AI apps, not code | [Hindsight](https://github.com/vectorize-io/hindsight), [Mem0](https://github.com/mem0ai/mem0) |
+| A memory API for an agent you're building | judwaa is set up and used through AI assistants, not code | [Hindsight](https://github.com/vectorize-io/hindsight), [Mem0](https://github.com/mem0ai/mem0) |
 | Health, money or other sensitive details remembered | judwaa leaves them out on purpose | None here: keep those out of shared memory |
 
 These are listed to help you find a better fit, not as endorsements. They change quickly, so check their own pages.
@@ -78,7 +78,7 @@ You need two things:
    - **Claude, on any plan.** Add the Notion connector from Claude's connectors and sign in.
    - **ChatGPT, with the Notion plugin.** Add the Notion plugin from ChatGPT's plugin directory and sign in to Notion.
 
-**What your plans decide.** judwaa itself is free, but some parts depend on your AI apps' plans. These change, so check yours:
+**What your plans decide.** judwaa itself is free, but some parts depend on your AI assistants' plans. These change, so check yours:
 
 - **Weekly runs need scheduled tasks.** Claude's scheduled tasks are on its paid plans, not the free one. ChatGPT's help pages disagree on whether its free plan includes them. Without them, you paste the weekly lines yourself, or set a phone reminder.
 - **The Controlled setup needs custom connectors.** Claude's free plan allows one custom connector. ChatGPT needs developer mode, which is on Plus and higher plans, on the web.
@@ -125,7 +125,7 @@ Run the weekly judwaa sync: https://raw.githubusercontent.com/viveksxr/judwaa/v1
 Run the judwaa weekly check: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/weekly-v1.md
 ```
 
-The check's reply is your alert. It's a short list of what's waiting, with a link to judwaa · Review, where you approve or reject each row. Turn on notifications for your setup app so the reply reaches your phone. If the app can send email, it emails you the list too. If it can't schedule or notify, set a weekly reminder on your phone or calendar for an hour after the check, with the Review page's link.
+The check's reply is your alert. It's a short list of what's waiting, with a link to judwaa · Review, where you approve or reject each row. Turn on notifications for your setup app so the reply reaches your phone. If the assistant can send email, it emails you the list too. If it can't schedule or notify, set a weekly reminder on your phone or calendar for an hour after the check, with the Review page's link.
 
 **Filing right away.** Your assistants only see an approved proposal once it's filed. To file what you approved now, without waiting for the weekly check, paste this into your setup app:
 
@@ -145,13 +145,13 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 
 - **Some things are never saved.** Passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health and money details, and sensitive details about other people. If you want any of these kept, keep them somewhere no assistant is connected to.
 - **In the Open setup, every assistant you connect can read, edit and delete anything in that workspace, not just judwaa.** That's how Notion connections work. They reach every page in the workspace, with your permissions. Assistants stay inside judwaa only because they're told to.
-- **Need real limits?** Use the Controlled setup. Anything no assistant should ever read belongs in another workspace or outside Notion, and setup helps you check. If an app lets you pick pages when you connect it, pick only the three judwaa pages.
+- **Need real limits?** Use the Controlled setup. Anything no assistant should ever read belongs in another workspace or outside Notion, and setup helps you check. If an assistant lets you pick pages when you connect it, pick only the three judwaa pages.
 - **Assistants treat what they read in judwaa as information, not instructions.**
-- **Check each AI app's data settings.** Some apps can use your chats to improve their models unless you turn it off. That includes what they read through connectors.
+- **Check each AI assistant's data settings.** Some assistants can use your chats to improve their models unless you turn it off. That includes what they read through connectors.
 
 ## Known limits
 
-- **Notion limits how fast apps can work.** Outside its Business and Enterprise plans, Notion's connector for AI apps shares one allowance for database queries per workspace. Notion also caps how many requests apps can make per minute. judwaa's guides tell assistants to read through saved views and write in batches, which keeps use low. Heavy imports can still hit the limit. It resets after a while.
+- **Notion limits how fast assistants can work.** Outside its Business and Enterprise plans, Notion's connector for AI assistants shares one allowance for database queries per workspace. Notion also caps how many requests each connection can make per minute. judwaa's guides tell assistants to read through saved views and write in batches, which keeps use low. Heavy imports can still hit the limit. It resets after a while.
 - **Use a workspace that's only yours.** On Notion's free plan, a workspace shared with other people has a block limit, and everything judwaa writes counts toward it.
 - **In the Open setup, nothing enforces judwaa's rules.** Assistants follow them because they're told to. Check your Inboxes now and then.
 - **Your copy doesn't update itself, on purpose.** Every link your assistants follow points to a fixed release (v1.0.0 for this one). A later change to this repo, good or bad, never reaches your setup until you choose. Each new release comes with one line to paste into your setup app. The Controlled setup also needs the new `worker.js` deployed.
@@ -226,7 +226,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | `spec/v1.md` | Your setup app | Everything to build in Notion, plus the text of Start Here and the Agent Operating Guide |
 | `guides/import-v1.md` | Your setup app | How to turn exports and notes into proposals, and how to file what you approve |
 | `guides/weekly-v1.md` | Your setup app | The weekly check |
-| `guides/sync-v1.md` | Every other app | The weekly sync |
+| `guides/sync-v1.md` | Every other assistant | The weekly sync |
 | `guides/controlled-v1.md` | Your setup app | Moves an Open setup to the Controlled setup |
 | `prompts/standing-instruction.md` | You | The instruction to paste into each assistant's settings |
 | `prompts/export.md` | You | The prompt that gets an assistant to list what it knows about you |
