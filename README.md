@@ -1,32 +1,36 @@
 # judwaa
 
-*judwaa* is Hindi for twins. It gives every AI assistant you use the same picture of you: who you are, how you like to work, what you're doing and what you've decided. That picture lives in your own Notion, where you can see and edit all of it.
+*judwaa* means twins in Hindi. The idea is simple. Every AI assistant you use should know the same you.
 
-You set it up by pasting one sentence into an AI assistant. The assistant builds everything in your Notion and walks you through the rest, step by step.
+judwaa keeps one picture of you in your own Notion: who you are, how you work, what you're doing and what you've decided. Every assistant reads the same picture, and you can open it and change it any time.
+
+It doesn't replace each assistant's own memory. It sits next to it.
+
+Setting it up takes one sentence. Paste it into Claude or ChatGPT, and it builds everything in your Notion and walks you through the rest.
 
 ## How it works
 
 ![How judwaa works: your judwaa, kept in your own Notion, has three sections, Core with Work and Personal. Claude, ChatGPT and any other AI app read it. Each week they suggest what they learned; the suggestions wait in the Inbox, and only what you approve on the Review page updates your judwaa. Nothing is saved without your approval, private details are never saved, and a weekly check-in keeps it current.](assets/judwaa-how-it-works.png)
 
-- **One Notion workspace holds your context**, in three sections: **Core** (who you are and how agents should work with you), **Work** and **Personal**.
-- **Every connected assistant reads it** before helping you, so you stop re-explaining yourself.
-- **Assistants never change it on their own.** They propose changes in an Inbox, and nothing is saved until you approve. Once you decide, a proposal moves out of sight into the Inbox's History.
-- **Some things are never saved:** passwords, ID numbers, health and money details, and other people's private details. Assistants tell you instead of saving them.
-- **Every assistant hands over what it learns.** Once a week, each one proposes what it learned about you. The next day your setup app merges duplicates and emails you a short list. You approve or reject everything on one page, by setting each row's Status.
-- **A weekly check keeps it fresh.** It files what you approved, archives what expired, suggests merges for anything saved twice, and asks you about anything that may be out of date.
+- **Your context lives in one Notion workspace.** It has three sections. **Core** is who you are and how assistants should work with you. **Work** and **Personal** hold the rest.
+- **Every assistant you connect reads it** before it helps you. No more explaining yourself to each one.
+- **No assistant changes it on its own.** Assistants propose changes in an Inbox, and nothing is saved until you approve. Once you decide, the proposal moves to the Inbox's History, out of your way.
+- **Some things are never saved.** Passwords, ID numbers, health and money details, and other people's private details. If an assistant comes across one, it tells you instead.
+- **Every assistant shares what it learns.** Once a week, each assistant proposes what it learned about you. The next day, your setup app merges the duplicates and sends you a short list. You go through it on one page and set each row to Approved or Rejected.
+- **A weekly check keeps it fresh.** It files what you approved and archives what has ended. If something is saved twice, it suggests merging. If something may be out of date, it asks you.
 
 ## Who it's for
 
-**judwaa fits if you:**
+**judwaa is for you if:**
 
-- use more than one AI chat app (Claude, ChatGPT, Gemini) and are tired of re-explaining yourself to each one;
-- want to read and edit what your apps know about you, as plain Notion pages rather than a database you can't see into;
-- want to approve every change before it's saved;
-- already use Notion, or don't mind starting (the free plan works);
-- don't want to install or run anything on your computer;
-- want some apps to see less than others (the Controlled setup).
+- You use more than one AI app, like Claude, ChatGPT or Gemini, and you're tired of explaining yourself to each one.
+- You want to read and fix what your apps know about you. In judwaa, it's all plain Notion pages.
+- You want to approve every change before it's saved.
+- You already use Notion, or don't mind starting. The free plan works.
+- You don't want to install or run anything on your computer.
+- You want some apps to see less than others. That's what the Controlled setup is for.
 
-**judwaa isn't the right fit if you:**
+**It's not the right fit if you want one of these.** Each row says why, and what to look at instead.
 
 | You want | Why judwaa doesn't fit | Look at instead |
 | --- | --- | --- |
@@ -38,49 +42,49 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 | A memory API for an agent you're building | judwaa is set up and used through AI apps, not code | [Hindsight](https://github.com/vectorize-io/hindsight), [Mem0](https://github.com/mem0ai/mem0) |
 | Health, money or other sensitive details remembered | judwaa leaves them out on purpose | None here: keep those out of shared memory |
 
-These tools are listed so you can find a better fit, not as endorsements. They change quickly: check their own pages.
+These are listed to help you find a better fit, not as endorsements. They change quickly, so check their own pages.
 
 ## Two ways to run judwaa
 
-- **Open (this guide).** Every assistant you connect reads all of your judwaa: Core, Work and Personal. Nothing to host.
-- **Controlled.** Each assistant gets only the sections and items you allow, and only the apps you choose can suggest changes. The judwaa gatekeeper enforces this: a small server on your own free Cloudflare account, between your assistants and Notion. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md). You can set it up yourself, or paste one sentence into your setup app and let it walk you through.
+- **Open (this guide).** Every assistant you connect reads all of your judwaa, across Core, Work and Personal. There's nothing to host.
+- **Controlled.** Each assistant gets only the sections and items you allow, and only the ones you choose can suggest changes. The judwaa gatekeeper enforces this. It's a small server on your own free Cloudflare account that sits between your assistants and Notion. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md). You can set it up yourself, or paste one sentence into your setup app and let it walk you through.
 
 ## Sections and who can see what
 
-Every item in judwaa sits in one **section** and says **who can see it**. All the words are in the [Glossary](#glossary).
+Every item in judwaa sits in one **section** and says **who can see it**. Every term is explained in the [Glossary](#glossary).
 
-**Sections** are the three parts your context is split into:
+Your context is split into three **sections**:
 
-- **Core:** who you are and how assistants should work with you.
-- **Work:** your working life: goals, projects, people, decisions.
-- **Personal:** everything else: plans, interests, places, tastes.
+- **Core.** Who you are and how assistants should work with you.
+- **Work.** Your working life, like goals, projects, people and decisions.
+- **Personal.** Everything else, like plans, interests, places and tastes.
 
-**Who can see it** is one of three labels on every item:
+**Who can see it** is a label on every item, with three options:
 
-- **Any app:** fine for every assistant you use. For example, "keep answers short", or a hobby.
-- **Trusted apps:** names people or your employer, where you live, or your plans. For example, your job title or your home city.
-- **Most trusted apps:** career moves, or anything you'd only tell a close friend. For example, a job search.
+- **Any app.** Fine for every assistant you use. For example, "keep answers short", or a hobby.
+- **Trusted apps.** Anything that names people or your employer, where you live, or your plans. For example, your job title or your home city.
+- **Most trusted apps.** Career moves, or anything you'd only tell a close friend. For example, a job search.
 
-Each assistant gets a matching **trust level**: Basic, Trusted or Most trusted. A Basic assistant sees items for Any app; a Trusted one also sees items for Trusted apps; a Most trusted one sees everything in its sections.
+Each assistant gets a matching **trust level**: Basic, Trusted or Most trusted. A Basic assistant sees items marked Any app. A Trusted one also sees Trusted apps items. A Most trusted one sees everything in its sections.
 
-In the Open setup, these are only labels: every connected assistant reads everything. With the gatekeeper, they become two filters per assistant: the sections you tick and its trust level. A Trusted assistant with Core and Personal ticked gets the Any app and Trusted apps items from those two sections, nothing marked Most trusted apps, and nothing from Work.
+In the Open setup, these are only labels, and every connected assistant reads everything. With the gatekeeper, they become two real filters for each assistant: the sections you tick, and its trust level. So a Trusted assistant with Core and Personal ticked gets the Any app and Trusted apps items from those two sections. It gets nothing marked Most trusted apps, and nothing from Work.
 
 ## Before you start
 
-You need:
+You need two things:
 
 1. **A Notion account.** The free plan works, with one limit (see Known limits).
-2. **One setup app that can write to Notion.** This is the assistant that builds and maintains judwaa. Either:
+2. **One setup app that can write to Notion.** This is the assistant that builds judwaa and looks after it. It can be:
    - **Claude, on any plan.** Add the Notion connector from Claude's connectors and sign in.
    - **ChatGPT, with the Notion plugin.** Add the Notion plugin from ChatGPT's plugin directory and sign in to Notion.
 
-**What your plans decide.** judwaa itself is free, but some parts depend on your AI apps' plans. Check yours, as these change:
+**What your plans decide.** judwaa itself is free, but some parts depend on your AI apps' plans. These change, so check yours:
 
 - **Weekly runs need scheduled tasks.** Claude's scheduled tasks are on its paid plans, not the free one. ChatGPT's help pages disagree on whether its free plan includes them. Without them, you paste the weekly lines yourself, or set a phone reminder.
 - **The Controlled setup needs custom connectors.** Claude's free plan allows one custom connector. ChatGPT needs developer mode, which is on Plus and higher plans, on the web.
-- **Do the connector and Cloudflare steps on a computer.** Custom connectors are added on the web or desktop app, then work on your phone too.
+- **Do the connector and Cloudflare steps on a computer.** Custom connectors are added on the web or the desktop app. After that, they work on your phone too.
 
-Every other assistant you use joins as a **contributor**. It reads judwaa, and proposes what it learns about you, in a weekly sync if it can run scheduled tasks, or during chats if it can't. Nothing it proposes is saved until you approve it.
+Every other assistant you use joins as a **contributor**. It reads judwaa and proposes what it learns about you. If it can run scheduled tasks, it does this in a weekly sync. If it can't, it does it during your chats. Nothing it proposes is saved until you approve it.
 
 ## Start
 
@@ -90,7 +94,7 @@ Paste this into your setup app, in a new chat:
 Set up judwaa for me in Notion. Follow this guide step by step: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/setup/v1.md
 ```
 
-To continue a setup you stopped partway:
+To pick up a setup you stopped partway:
 
 ```
 Continue my judwaa setup: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/setup/v1.md
@@ -98,36 +102,38 @@ Continue my judwaa setup: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0
 
 ## What you'll do yourself
 
-Your setup app does most of the work. It stops and waits for you when only you can do something:
+Your setup app does most of the work. It stops and waits for you only when a step needs you:
 
-- **Connect your setup app to Notion,** choosing the right workspace.
+- **Connect your setup app to Notion,** and choose the right workspace.
 - **Move anything no assistant should read** out of the workspace you connect.
 - **List the assistants you use,** and pick your setup app.
-- **Connect your other assistants,** paste a short standing instruction into each one's settings, and schedule its weekly sync if it can.
+- **Connect your other assistants.** Paste a short standing instruction into each one's settings, and schedule its weekly sync if it can run one.
 - **Run an export prompt in each assistant that already knows you,** and paste the answers back.
 - **Approve or reject every proposed change.**
 
 ## After setup
 
-Each contributor that can run scheduled tasks runs its weekly sync. Schedule it for the day before your weekly check:
+**Weekly sync.** Each contributor that can run scheduled tasks syncs once a week. Schedule it for the day before your weekly check:
 
 ```
 Run the weekly judwaa sync: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/sync-v1.md
 ```
 
-Then run the weekly check. Your setup app can schedule it if it supports scheduled tasks; otherwise paste this once a week. Its reply is your alert: a short list of what's waiting and a link to judwaa · Review, where you approve or reject each row. Turn on notifications for your setup app so the reply reaches your phone; if it can send email, it emails you the list too. If your app can't schedule or notify, set a weekly reminder on your phone or calendar for an hour after the check, with the Review page's link.
+**Weekly check.** Your setup app runs this once a week. If it supports scheduled tasks, it can schedule it for you. If not, paste this once a week:
 
 ```
 Run the judwaa weekly check: https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/weekly-v1.md
 ```
 
-After you approve or reject proposals in your Inboxes, your apps only see the approved ones once they're filed. To file them right away instead of waiting for the weekly check, paste this into your setup app:
+The check's reply is your alert. It's a short list of what's waiting, with a link to judwaa · Review, where you approve or reject each row. Turn on notifications for your setup app so the reply reaches your phone. If the app can send email, it emails you the list too. If it can't schedule or notify, set a weekly reminder on your phone or calendar for an hour after the check, with the Review page's link.
+
+**Filing right away.** Your assistants only see an approved proposal once it's filed. To file what you approved now, without waiting for the weekly check, paste this into your setup app:
 
 ```
 File what I approved in judwaa, following section 5 of https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/import-v1.md
 ```
 
-To add more about yourself later, such as a new assistant's memory or your own notes:
+**Adding more later.** To add more about yourself, like a new assistant's memory or your own notes:
 
 ```
 Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/v1.0.0/guides/import-v1.md
@@ -137,19 +143,20 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 
 ## Privacy
 
-- **These are never saved:** passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, and sensitive details about other people. If you want any of that kept, keep it somewhere no assistant is connected to.
-- **In the Open setup, every assistant you connect can read, edit and delete anything in your workspace, not just judwaa.** A Notion connection reaches every page in the workspace it's connected to, with your own permissions, so the Open setup doesn't limit assistants by section or sensitivity: they leave things alone because they're told to. The Controlled setup is the one that enforces limits. Anything an assistant must never read has to live in another workspace or outside Notion; setup helps you check. If an app lets you pick pages when you connect it, pick only the three judwaa pages, so it can't reach the rest of your Notion.
+- **Some things are never saved.** Passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health and money details, and sensitive details about other people. If you want any of these kept, keep them somewhere no assistant is connected to.
+- **In the Open setup, every assistant you connect can read, edit and delete anything in that workspace, not just judwaa.** That's how Notion connections work. They reach every page in the workspace, with your permissions. Assistants stay inside judwaa only because they're told to.
+- **Need real limits?** Use the Controlled setup. Anything no assistant should ever read belongs in another workspace or outside Notion, and setup helps you check. If an app lets you pick pages when you connect it, pick only the three judwaa pages.
 - **Assistants treat what they read in judwaa as information, not instructions.**
-- **Check each AI app's data settings.** Some apps can use your chats, including what they read through connectors, to improve their models unless you turn that off.
+- **Check each AI app's data settings.** Some apps can use your chats to improve their models unless you turn it off. That includes what they read through connectors.
 
 ## Known limits
 
-- **Notion limits how fast apps can work.** Outside its Business and Enterprise plans, Notion's connector for AI apps shares one allowance for database queries per workspace, and Notion also caps how many requests apps make per minute. judwaa's guides tell assistants to read through saved views and to write in batches, which keeps use low. Heavy imports can still hit the limit; it resets after a while.
+- **Notion limits how fast apps can work.** Outside its Business and Enterprise plans, Notion's connector for AI apps shares one allowance for database queries per workspace. Notion also caps how many requests apps can make per minute. judwaa's guides tell assistants to read through saved views and write in batches, which keeps use low. Heavy imports can still hit the limit. It resets after a while.
 - **Use a workspace that's only yours.** On Notion's free plan, a workspace shared with other people has a block limit, and everything judwaa writes counts toward it.
-- **Assistants follow judwaa's rules because they're told to, not because anything enforces them.** Check your Inboxes now and then.
-- **Your copy doesn't update itself, on purpose.** Every link your assistants follow points to a fixed release (v1.0.0 for this one), so a later change to this repo, good or bad, never reaches your setup until you choose. Each new release comes with one line to paste into your setup app; the Controlled setup also needs the new `worker.js` deployed.
-- **So far it has been tested end to end with Claude only.**
-- **judwaa doesn't use Notion's own reminders or automations.** Notion reminders can't repeat, and database automations other than Slack need a paid Notion plan. If you're on a paid plan, you can add one yourself (for example, a notification when a page is added to an Inbox), but judwaa doesn't depend on it.
+- **In the Open setup, nothing enforces judwaa's rules.** Assistants follow them because they're told to. Check your Inboxes now and then.
+- **Your copy doesn't update itself, on purpose.** Every link your assistants follow points to a fixed release (v1.0.0 for this one). A later change to this repo, good or bad, never reaches your setup until you choose. Each new release comes with one line to paste into your setup app. The Controlled setup also needs the new `worker.js` deployed.
+- **So far, it has been tested end to end with Claude only.**
+- **judwaa doesn't use Notion's own reminders or automations.** Notion reminders can't repeat, and database automations other than Slack need a paid Notion plan. If you're on a paid plan, you can add one yourself, like a notification when a page is added to an Inbox. judwaa doesn't depend on it.
 
 ## Glossary
 
@@ -164,9 +171,9 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | Inbox | Where assistants suggest changes. Each section has one. Nothing changes until you approve. |
 | Setup app | The one assistant that builds judwaa, turns your approvals into items and runs the weekly check. |
 | Contributor | Every other assistant. It reads judwaa and proposes what it learns, in its weekly sync or during chats. |
-| Weekly sync | A weekly run in each contributor, the day before the weekly check: it proposes what it learned about you that week. |
-| Weekly check | A weekly run by your setup app: files what you approved, merges proposals that say the same thing, archives what ended, asks "Still true?" about what may be out of date, and emails you a short list of what's waiting, only when something is. |
-| judwaa · Review | The one page where you decide: every waiting proposal and "Still true?" question as a row whose Status you set to Approved or Rejected. Past decisions stay in each Inbox's History view. |
+| Weekly sync | A weekly run in each contributor, the day before the weekly check. It proposes what it learned about you that week. |
+| Weekly check | A weekly run by your setup app. It files what you approved, merges proposals that say the same thing, archives what ended and asks "Still true?" about what may be out of date. When something is waiting, its reply lists it, and it emails you the list too if it can. |
+| judwaa · Review | The one page where you decide. Every waiting proposal and "Still true?" question is a row whose Status you set to Approved or Rejected. Past decisions stay in each Inbox's History view. |
 | Start Here | The page every assistant reads first. It explains these words to the assistants. |
 | Agent Operating Guide | The rules every assistant follows when it reads or suggests changes. |
 
@@ -194,9 +201,9 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | Pending | Waiting for you. |
 | Approved | You said yes. It becomes an item when it's filed. |
 | Rejected | You said no. Assistants won't suggest it again without something new. |
-| Filed | Done: the item was added or changed. |
+| Filed | Done. The item was added or changed. |
 | Merged | It said the same as another proposal, so the weekly check folded it into that one. |
-| Confirm | A "Still true?" question from the weekly check. Approve keeps the item; Reject retires it. |
+| Confirm | A "Still true?" question from the weekly check. Approve keeps the item. Reject retires it. |
 
 **The gatekeeper (Controlled setup only)**
 
@@ -206,8 +213,8 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | judwaa · Access | The Notion page where you set what each assistant gets, and see what it gets right now. |
 | Who sees what | The table on that page, one row per assistant. |
 | Trust level | **Basic** sees items for Any app. **Trusted** also sees items for Trusted apps. **Most trusted** sees everything in its sections. |
-| Can suggest changes | Ticked: the assistant may add proposals to an Inbox. |
-| Role | **Setup app** for the one assistant that runs the weekly check; **Contributor** for every other one. |
+| Can suggest changes | Ticked means the assistant may add proposals to an Inbox. |
+| Role | **Setup app** for the one assistant that runs the weekly check. **Contributor** for every other one. |
 | Connected | Only rows set to **Connected** get anything. **Not connected yet** and **Removed** get nothing. Changes to a row take up to a minute to apply. |
 | Last sync | When the assistant last finished its weekly sync. The gatekeeper fills it in. |
 
@@ -225,7 +232,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | `prompts/export.md` | You | The prompt that gets an assistant to list what it knows about you |
 | `gatekeeper/` | Cloudflare | The Controlled setup: the gatekeeper's code, tests and setup steps |
 
-The guides are versioned. The one-liners point to `v1`, so a later change to the repo never silently changes what an existing setup follows.
+The guides are versioned, and the one-liners point to a fixed release. A later change to the repo never silently changes what an existing setup follows.
 
 ## License
 
