@@ -15,6 +15,31 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 - **Every assistant hands over what it learns.** Once a week, each one proposes what it learned about you. The next day your setup app merges duplicates and emails you a short list. You approve or reject everything on one page, by setting each row's Status.
 - **A weekly check keeps it fresh.** It files what you approved, archives what expired, suggests merges for anything saved twice, and asks you about anything that may be out of date.
 
+## Who it's for
+
+**judwaa fits if you:**
+
+- use more than one AI chat app (Claude, ChatGPT, Gemini) and are tired of re-explaining yourself to each one;
+- want to read and edit what your apps know about you, as plain Notion pages rather than a database you can't see into;
+- want to approve every change before it's saved;
+- already use Notion, or don't mind starting (the free plan works);
+- don't want to install or run anything on your computer;
+- want some apps to see less than others (the Controlled setup).
+
+**judwaa isn't the right fit if you:**
+
+| You want | Why judwaa doesn't fit | Look at instead |
+| --- | --- | --- |
+| Memory that saves itself, with no review | Every change waits for your approval, which takes a few minutes a week | [OpenMemory](https://mem0.ai/openmemory) by Mem0, or Notion's own [Memories](https://www.notion.com/help/view-your-notion-agent-memories) |
+| Memory for coding work: repo decisions, conventions, past sessions | judwaa holds who you are and how you work, not project history | [MemPalace](https://github.com/MemPalace/mempalace), [Hindsight](https://github.com/vectorize-io/hindsight), Notion's [Lore](https://github.com/makenotion/lore) |
+| Your conversations kept word for word and searchable | judwaa keeps short, approved summaries, never transcripts | [MemPalace](https://github.com/MemPalace/mempalace) |
+| Nothing leaving your own computer | judwaa lives in Notion's cloud | [MemPalace](https://github.com/MemPalace/mempalace), [Mnemosyne](https://github.com/mnemosyne-oss/mnemosyne) |
+| One shared memory for a team | judwaa is built for one person | Notion's [Lore](https://github.com/makenotion/lore) |
+| A memory API for an agent you're building | judwaa is set up and used through AI apps, not code | [Hindsight](https://github.com/vectorize-io/hindsight), [Mem0](https://github.com/mem0ai/mem0) |
+| Health, money or other sensitive details remembered | judwaa leaves them out on purpose | None here: keep those out of shared memory |
+
+These tools are listed so you can find a better fit, not as endorsements. They change quickly: check their own pages.
+
 ## Two ways to run judwaa
 
 - **Open (this guide).** Every assistant you connect reads all of your judwaa: Core, Work and Personal. Nothing to host.
