@@ -17,11 +17,11 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 ## Two ways to run judwaa
 
 - **Simple (this guide).** Every assistant you connect can read all of your judwaa: Core, Work and Personal.
-- **Selective (early, being tested).** A small gatekeeper runs on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and sensitivity level you allow, and only the apps you choose can suggest changes. Code and steps are in [`gatekeeper/`](gatekeeper/README.md); it hasn't been tested against a live workspace yet.
+- **Selective (early, being tested).** A small gatekeeper runs on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and items its trust level allows, and only the apps you choose can suggest changes. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md).
 
-## Sections and sensitivity
+## Sections and who can see what
 
-Every item in judwaa sits in one **section** and has one **sensitivity** level.
+Every item in judwaa sits in one **section** and says **who can see it**.
 
 **Sections** are the three parts your context is split into:
 
@@ -29,13 +29,15 @@ Every item in judwaa sits in one **section** and has one **sensitivity** level.
 - **Work:** your working life: goals, projects, people, decisions.
 - **Personal:** everything else: plans, interests, places, tastes.
 
-**Sensitivity** says how widely an item may travel:
+**Who can see it** is one of three labels on every item:
 
-- **Shareable:** fine for any assistant you use. For example, "keep answers short", or a hobby.
-- **Internal:** names people or your employer, where you live, or your plans. For example, your job title or your home city.
-- **Private:** career moves, or anything you'd only tell a close friend. For example, a job search.
+- **Any app:** fine for every assistant you use. For example, "keep answers short", or a hobby.
+- **Trusted apps:** names people or your employer, where you live, or your plans. For example, your job title or your home city.
+- **Most trusted apps:** career moves, or anything you'd only tell a close friend. For example, a job search.
 
-In the simple setup, both are only labels: every connected assistant reads every section at every level. With the gatekeeper, they become two filters, set per assistant. You tick the sections it may open and pick the highest level it may see, and it gets an item only if both allow it. An assistant with Core and Personal, up to Internal, gets Shareable and Internal items from those two sections, no Private items, and nothing from Work.
+Each assistant gets a matching **trust level**: Basic, Trusted or Most trusted. A Basic assistant sees items for Any app; a Trusted one also sees items for Trusted apps; a Most trusted one sees everything in its sections.
+
+In the simple setup, these are only labels: every connected assistant reads everything. With the gatekeeper, they become two filters per assistant: the sections you tick and its trust level. A Trusted assistant with Core and Personal ticked gets the Any app and Trusted apps items from those two sections, nothing marked Most trusted apps, and nothing from Work.
 
 ## Before you start
 

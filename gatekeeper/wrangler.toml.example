@@ -11,7 +11,8 @@ JUDWAA_CONFIG = '''
 {
   "items":   { "core": "CORE_ITEMS_ID", "work": "WORK_ITEMS_ID", "personal": "PERSONAL_ITEMS_ID" },
   "inboxes": { "core": "CORE_INBOX_ID", "work": "WORK_INBOX_ID", "personal": "PERSONAL_INBOX_ID" },
-  "apps": "WHO_SEES_WHAT_ID"
+  "apps": "WHO_SEES_WHAT_ID",
+  "access_page": "ACCESS_PAGE_ID"
 }
 '''
 

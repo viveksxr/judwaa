@@ -28,10 +28,10 @@ Use this when the person gives you a memory export (from `prompts/export.md`) or
   - Permanent: identity, values, rules.
   - Living: current situation, projects, tastes and routines. Set Review every (days) between 30 and 365, by how fast the thing changes.
   - Temporary: a single piece of work in progress or a dated plan. Expires on the end date, or 30 days from today.
-- **Sensitivity:**
-  - Shareable by default.
-  - Internal if it names people, employers, where they live or their plans.
-  - Private for career moves or anything they'd only tell a close friend.
+- **Who can see it:**
+  - Any app by default.
+  - Trusted apps if it names people, employers, where they live or their plans.
+  - Most trusted apps for career moves or anything they'd only tell a close friend.
 - **Source:** Imported for exports, Stated if the person told you directly, Inferred for your own conclusions (with Confidence Medium or Low).
 
 **Group the lines.** Make one proposal per thing (a person, a project, a set of related preferences), not one per line. Several lines about the same thing become one proposal.
@@ -54,7 +54,7 @@ Fill in these columns:
 - **Proposed type** and **Proposed subtype.**
 - **Proposed by:** the app the export came from.
 - **Target:** for Update, Retire and Link.
-- **Change:** for Add, the whole item: Title, Summary, Lifespan, Review every (days) or Expires on, Sensitivity, Domain, Source, Confidence, Details.
+- **Change:** for Add, the whole item: Title, Summary, Lifespan, Review every (days) or Expires on, Who can see it, Domain, Source, Confidence, Details.
 - **Reason:** where it came from, when it was last mentioned, and anything the person should check before approving.
 
 Write summaries in plain language, in the third person ("Prefers quiet places"), without em dashes. Create proposals in batches, one batch per Inbox.

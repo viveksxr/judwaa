@@ -1,15 +1,17 @@
 # judwaa gatekeeper (selective option)
 
-The gatekeeper is a small server that sits between your AI apps and your judwaa in Notion. Apps stop connecting to Notion directly. Each one connects to the gatekeeper with its own key, and the gatekeeper gives it only what its row in your **Who sees what** table allows:
+The gatekeeper is a small server that sits between your AI apps and your judwaa in Notion. Apps stop connecting to Notion directly. Each one connects to the gatekeeper with its own key, and the gatekeeper gives it only what its row in your **Who sees what** table allows. That table lives on one page, **judwaa · Access**, together with a box showing exactly what each app sees.
 
 - **Sections:** the parts of judwaa it may open. Tick Core, Work and Personal separately. If Work isn't ticked, the app gets no Work item at all.
-- **Sensitivity up to:** inside those sections, the highest level it may see. Every item is labelled Shareable, Internal or Private (see the main README). "Up to Internal" means Shareable and Internal items, never Private ones. Only Active items are ever returned.
-An item reaches an app only if both allow it. For example, an app with Core and Personal ticked, up to Shareable, gets the Shareable items in Core and Personal and nothing else.
+- **Trust level:** inside those sections, which items it gets. Every item says who can see it: Any app, Trusted apps or Most trusted apps (see the main README). A **Basic** app gets items for Any app; a **Trusted** app also gets items for Trusted apps; a **Most trusted** app gets everything. Only Active items are ever returned.
+
+An item reaches an app only if both allow it. For example, a Basic app with Core and Personal ticked gets the Any app items in Core and Personal and nothing else.
 
 - **Changes:** only apps with "Can suggest changes" ticked can add proposals, and only to an Inbox. Nothing changes until you approve.
 - **Filing:** every ten minutes, it files the proposals you approved, if they're written in judwaa's format. Anything it can't read clearly is left for your setup app.
+- **Access view:** every ten minutes, it rebuilds the "What each app sees right now" box on judwaa · Access: one line per app with its trust level, sections and item count, and inside it a link to every item that app gets. It only rewrites the box when something changed.
 
-Status: early, built for one person. It's tested against a stand-in for Notion (`node --test gatekeeper/test/worker.test.mjs`), not yet against a live workspace.
+Status: early, built for one person, and running on one live workspace. Tests: `node --test gatekeeper/test/worker.test.mjs`.
 
 ## What it doesn't do
 
@@ -22,9 +24,15 @@ Status: early, built for one person. It's tested against a stand-in for Notion (
 
 You need your judwaa in Notion, a free Cloudflare account, and about 30 minutes.
 
-### 1. Fill in the Who sees what table
+### 1. Make the Access page
 
-In judwaa · Core, the Who sees what table needs these columns: App, Core, Work, Personal, **Sensitivity up to** (Shareable, Internal, Private), **Can suggest changes** (checkbox), Role and Connected (Connected, Not connected yet, Removed). One row per app; the App name must match the name you give its key in step 4. An app with no level set, or set to Removed, gets nothing.
+Ask your setup app: "Set up judwaa's Access page following step 1 of https://raw.githubusercontent.com/viveksxr/judwaa/main/gatekeeper/README.md". It should:
+
+1. Create a page **judwaa · Access** inside judwaa · Core, with a short note on how trust levels work.
+2. Put an inline table **Who sees what** on it, with these columns: App (title), Core, Work, Personal (checkboxes), **Trust level** (Basic, Trusted, Most trusted), **Can suggest changes** (checkbox), Role (Setup app, Read-only), Connected (Connected, Not connected yet, Removed) and Notes. One row per app.
+3. Only for setups made before December 2026: rename each Items table's Sensitivity column to **Who can see it**, with the options Any app, Trusted apps and Most trusted apps, and move every item across (Shareable becomes Any app, Internal becomes Trusted apps, Private becomes Most trusted apps).
+
+The App name must match the name you give its key in step 4. An app with no trust level, no section ticked, or set to Removed gets nothing. The gatekeeper adds the "What each app sees right now" box at the bottom of the page by itself.
 
 ### 2. Give the gatekeeper its own Notion connection
 
@@ -35,7 +43,7 @@ In judwaa · Core, the Who sees what table needs these columns: App, Core, Work,
 
 ### 3. Note your data source IDs
 
-Ask your setup app: "Give me the data source IDs of judwaa's Core Items, Core Inbox, Work Items, Work Inbox, Personal Items, Personal Inbox and Who sees what, as JSON in the shape of `gatekeeper/wrangler.toml.example`."
+Ask your setup app: "Give me the data source IDs of judwaa's Core Items, Core Inbox, Work Items, Work Inbox, Personal Items, Personal Inbox and Who sees what, and the page ID of judwaa · Access, as JSON in the shape of `gatekeeper/wrangler.toml.example`."
 
 ### 4. Make one key per app
 

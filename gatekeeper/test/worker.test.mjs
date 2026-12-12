@@ -1,12 +1,13 @@
-// Run with: node --test gatekeeper/test
+// Run with: node --test gatekeeper/test/worker.test.mjs
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import worker, { parseChange, autoFile, _clearPolicyCache, itemFilter, policyFromRow } from "../worker.js";
+import worker, { parseChange, autoFile, refreshAccessView, normalizeLevel, _clearPolicyCache, itemFilter, policyFromRow } from "../worker.js";
 
 const IDS = {
   items: { core: "ds-core-items", work: "ds-work-items", personal: "ds-personal-items" },
   inboxes: { core: "ds-core-inbox", work: "ds-work-inbox", personal: "ds-personal-inbox" },
   apps: "ds-apps",
+  access_page: "access-page",
 };
 const KEYS = {
   "claude-key-0123456789abcdef": "Claude",
@@ -32,7 +33,7 @@ function appRow(name, { core, work, personal, level, suggest, role, connected })
       Core: cb(core),
       Work: cb(work),
       Personal: cb(personal),
-      "Sensitivity up to": sel(level),
+      "Trust level": sel(level),
       "Can suggest changes": cb(suggest),
       Role: sel(role),
       Connected: sel(connected),
@@ -52,7 +53,7 @@ function item(id, name, type, sensitivity, status = "Active", summary = "") {
       Details: { rich_text: [] },
       Domain: { multi_select: [] },
       Lifespan: sel("Permanent"),
-      Sensitivity: sel(sensitivity),
+      "Who can see it": sel(sensitivity),
       Status: sel(status),
       "Last confirmed": { date: { start: "2026-12-12" } },
     },
@@ -61,27 +62,31 @@ function item(id, name, type, sensitivity, status = "Active", summary = "") {
 
 let calls;
 let db;
+let blocks;
+let nextBlock;
 
 beforeEach(() => {
   _clearPolicyCache();
   calls = [];
   db = {
     "ds-apps": [
-      appRow("Claude", { core: true, work: true, personal: true, level: "Private", suggest: true, role: "Setup app", connected: "Connected" }),
-      appRow("ChatGPT", { core: true, work: false, personal: true, level: "Shareable", suggest: false, role: "Read-only", connected: "Connected" }),
-      appRow("Instinct", { core: true, work: true, personal: true, level: "Private", suggest: false, role: "Read-only", connected: "Removed" }),
+      appRow("Claude", { core: true, work: true, personal: true, level: "Most trusted", suggest: true, role: "Setup app", connected: "Connected" }),
+      appRow("ChatGPT", { core: true, work: false, personal: true, level: "Basic", suggest: false, role: "Read-only", connected: "Connected" }),
+      appRow("Instinct", { core: true, work: true, personal: true, level: "Most trusted", suggest: false, role: "Read-only", connected: "Removed" }),
     ],
-    "ds-core-items": [item("c1", "Plain, human writing", "Guidance", "Shareable"), item("c2", "Home base", "Self", "Internal")],
-    "ds-work-items": [item("w1", "Gaurav", "World", "Internal")],
+    "ds-core-items": [item("c1", "Plain, human writing", "Guidance", "Any app"), item("c2", "Home base", "Self", "Trusted apps")],
+    "ds-work-items": [item("w1", "Gaurav", "World", "Trusted apps")],
     "ds-personal-items": [
-      item("p1", "Coffee", "Self", "Shareable"),
-      item("p2", "Resume and LinkedIn refresh", "Work", "Private"),
-      item("p3", "Old trip", "Work", "Shareable", "Archived"),
+      item("p1", "Coffee", "Self", "Any app"),
+      item("p2", "Resume and LinkedIn refresh", "Work", "Most trusted apps"),
+      item("p3", "Old trip", "Work", "Any app", "Archived"),
     ],
     "ds-core-inbox": [],
     "ds-work-inbox": [],
     "ds-personal-inbox": [],
   };
+  blocks = { "access-page": [{ id: "intro", type: "paragraph", paragraph: { rich_text: t("Intro") }, has_children: false }] };
+  nextBlock = 0;
   globalThis.fetch = async (url, init) => {
     const u = new URL(url);
     const body = init.body ? JSON.parse(init.body) : undefined;
@@ -101,6 +106,30 @@ beforeEach(() => {
       return new Response("{}", { status: 404 });
     }
     if (u.pathname === "/v1/pages" && init.method === "POST") return Response.json({ id: "new-page" });
+    const kids = u.pathname.match(/^\/v1\/blocks\/([^/]+)\/children$/);
+    if (kids && init.method === "GET") {
+      const list = (blocks[kids[1]] || []).map((b) => ({ ...b, has_children: (blocks[b.id] || []).length > 0 }));
+      return Response.json({ results: list, has_more: false });
+    }
+    if (kids && init.method === "PATCH") {
+      const add = (parent, children) =>
+        children.map((c) => {
+          const id = `b${++nextBlock}`;
+          const { children: sub, ...rest } = c[c.type];
+          // Notion hands rich text back with plain_text filled in.
+          const rt = (rest.rich_text || []).map((r) => (r.type === "text" ? { ...r, plain_text: r.text.content } : r));
+          const stored = { id, type: c.type, [c.type]: { ...rest, rich_text: rt } };
+          (blocks[parent] ||= []).push(stored);
+          if (sub) add(id, sub);
+          return stored;
+        });
+      return Response.json({ results: add(kids[1], body.children) });
+    }
+    const blk = u.pathname.match(/^\/v1\/blocks\/([^/]+)$/);
+    if (blk && init.method === "DELETE") {
+      for (const k of Object.keys(blocks)) blocks[k] = blocks[k].filter((b) => b.id !== blk[1]);
+      return Response.json({});
+    }
     if (pg && init.method === "PATCH") return Response.json({ id: pg[1] });
     return new Response("{}", { status: 400 });
   };
@@ -171,14 +200,14 @@ test("an app can't read a section that isn't ticked for it", async () => {
   assert.ok(!calls.some((c) => c.path.includes("ds-work-items")), "Work items were never queried");
 });
 
-test("items above an app's sensitivity never come back, even if Notion returned them", async () => {
+test("items above an app's trust level never come back, even if Notion returned them", async () => {
   const res = await callTool("chatgpt-key-0123456789abcdef", "get_context", { section: "personal" });
   const out = res.content[0].text;
   assert.match(out, /Coffee/);
   assert.doesNotMatch(out, /Resume/);
   assert.doesNotMatch(out, /Old trip/, "archived items are left out");
   const q = calls.find((c) => c.path.includes("ds-personal-items"));
-  assert.deepEqual(q.body.filter.and[1], { or: [{ property: "Sensitivity", select: { equals: "Shareable" } }] });
+  assert.deepEqual(q.body.filter.and[1], { or: [{ property: "Who can see it", select: { equals: "Any app" } }] });
 });
 
 test("search only covers the app's own sections", async () => {
@@ -189,7 +218,7 @@ test("search only covers the app's own sections", async () => {
   assert.ok(!queried.some((p) => p.includes("ds-work-items")));
 });
 
-test("the setup app sees Private items", async () => {
+test("a most trusted app sees items for most trusted apps", async () => {
   const res = await callTool("claude-key-0123456789abcdef", "get_context", { section: "personal" });
   assert.match(res.content[0].text, /Resume/);
 });
@@ -227,7 +256,7 @@ test("suggest_change creates a pending proposal in the right Inbox", async () =>
   assert.deepEqual(post.body.properties.Target.relation, [{ id: "p1" }]);
 });
 
-test("suggest_change refuses a target from another section and an unknown sensitivity level", async () => {
+test("suggest_change refuses a target from another section and an unknown level", async () => {
   const wrong = await callTool("claude-key-0123456789abcdef", "suggest_change", {
     section: "personal", action: "Retire", proposal: "x", proposed_type: "World", proposed_subtype: "world · person",
     change: "New status: Archived", reason: "y", target_item_id: "w1",
@@ -242,7 +271,13 @@ test("suggest_change refuses a target from another section and an unknown sensit
 });
 
 test("parseChange: add, update, retire, and refusals", () => {
-  const add = parseChange("Add", "Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Living\nReview every (days): 365\nSensitivity: Shareable\nDomain: Home, Travel\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian");
+  const add = parseChange("Add", "Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Living\nReview every (days): 365\nWho can see it: Any app\nDomain: Home, Travel\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian");
+  assert.equal(add.props["Who can see it"].select.name, "Any app");
+  const old = parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Internal");
+  assert.equal(old.props["Who can see it"].select.name, "Trusted apps", "old level names still work");
+  const upLevel = parseChange("Update", "New who can see it: Most trusted apps.\nEverything else unchanged.");
+  assert.equal(upLevel.props["Who can see it"].select.name, "Most trusted apps");
+  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Shareable\nWho can see it: Any app"), null, "the level given twice is refused");
   assert.equal(add.props.Name.title[0].text.content, "Diet: eggetarian");
   assert.equal(add.props["Review every (days)"].number, 365);
   assert.deepEqual(add.props.Domain.multi_select, [{ name: "Home" }, { name: "Travel" }]);
@@ -272,7 +307,7 @@ test("autoFile files an approved Add and marks the proposal Filed", async () => 
         Status: sel("Approved"),
         "Proposed type": sel("Self"),
         "Proposed subtype": { rich_text: t("self · taste") },
-        Change: { rich_text: t("Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Living\nReview every (days): 365\nSensitivity: Shareable\nDomain: Home\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian") },
+        Change: { rich_text: t("Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Living\nReview every (days): 365\nWho can see it: Any app\nDomain: Home\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian") },
         Target: { relation: [] },
       },
     },
@@ -305,4 +340,45 @@ test("policy: missing level or no sections means no access", () => {
   assert.equal(p.blocked, true);
   const f = itemFilter({ level: 1 }, "coffee");
   assert.equal(f.and.length, 3);
+});
+
+test("normalizeLevel maps new and old names", () => {
+  assert.equal(normalizeLevel("trusted apps."), "Trusted apps");
+  assert.equal(normalizeLevel("Private"), "Most trusted apps");
+  assert.equal(normalizeLevel("Vault"), null);
+});
+
+test("my_access reports the trust level and which items it covers", async () => {
+  const res = await callTool("chatgpt-key-0123456789abcdef", "my_access");
+  const out = JSON.parse(res.content[0].text);
+  assert.equal(out.trust_level, "Basic");
+  assert.deepEqual(out.sees_items_marked, ["Any app"]);
+});
+
+test("the access view lists what each app sees, and doesn't rewrite when nothing changed", async () => {
+  assert.equal(await refreshAccessView(env), true);
+  const box = blocks["access-page"].find((b) => b.type === "callout");
+  assert.ok(box, "the box was created on the Access page");
+  const toggles = blocks[box.id].filter((b) => b.type === "toggle");
+  const titles = toggles.map((b) => b.toggle.rich_text.map((r) => r.plain_text).join(""));
+  assert.deepEqual(titles, [
+    "Claude · trust: Most trusted · Core, Work, Personal · 5 items",
+    "ChatGPT · trust: Basic · Core, Personal · 2 items",
+    "Instinct · sees nothing (removed)",
+  ]);
+  const chatgpt = blocks[toggles[1].id].map((b) => b.paragraph.rich_text);
+  const mentioned = chatgpt.flat().filter((r) => r.type === "mention").map((r) => r.mention.page.id);
+  assert.deepEqual(mentioned, ["c1", "p1"], "only Any app items in Core and Personal, no archived ones");
+  const flat = chatgpt.map((rt) => rt.map((r) => r.plain_text ?? "").join(""));
+  assert.ok(flat.some((l) => l.startsWith("Work: not ticked")));
+  assert.ok(flat.some((l) => l === "Above its trust level, so hidden: Core 1, Personal 1."));
+
+  const before = calls.length;
+  assert.equal(await refreshAccessView(env), false, "nothing changed, nothing written");
+  assert.ok(!calls.slice(before).some((c) => c.method === "DELETE" || c.method === "PATCH"));
+
+  db["ds-personal-items"][0].properties["Who can see it"] = sel("Trusted apps");
+  assert.equal(await refreshAccessView(env), true, "a changed label rebuilds the box");
+  const box2 = blocks["access-page"].filter((b) => b.type === "callout");
+  assert.equal(box2.length, 1, "the same box is reused");
 });
