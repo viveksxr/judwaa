@@ -50,16 +50,6 @@ Every other assistant you use joins **read-only**. It reads judwaa, and anything
 
 ## Start
 
-What happens after you paste the one-liner:
-
-```mermaid
-flowchart LR
-    a["Paste the one-liner<br/>into your setup app"] --> b["It builds judwaa<br/>in your Notion"]
-    b --> c["Check what stays out<br/>and list your apps"]
-    c --> d["Import<br/>your apps share what they know<br/>you approve what gets saved"]
-    d --> e["Weekly check<br/>keeps it fresh"]
-```
-
 Paste this into your setup app, in a new chat:
 
 ```
