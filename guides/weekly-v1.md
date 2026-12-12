@@ -25,12 +25,12 @@ You must be connected to judwaa with write access. If you aren't, tell the perso
    ```
    1. Highlight edits when proofreading · ChatGPT
    2. Still true? Based in Gurugram
-   Review in one tap each: <link to judwaa · Review>
+   Review: <link to judwaa · Review>
    ```
 
    If nothing is Pending, send nothing. If you can't send email or messages, say in your reply that there's something to review on judwaa · Review.
 
-The person approves or rejects on judwaa · Review with the Approve and Reject buttons. The next weekly check (or the gatekeeper, within ten minutes) files what they approved, retires items whose "Still true?" they rejected, and dates every decision.
+The person approves or rejects on judwaa · Review by setting each row's Status. The next weekly check (or the gatekeeper, within ten minutes) files what they approved, retires items whose "Still true?" they rejected, and dates every decision.
 
 ## Through the gatekeeper (Controlled setup)
 
