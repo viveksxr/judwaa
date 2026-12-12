@@ -84,7 +84,7 @@ Each contributor that can run scheduled tasks runs its weekly sync. Schedule it 
 Run the weekly judwaa sync: https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/sync-v1.md
 ```
 
-Then run the weekly check. Your setup app can schedule it if it supports scheduled tasks; otherwise paste this once a week:
+Then run the weekly check. Your setup app can schedule it if it supports scheduled tasks; otherwise paste this once a week. Its reply is your alert: a short list of what's waiting and a link to judwaa · Review, where you approve or reject each row. Turn on notifications for your setup app so the reply reaches your phone; if it can send email, it emails you the list too. If your app can't schedule or notify, set a weekly reminder on your phone or calendar for an hour after the check, with the Review page's link.
 
 ```
 Run the judwaa weekly check: https://raw.githubusercontent.com/viveksxr/judwaa/main/guides/weekly-v1.md
@@ -116,6 +116,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 - **Assistants follow judwaa's rules because they're told to, not because anything enforces them.** Check your Inboxes now and then.
 - **Your copy doesn't update itself.** When a new version of judwaa comes out, your setup app can update your copy; the steps will come with that version.
 - **So far it has been tested end to end with Claude only.**
+- **judwaa doesn't use Notion's own reminders or automations.** Notion reminders can't repeat, and database automations other than Slack need a paid Notion plan. If you're on a paid plan, you can add one yourself (for example, a notification when a page is added to an Inbox), but judwaa doesn't depend on it.
 
 ## Glossary
 

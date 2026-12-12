@@ -20,15 +20,16 @@ You must be connected to judwaa with write access. If you aren't, tell the perso
 
    Items that overlap but answer different questions (a taste and a playbook, an interest and a record of what happened) aren't duplicates. Never merge items yourself.
 8. **Write the line.** On the **judwaa · Review** page, replace the text of the callout at the top with one line: "This week: Reported: <apps that added proposals or ran their sync> · Missing: <apps that usually do and didn't>". Nothing else goes on the page: its tables show what's waiting.
-9. **Send the email**, only if something is Pending. Subject: "judwaa: <number> to review". Body: one numbered line per Pending proposal, in this form, and nothing else:
+9. **Tell the person.** Your final reply is the alert: a scheduled task's reply reaches the person as the app's notification, so write it for a phone screen. If something is Pending, reply with only this, one numbered line per Pending proposal:
 
    ```
+   judwaa: 2 to review
    1. Highlight edits when proofreading · ChatGPT
    2. Still true? Based in Gurugram
    Review: <link to judwaa · Review>
    ```
 
-   If nothing is Pending, send nothing. If you can't send email or messages, say in your reply that there's something to review on judwaa · Review.
+   If nothing is Pending, reply with one line: "judwaa: nothing to review this week." If you can also send email or messages, send the same list with the subject "judwaa: <number> to review", but only when something is Pending.
 
 The person approves or rejects on judwaa · Review by setting each row's Status. The next weekly check (or the gatekeeper, within ten minutes) files what they approved, retires items whose "Still true?" they rejected, and dates every decision.
 
@@ -44,4 +45,4 @@ If you reach judwaa through the "judwaa" connector instead of Notion, do the sam
 6. **Still true?:** `suggest_change` with action `Confirm`, the item's id as `target_item_id`, and "Still true?" as the change.
 7. **Duplicate items:** propose merges with `suggest_change`, as above. After the person approves a merge within one section, set the retired one to Superseded with `update_item` (`supersede`, with `superseded_by`).
 8. **The line:** `sync_status` tells you who reported. Write the line with `post_check_in`; it returns the Review page's link.
-9. **The email:** `read_inbox` lists what's Pending. Send it as above, only if something is.
+9. **Tell the person:** `read_inbox` lists what's Pending. Reply, and email if you can, as above.
