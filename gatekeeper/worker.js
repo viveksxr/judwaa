@@ -1287,7 +1287,7 @@ export async function refreshAccessView(env) {
   if (current.join("\n") === wanted.join("\n")) return false;
 
   for (const b of existing) await notion(env, "DELETE", `/blocks/${b.id}`);
-  const stamp = paragraph([plain(`Last changed ${nowIn(env.TIMEZONE)}. Change an app's row in the table above, or an item's "Who can see it", and this box catches up within 10 minutes.`, { italic: true })]);
+  const stamp = paragraph([plain(`Last changed ${nowIn(env.TIMEZONE)}. Change an app's row in the table above, or an item's "Who can see it", and this box catches up within the hour. The change itself applies to apps within a minute.`, { italic: true })]);
   const all = [stamp, ...blocks];
   for (let i = 0; i < all.length; i += 100) {
     await notion(env, "PATCH", `/blocks/${box}/children`, { children: all.slice(i, i + 100) });
