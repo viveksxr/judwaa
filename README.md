@@ -69,6 +69,14 @@ Each assistant gets a matching **trust level**: Basic, Trusted or Most trusted. 
 
 In the Open setup, these are only labels, and every connected assistant reads everything. With the gatekeeper, they become two real filters for each assistant: the sections you tick, and its trust level. So a Trusted assistant with Core and Personal ticked gets the Any app and Trusted apps items from those two sections. It gets nothing marked Most trusted apps, and nothing from Work.
 
+## What judwaa remembers
+
+Every item has one of 7 types, and each type answers one question. Under them are 46 subtypes.
+
+![The 7 types of judwaa items and their 46 subtypes. Self, who am I: identity, background, value, view, trait, skill, interest, taste, routine, situation. Guidance, how should agents work with me: communication, format, rule, default, permission, playbook, memory rule. Intent, what am I aiming for: aspiration, goal, habit, responsibility, someday. World, who and what is around me: person, organisation, group, place, tool, account, asset, media. Work, what am I doing about it: project, task, experiment, waiting on, appointment. Record, what happened: event, conversation, decision, outcome. Knowledge, what do I know: fact, term, lesson, reference, idea, question, note.](assets/judwaa-types.png)
+
+Every item also has a lifespan. **Rarely changes** is kept until you replace it, **Changes often** is re-checked every few weeks, and **Ends on a date** is archived when it ends.
+
 ## Before you start
 
 You need two things:
