@@ -41,7 +41,7 @@ function appRow(name, { core, work, personal, level, suggest, role, connected })
   };
 }
 
-function item(id, name, type, sensitivity, status = "Active", summary = "") {
+function item(id, name, type, whoCanSee, status = "Active", summary = "") {
   return {
     id,
     parent: {},
@@ -53,7 +53,7 @@ function item(id, name, type, sensitivity, status = "Active", summary = "") {
       Details: { rich_text: [] },
       Domain: { multi_select: [] },
       Lifespan: sel("Rarely changes"),
-      "Who can see it": sel(sensitivity),
+      "Who can see it": sel(whoCanSee),
       Status: sel(status),
       "Last confirmed": { date: { start: "2026-12-12" } },
     },
@@ -264,24 +264,20 @@ test("suggest_change refuses a target from another section and an unknown level"
   assert.equal(wrong.isError, true);
   const vault = await callTool("claude-key-0123456789abcdef", "suggest_change", {
     section: "core", action: "Add", proposal: "x", proposed_type: "Self", proposed_subtype: "self · taste",
-    change: "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Vault", reason: "y",
+    change: "Title: x\nSummary: y\nLifespan: Rarely changes\nWho can see it: Everyone", reason: "y",
   });
   assert.equal(vault.isError, true);
   assert.ok(!calls.some((c) => c.path === "/v1/pages" && c.method === "POST"));
 });
 
-const old_lifespan = () => parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nWho can see it: Any app").props.Lifespan.select.name;
-
 test("parseChange: add, update, retire, and refusals", () => {
   const add = parseChange("Add", "Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Changes often\nReview every (days): 365\nWho can see it: Any app\nDomain: Home, Travel\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian");
   assert.equal(add.props["Who can see it"].select.name, "Any app");
   assert.equal(add.props.Lifespan.select.name, "Changes often");
-  assert.equal(old_lifespan(), "Rarely changes", "old lifespan names still work");
-  const old = parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Internal");
-  assert.equal(old.props["Who can see it"].select.name, "Trusted apps", "old level names still work");
+  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nWho can see it: Any app"), null, "unknown lifespan is refused");
   const upLevel = parseChange("Update", "New who can see it: Most trusted apps.\nEverything else unchanged.");
   assert.equal(upLevel.props["Who can see it"].select.name, "Most trusted apps");
-  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Shareable\nWho can see it: Any app"), null, "the level given twice is refused");
+  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Rarely changes\nWho can see it: Any app\nWho can see it: Trusted apps"), null, "a field given twice is refused");
   assert.equal(add.props.Name.title[0].text.content, "Diet: eggetarian");
   assert.equal(add.props["Review every (days)"].number, 365);
   assert.deepEqual(add.props.Domain.multi_select, [{ name: "Home" }, { name: "Travel" }]);
@@ -296,7 +292,7 @@ test("parseChange: add, update, retire, and refusals", () => {
   const retire = parseChange("Retire", "New status: Archived");
   assert.equal(retire.props.Status.select.name, "Archived");
 
-  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Vault"), null, "unknown level is refused");
+  assert.equal(parseChange("Add", "Title: x\nSummary: y\nLifespan: Rarely changes\nWho can see it: Everyone"), null, "unknown level is refused");
   assert.equal(parseChange("Update", "Please change the summary to something nicer"), null, "free text is left for a person");
   assert.equal(parseChange("Retire", "New status: Active"), null);
   assert.equal(parseChange("Add", "Title: only a title"), null, "an Add needs the core fields");
@@ -346,10 +342,9 @@ test("policy: missing level or no sections means no access", () => {
   assert.equal(f.and.length, 3);
 });
 
-test("normalizeLevel maps new and old names", () => {
+test("normalizeLevel accepts only the three labels", () => {
   assert.equal(normalizeLevel("trusted apps."), "Trusted apps");
-  assert.equal(normalizeLevel("Private"), "Most trusted apps");
-  assert.equal(normalizeLevel("Vault"), null);
+  assert.equal(normalizeLevel("Private"), null);
 });
 
 test("my_access reports the trust level and which items it covers", async () => {

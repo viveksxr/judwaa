@@ -30,7 +30,6 @@ Ask your setup app: "Set up judwaa's Access page following step 1 of https://raw
 
 1. Create a page **judwaa · Access** inside judwaa · Core, with a short note on how trust levels work.
 2. Put an inline table **Who sees what** on it, with these columns: App (title), Core, Work, Personal (checkboxes), **Trust level** (Basic, Trusted, Most trusted), **Can suggest changes** (checkbox), Role (Setup app, Read-only), Connected (Connected, Not connected yet, Removed) and Notes. One row per app.
-3. Only for setups made before December 2026: rename each Items table's Sensitivity column to **Who can see it**, with the options Any app, Trusted apps and Most trusted apps, and move every item across (Shareable becomes Any app, Internal becomes Trusted apps, Private becomes Most trusted apps).
 
 The App name must match the name you give its key in step 4. An app with no trust level, no section ticked, or set to Removed gets nothing. The gatekeeper adds the "What each app sees right now" box at the bottom of the page by itself.
 

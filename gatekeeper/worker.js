@@ -28,8 +28,6 @@ const LEVEL_PROP = "Who can see it";
 const TRUST_PROP = "Trust level";
 const LEVELS = ["Any app", "Trusted apps", "Most trusted apps"];
 const TRUST = ["Basic", "Trusted", "Most trusted"];
-// Older names, still accepted in proposals.
-const OLD_LEVELS = { shareable: "Any app", internal: "Trusted apps", private: "Most trusted apps" };
 const SECTIONS = ["core", "work", "personal"];
 const SECTION_NAME = { core: "Core", work: "Work", personal: "Personal" };
 const TYPE_ORDER = ["Guidance", "Self", "Intent", "Work", "World", "Record", "Knowledge"];
@@ -272,22 +270,17 @@ function allowedLevels(policy) {
 }
 
 const LIFESPANS = ["Ends on a date", "Changes often", "Rarely changes"];
-const OLD_LIFESPANS = {
-  temporary: "Ends on a date", living: "Changes often", permanent: "Rarely changes",
-  "has an end date": "Ends on a date", "check regularly": "Changes often", fixed: "Rarely changes",
-};
-
-// Turns "Rarely changes", "changes often." or an old name such as "Living" into the current name, or null.
+// Turns "changes often." into "Changes often"; anything that isn't a lifespan gives null.
 export function normalizeLifespan(value) {
   const v = String(value || "").trim().replace(/[.;,]+$/, "").toLowerCase();
-  return LIFESPANS.find((l) => l.toLowerCase() === v) || OLD_LIFESPANS[v] || null;
+  return LIFESPANS.find((l) => l.toLowerCase() === v) || null;
 }
 
-// Turns "Any app", "trusted apps." or an old name such as "Internal" into the current name, or null.
+// Turns "trusted apps." into "Trusted apps"; anything that isn't a level gives null.
 export function normalizeLevel(value) {
   const v = String(value || "").trim().replace(/[.;,]+$/, "").toLowerCase();
   const hit = LEVELS.find((l) => l.toLowerCase() === v);
-  return hit || OLD_LEVELS[v] || null;
+  return hit || null;
 }
 
 function config(env) {
@@ -492,7 +485,7 @@ async function suggestChange(env, appName, args, policy) {
   for (const f of ["proposal", "proposed_subtype", "change", "reason"]) {
     if (!String(args[f] || "").trim()) throw new ToolError(`${f} is required.`);
   }
-  const lvl = /^\s*(?:new\s+)?(?:who can see it|sensitivity):\s*([^\n<]+)/im.exec(String(args.change));
+  const lvl = /^\s*(?:new\s+)?who can see it:\s*([^\n<]+)/im.exec(String(args.change));
   if (lvl && !normalizeLevel(lvl[1])) {
     throw new ToolError("Who can see it must be Any app, Trusted apps or Most trusted apps. Anything on judwaa's never-save list doesn't go in judwaa at all: tell the person instead.");
   }
@@ -552,8 +545,7 @@ export function parseChange(action, changeText) {
     const m = line.match(/^(new\s+)?(add to summary|[A-Za-z ()]+?):\s*(.*)$/i);
     if (!m) return null;
     const isNew = Boolean(m[1]);
-    let key = m[2].toLowerCase().trim();
-    if (key === "sensitivity") key = "who can see it";
+    const key = m[2].toLowerCase().trim();
     const value = m[3].trim();
     if (action === "Add" && isNew) return null;
     if (action !== "Add" && !isNew && key !== "add to summary") return null;
