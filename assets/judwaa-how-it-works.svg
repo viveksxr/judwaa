@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How judwaa works</title>
+  <desc id="d">One picture of you, kept in your own Notion: Core, Work and Personal, plus an Inbox where suggested changes wait for your OK. Claude, ChatGPT, coding agents and any AI app that connects to Notion read from it. Nothing is saved without you, private details are never saved, it stays clean, and a weekly check-in keeps it up to date.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2B2B2B"/>
+    </marker>
+  </defs>
+
+  <!-- background, so the picture reads in light and dark mode -->
+  <rect x="0" y="0" width="900" height="610" rx="18" fill="#FFFDF8" stroke="#E8E4DA"/>
+
+  <!-- the hub: one picture of you -->
+  <rect x="24" y="24" width="600" height="320" rx="14" fill="#F3F2EE" stroke="#DDD9CF"/>
+  <text x="40" y="56" font-size="19" font-weight="700" fill="#2B2B2B">One picture of you</text>
+  <g font-size="15" fill="#2B2B2B">
+    <rect x="40" y="72" width="568" height="44" rx="10" fill="#D6E4FA"/>
+    <text x="56" y="100"><tspan font-weight="700">Core</tspan> · who you are and how you like to work</text>
+    <rect x="40" y="124" width="568" height="44" rx="10" fill="#D6E4FA"/>
+    <text x="56" y="152"><tspan font-weight="700">Work</tspan> · projects, decisions, people you work with</text>
+    <rect x="40" y="176" width="568" height="44" rx="10" fill="#D6E4FA"/>
+    <text x="56" y="204"><tspan font-weight="700">Personal</tspan> · plans, interests, what you care about</text>
+    <rect x="40" y="236" width="568" height="44" rx="10" fill="#FCEFB4"/>
+    <text x="56" y="264"><tspan font-weight="700">Inbox</tspan> · every suggested change waits here for your OK</text>
+  </g>
+  <g font-size="14" fill="#5F5B53">
+    <text x="40" y="306">Lives in your own Notion: read, edit or delete any of it.</text>
+    <text x="40" y="326">judwaa has no server of its own.</text>
+  </g>
+
+  <!-- apps reading from it -->
+  <g fill="none" stroke="#2B2B2B" stroke-width="1.5" marker-end="url(#head)">
+    <path d="M626 64 H698"/>
+    <path d="M626 144 H698"/>
+    <path d="M626 224 H698"/>
+    <path d="M626 304 H698"/>
+  </g>
+  <g font-size="13" font-style="italic" fill="#5F5B53" text-anchor="middle">
+    <text x="661" y="57">reads</text>
+    <text x="661" y="137">reads</text>
+    <text x="661" y="217">reads</text>
+    <text x="661" y="297">reads</text>
+  </g>
+  <g font-size="15" fill="#2B2B2B" text-anchor="middle">
+    <rect x="700" y="32" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="788" y="69">Claude</text>
+    <rect x="700" y="112" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="788" y="149">ChatGPT</text>
+    <rect x="700" y="192" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="788" y="229">Coding agents</text>
+    <rect x="700" y="272" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="1.5"/>
+    <text x="788" y="300">Any AI app that</text>
+    <text x="788" y="319">connects to Notion</text>
+  </g>
+
+  <!-- what keeps it safe and current -->
+  <rect x="24" y="364" width="852" height="222" rx="4" fill="#E4E1D9"/>
+  <g stroke="#CFCAC0" stroke-width="1">
+    <line x1="44" y1="432" x2="856" y2="432"/>
+    <line x1="44" y1="488" x2="856" y2="488"/>
+    <line x1="44" y1="544" x2="856" y2="544"/>
+  </g>
+  <g fill="#2B2B2B">
+    <g font-size="16" font-weight="700">
+      <text x="44" y="396">Nothing saved without you</text>
+      <text x="44" y="452">Private stays private</text>
+      <text x="44" y="508">Stays clean</text>
+      <text x="44" y="564">Stays updated</text>
+    </g>
+    <g font-size="15">
+      <text x="290" y="396">Apps only suggest changes. Each one waits in your Inbox</text>
+      <text x="290" y="416">until you approve it.</text>
+      <text x="290" y="452">Passwords, ID numbers, health, money and other people's</text>
+      <text x="290" y="472">private details are never saved.</text>
+      <text x="290" y="508">Repeats are merged into one, clashes come to you to decide,</text>
+      <text x="290" y="528">and things with an end date are archived.</text>
+      <text x="290" y="564">A weekly check-in runs to update the context.</text>
+    </g>
+  </g>
+</svg>
