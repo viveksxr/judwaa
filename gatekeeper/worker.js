@@ -789,10 +789,11 @@ export async function autoFile(env) {
   const today = todayIn(env.TIMEZONE);
   let filed = 0;
   for (const section of SECTIONS) {
+    const addedTitles = new Set(); // titles filed in this run, so two approved copies don't both become items
     const approved = await queryAll(env, cfg.inboxes[section], { property: "Status", select: { equals: "Approved" } });
     for (const row of approved) {
       if (select((row.properties || {}).Status) !== "Approved") continue; // never trust the filter alone
-      const result = await fileOne(env, section, row, {});
+      const result = await fileOne(env, section, row, { addedTitles });
       if (result.ok) filed++;
     }
     // Rejected proposals get their Decided on date; a rejected "Still true?" (Confirm) retires its item.
@@ -816,7 +817,7 @@ export async function autoFile(env) {
 }
 
 // Files one approved proposal. Returns { ok: true, itemId } or { ok: false, why }.
-async function fileOne(env, section, row, { change, targetItemId }) {
+async function fileOne(env, section, row, { change, targetItemId, addedTitles }) {
   const cfg = config(env);
   const today = todayIn(env.TIMEZONE);
   const p = row.properties || {};
@@ -846,6 +847,14 @@ async function fileOne(env, section, row, { change, targetItemId }) {
     const type = select(p["Proposed type"]);
     const subtype = text(p["Proposed subtype"]);
     if (!TYPE_ORDER.includes(type) || !subtype) return { ok: false, why: "It has no valid Proposed type or subtype." };
+    // Never file a second item with the same title: leave it for the setup app to apply as an update.
+    const title = text(parsed.props.Name);
+    const key = sameTitleKey(title);
+    if (addedTitles && addedTitles.has(key)) return { ok: false, why: `Another approved proposal for "${title}" was just filed. Apply this one as an update to that item.` };
+    const existing = await queryAll(env, cfg.items[section], { property: "Name", title: { equals: title } });
+    const twin = existing.find((r) => sameTitleKey(text((r.properties || {}).Name)) === key && select((r.properties || {}).Status) === "Active");
+    if (twin) return { ok: false, why: `An item called "${title}" already exists (id ${twin.id}). Pass that id as target_item_id to apply this as an update.` };
+    if (addedTitles) addedTitles.add(key);
     const created = await notion(env, "POST", "/pages", {
       parent: { type: "data_source_id", data_source_id: cfg.items[section] },
       properties: {
@@ -881,6 +890,10 @@ async function fileOne(env, section, row, { change, targetItemId }) {
   if (change) mark.Change = { rich_text: richText(change) };
   await notion(env, "PATCH", `/pages/${row.id}`, { properties: mark });
   return { ok: true, itemId };
+}
+
+function sameTitleKey(t) {
+  return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
 // ---------------------------------------------------------------- setup app tools

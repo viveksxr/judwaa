@@ -563,3 +563,14 @@ test("post_check_in writes the one line on the Review page", async () => {
   assert.match(patch.body.callout.rich_text.map((r) => r.text.content).join(""), /Missing: Gemini/);
   assert.ok(!calls.some((c) => c.path === "/v1/pages" && c.method === "POST"), "no new page each week");
 });
+
+test("auto-filing never makes a second item with the same title", async () => {
+  const add = (id, title) => proposal(id, "Approved", "Add", `Title: ${title}\nSummary: s\nLifespan: Changes often\nWho can see it: Any app`);
+  db["ds-personal-inbox"] = [add("a1", "Coffee"), add("a2", "Morning walks"), add("a3", "morning walks")];
+  await autoFile(env);
+  const created = calls.filter((c) => c.path === "/v1/pages" && c.method === "POST");
+  assert.equal(created.length, 1, "only Morning walks is created once");
+  for (const id of ["a1", "a3"]) {
+    assert.ok(!calls.some((c) => c.path === `/v1/pages/${id}` && c.method === "PATCH"), `${id} is left Approved for the setup app`);
+  }
+});
