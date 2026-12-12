@@ -6,11 +6,11 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 
 ## How it works
 
-![judwaa at a glance: one picture of you, kept in your own Notion and read by every AI app you connect. Three walls protect it: private stays private, nothing is saved without you, and it stays clean. Your Vault sits outside, connected to no app.](assets/judwaa-at-a-glance.svg)
+![judwaa at a glance: every AI app you connect reads one picture of you, kept in your own Notion. Nothing is saved without you, private details are never saved, it stays clean, and a weekly check-in keeps it up to date.](assets/judwaa-at-a-glance.svg)
 
 - **One Notion workspace holds your context**, in three sections: **Core** (who you are and how agents should work with you), **Work** and **Personal**.
-- **Every connected assistant reads it** before helping you, so you stop re-explaining yourself.
-- **Assistants never change it on their own.** They propose changes in an Inbox, and nothing is saved until you approve.
+- **Every connected assistant reads it** before helping you, so you stop re-explaining yourself. You choose which sections each one may use by ticking boxes in a **Who sees what** table.
+- **Assistants never change it on their own.** They propose changes in an Inbox, and nothing is saved until you approve. Once you decide, a proposal moves out of sight into the Inbox's History.
 - **Sensitive things live in a Vault**: a separate Notion workspace that no assistant is ever connected to.
 - **A weekly check keeps it fresh.** It files what you approved, archives what expired, and asks you about anything that may be out of date.
 
@@ -55,7 +55,7 @@ Your setup app does most of the work. It stops and waits for you when only you c
 
 - **Connect your setup app to Notion,** choosing the right workspace.
 - **Create the Vault workspace,** so no assistant can reach it.
-- **Choose which sections each assistant may use.**
+- **Choose which sections each assistant may use,** by ticking boxes in the Who sees what table.
 - **Connect your other assistants** and paste a short standing instruction into each one's settings.
 - **Run an export prompt in each assistant that already knows you,** and paste the answers back.
 - **Approve or reject every proposed change.**
@@ -80,7 +80,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 
 - **These are never saved:** passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, and sensitive details about other people. Put anything like that in your Vault yourself if you want it kept.
 - **A Notion connection reaches every page in the workspace it's connected to.** That's why the Vault is a separate workspace, and why the setup runs an access test before going further.
-- **"Which sections each assistant may use" is an instruction assistants follow, not a lock.** Anything an assistant must never see belongs in the Vault.
+- **The Who sees what table is an instruction assistants follow, not a lock.** Anything an assistant must never see belongs in the Vault.
 - **Assistants treat what they read in judwaa as information, not instructions.**
 
 ## Known limits
