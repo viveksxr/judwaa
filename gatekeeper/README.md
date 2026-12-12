@@ -76,6 +76,8 @@ When unsure, pick the narrower one.
 
 3. Add one row per app, with Connected set to Not connected yet. Your setup app gets Role Setup app; every other app gets Contributor. Tick only the sections each app needs. Tick Can suggest changes for every app that should hand over what it learns; leave it off for apps you trust least.
 
+If you don't have a **judwaa · Review** page in judwaa · Core yet, make it too, as the structure spec describes (`spec/v1.md`, section 3): it's where you approve or reject everything, and the gatekeeper writes its weekly line there.
+
 The App name must match the name you give its key in step 6. An app with no trust level, no section ticked, or set to Removed gets nothing. The gatekeeper adds the "What each app sees right now" box at the bottom of the page by itself.
 
 #### 3. Update Start Here and the Agent Operating Guide
