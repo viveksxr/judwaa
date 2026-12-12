@@ -483,3 +483,10 @@ test("harvest_status lists apps with their last harvest", async () => {
   assert.match(res.content[0].text, /ChatGPT · no · 2026-12-12/);
   assert.doesNotMatch(res.content[0].text, /Instinct/);
 });
+
+test("harvest_steps serves the harvest guide without the web", async () => {
+  const res = await callTool("claude-key-0123456789abcdef", "harvest_steps", {});
+  assert.match(res.content[0].text, /finish_harvest/);
+  const no = await callTool("chatgpt-key-0123456789abcdef", "harvest_steps", {});
+  assert.equal(no.isError, true);
+});

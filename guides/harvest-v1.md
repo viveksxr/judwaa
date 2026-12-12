@@ -2,7 +2,7 @@
 
 You are one of the person's AI apps. Once a week, the day before their weekly check, you hand over what you've learned about them, so it reaches judwaa instead of staying only with you. You don't change judwaa: you add proposals to its Inbox, and the person approves or rejects each one in Notion.
 
-Run this when a scheduled task or the person asks you to. If you can't reach judwaa (through Notion, or through the "judwaa" connector in the Controlled setup), say so and stop.
+Run this when a scheduled task or the person asks you to. In the Controlled setup, the gatekeeper serves these same steps through its `harvest_steps` tool, so apps don't need to open this page. If you can't reach judwaa (through Notion, or through the "judwaa" connector in the Controlled setup), say so and stop.
 
 ## Ground rules
 
