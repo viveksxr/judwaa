@@ -389,3 +389,60 @@ test("/refresh/<setup app key> rebuilds the box; other keys get 404", async () =
   const no = await worker.fetch(new Request("https://gk.example/refresh/chatgpt-key-0123456789abcdef"), env);
   assert.equal(no.status, 404);
 });
+
+function proposal(id, status, action, change, target) {
+  return {
+    id,
+    created_time: "2026-12-12T10:00:00.000Z",
+    properties: {
+      Proposal: { title: t(`Proposal ${id}`) },
+      Action: sel(action),
+      Status: sel(status),
+      "Proposed type": sel("Self"),
+      "Proposed subtype": { rich_text: t("self · taste") },
+      Change: { rich_text: t(change) },
+      Reason: { rich_text: t("why") },
+      "Proposed by": sel("Claude"),
+      Target: { relation: target ? [{ id: target }] : [] },
+      "Decided on": { date: null },
+    },
+  };
+}
+
+test("only the setup app gets the weekly-check tools", async () => {
+  const claude = (await rpc("claude-key-0123456789abcdef", "tools/list")).body.result.tools.map((x) => x.name);
+  for (const n of ["read_inbox", "file_proposal", "update_item", "post_check_in"]) assert.ok(claude.includes(n), n);
+  const res = await callTool("chatgpt-key-0123456789abcdef", "update_item", { item_id: "c1", action: "confirm" });
+  assert.equal(res.isError, true);
+  assert.ok(!calls.some((c) => c.method === "PATCH"));
+});
+
+test("file_proposal files only Approved proposals, and can turn an Add into an update", async () => {
+  db["ds-personal-inbox"] = [
+    proposal("pp1", "Pending", "Update", "New summary: x\nEverything else unchanged.", "p1"),
+    proposal("pp2", "Approved", "Add", "Title: Coffee\nSummary: Two cups a day.\nLifespan: Changes often\nWho can see it: Any app"),
+  ];
+  const pending = await callTool("claude-key-0123456789abcdef", "file_proposal", { proposal_id: "pp1" });
+  assert.equal(pending.isError, true);
+  const ok = await callTool("claude-key-0123456789abcdef", "file_proposal", { proposal_id: "pp2", target_item_id: "p1" });
+  assert.ok(!ok.isError, ok.content[0].text);
+  assert.ok(calls.some((c) => c.path === "/v1/pages/p1" && c.method === "PATCH"), "the existing item was updated");
+  assert.ok(!calls.some((c) => c.path === "/v1/pages" && c.method === "POST"), "no duplicate item was created");
+  const mark = calls.find((c) => c.path === "/v1/pages/pp2" && c.method === "PATCH");
+  assert.equal(mark.body.properties.Status.select.name, "Filed");
+});
+
+test("update_item confirms and archives, and won't supersede across sections", async () => {
+  const ok = await callTool("claude-key-0123456789abcdef", "update_item", { item_id: "p1", action: "confirm" });
+  assert.ok(!ok.isError, ok.content[0].text);
+  const patch = calls.find((c) => c.path === "/v1/pages/p1" && c.method === "PATCH");
+  assert.ok(patch.body.properties["Last confirmed"]);
+  const cross = await callTool("claude-key-0123456789abcdef", "update_item", { item_id: "p1", action: "supersede", superseded_by: "c1" });
+  assert.equal(cross.isError, true);
+});
+
+test("read_inbox lists a section's proposals for the setup app", async () => {
+  db["ds-core-inbox"] = [proposal("cp1", "Pending", "Add", "Title: x")];
+  const res = await callTool("claude-key-0123456789abcdef", "read_inbox", { section: "core", view: "to_review" });
+  assert.match(res.content[0].text, /Proposal cp1/);
+});

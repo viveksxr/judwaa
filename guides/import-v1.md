@@ -81,3 +81,11 @@ After each export, give a short summary:
 5. **Link:** add the named items to each other's Related.
 6. Set each filed proposal's Status to Filed, Decided on to today, and Target to the item.
 7. Never file proposals that are Pending or Rejected.
+
+## Through the gatekeeper (Controlled setup)
+
+If you reach judwaa through the "judwaa" connector instead of Notion:
+
+- **Check what's there** with `search` and `get_context`, and check Pending and Rejected proposals with `read_inbox` (`to_review` and `history`).
+- **Write each proposal** with `suggest_change`, one call per proposal, with the Change in the format above. You can't edit a pending proposal through the gatekeeper: when you'd merge into one, add a new proposal that names it in the Reason, and tell the person.
+- **File** what the person approved with `file_proposal`, following section 5. The gatekeeper also files clear proposals by itself every ten minutes.

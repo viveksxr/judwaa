@@ -17,7 +17,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 ## Two ways to run judwaa
 
 - **Open (this guide).** Every assistant you connect reads all of your judwaa: Core, Work and Personal. Nothing to host.
-- **Controlled (early).** Each assistant gets only the sections and items you allow, and only the apps you choose can suggest changes. The judwaa gatekeeper enforces this: a small server on your own free Cloudflare account, between your assistants and Notion. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md).
+- **Controlled (early).** Each assistant gets only the sections and items you allow, and only the apps you choose can suggest changes. The judwaa gatekeeper enforces this: a small server on your own free Cloudflare account, between your assistants and Notion. One Notion page shows what each assistant sees. Code and steps are in [`gatekeeper/`](gatekeeper/README.md). Already on the Open setup? One sentence pasted into your setup app moves you over; it's in the gatekeeper steps.
 
 ## Sections and who can see what
 
@@ -171,6 +171,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | `spec/v1.md` | Your setup app | Everything to build in Notion, plus the text of Start Here and the Agent Operating Guide |
 | `guides/import-v1.md` | Your setup app | How to turn exports and notes into proposals, and how to file what you approve |
 | `guides/weekly-v1.md` | Your setup app | The weekly check |
+| `guides/controlled-v1.md` | Your setup app | Moves an Open setup to the Controlled setup |
 | `prompts/standing-instruction.md` | You | The instruction to paste into each assistant's settings |
 | `prompts/export.md` | You | The prompt that gets an assistant to list what it knows about you |
 | `gatekeeper/` | Cloudflare | The Controlled setup: the gatekeeper's code, tests and setup steps |

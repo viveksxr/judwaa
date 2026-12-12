@@ -30,3 +30,15 @@ You must be connected to judwaa with write access. If you aren't, tell the perso
    - **Drop:** propose a Retire.
 
    Then tell them what you did.
+
+## Through the gatekeeper (Controlled setup)
+
+If you reach judwaa through the "judwaa" connector instead of Notion, do the same steps with its tools:
+
+1. **Rules:** call `get_context` for Core, Work and Personal. The connector's own instructions stand in for Start Here and the Agent Operating Guide.
+2. **File:** the gatekeeper files most approved proposals by itself every ten minutes. Call `read_inbox` (view `to_review`) for each section and file any Approved proposal still there with `file_proposal`, following section 5 of `guides/import-v1.md`. If its Change isn't in judwaa's format, pass the approved change rewritten in that format as `change`. For an Add about something that already has an item, pass that item's id as `target_item_id`.
+3. **Archive:** for items whose Lifespan is Ends on a date and whose expiry date has passed, call `update_item` with `archive`.
+4. **Due for review:** items whose Lifespan is Changes often and whose Last confirmed plus review interval has passed.
+5. **Duplicates:** propose merges with `suggest_change`, as above. After the person approves a merge within one section, set the retired one to Superseded with `update_item` (`supersede`, with `superseded_by`).
+6. **Check-in:** save it with `post_check_in`, and send it by email or message too if you can.
+7. **Answers:** "still true" is `update_item` with `confirm`; "changed" and "drop" are `suggest_change` proposals.
