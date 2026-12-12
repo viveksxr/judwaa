@@ -19,7 +19,7 @@ You need:
 1. **A Notion account.** The free plan works, with one limit (see Known limits).
 2. **One setup app that can write to Notion.** This is the assistant that builds and maintains judwaa. Either:
    - **Claude, on any plan.** Add the Notion connector from Claude's connectors and sign in.
-   - **ChatGPT with developer mode**, which needs a paid plan. You turn on developer mode and add Notion's MCP server (`https://mcp.notion.com/mcp`) as an app. OpenAI describes developer mode as meant for developers, so if that sounds like too much, use Claude as your setup app.
+   - **ChatGPT, with the Notion plugin.** Add the Notion plugin from ChatGPT's plugin directory and sign in to Notion. It uses Notion's own connection and can create and edit pages. Neither Notion nor OpenAI says which ChatGPT plans can add it; if yours can't, use Claude as your setup app.
 3. **About an hour for the first run.** You can stop at any point and pick up later.
 
 Every other assistant you use joins **read-only**. It reads judwaa, and anything new it learns about you goes through your setup app.
