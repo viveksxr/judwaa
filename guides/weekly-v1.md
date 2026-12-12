@@ -8,8 +8,8 @@ You must be connected to judwaa with write access. If you aren't, tell the perso
 
 1. **Read the rules.** Find **judwaa · Core**, then read Start Here and the Agent Operating Guide.
 2. **File approved proposals.** In each Inbox's **To review** view, file every Approved proposal, following section 5 of `guides/import-v1.md`.
-3. **Archive expired items.** In each Items table's **Needs attention** view, set Status to Archived on Temporary items whose Expires on date has passed.
-4. **Find items due for review.** From the same views, take Living items whose Last confirmed date plus Review every (days) has passed. The view uses a one-month window, so check each item's own interval.
+3. **Archive expired items.** In each Items table's **Needs attention** view, set Status to Archived on Ends on a date items whose Expires on date has passed.
+4. **Find items due for review.** From the same views, take Changes often items whose Last confirmed date plus Review every (days) has passed. The view uses a one-month window, so check each item's own interval.
 5. **Look for duplicates.** Go through each Items table's **Active** view, all three tables together, and look for items about the same thing: the same person, project or preference under different titles, or one fact kept in Core and also in Work or Personal. For each one you find, propose a merge in the Inbox of the section that should keep it:
    - an **Update** to the item you'd keep, adding anything the other one has that it lacks;
    - a **Retire** for the other one. In the same table, set it to Superseded with Superseded by pointing at the one you keep; across tables, set it to Archived and name the kept item in the Reason.

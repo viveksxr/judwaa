@@ -52,7 +52,7 @@ function item(id, name, type, sensitivity, status = "Active", summary = "") {
       Summary: { rich_text: t(summary || name) },
       Details: { rich_text: [] },
       Domain: { multi_select: [] },
-      Lifespan: sel("Permanent"),
+      Lifespan: sel("Rarely changes"),
       "Who can see it": sel(sensitivity),
       Status: sel(status),
       "Last confirmed": { date: { start: "2026-12-12" } },
@@ -270,9 +270,13 @@ test("suggest_change refuses a target from another section and an unknown level"
   assert.ok(!calls.some((c) => c.path === "/v1/pages" && c.method === "POST"));
 });
 
+const old_lifespan = () => parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nWho can see it: Any app").props.Lifespan.select.name;
+
 test("parseChange: add, update, retire, and refusals", () => {
-  const add = parseChange("Add", "Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Living\nReview every (days): 365\nWho can see it: Any app\nDomain: Home, Travel\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian");
+  const add = parseChange("Add", "Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Changes often\nReview every (days): 365\nWho can see it: Any app\nDomain: Home, Travel\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian");
   assert.equal(add.props["Who can see it"].select.name, "Any app");
+  assert.equal(add.props.Lifespan.select.name, "Changes often");
+  assert.equal(old_lifespan(), "Rarely changes", "old lifespan names still work");
   const old = parseChange("Add", "Title: x\nSummary: y\nLifespan: Permanent\nSensitivity: Internal");
   assert.equal(old.props["Who can see it"].select.name, "Trusted apps", "old level names still work");
   const upLevel = parseChange("Update", "New who can see it: Most trusted apps.\nEverything else unchanged.");
@@ -307,7 +311,7 @@ test("autoFile files an approved Add and marks the proposal Filed", async () => 
         Status: sel("Approved"),
         "Proposed type": sel("Self"),
         "Proposed subtype": { rich_text: t("self · taste") },
-        Change: { rich_text: t("Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Living\nReview every (days): 365\nWho can see it: Any app\nDomain: Home\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian") },
+        Change: { rich_text: t("Title: Diet: eggetarian\nSummary: Eats vegetarian food plus eggs.\nLifespan: Changes often\nReview every (days): 365\nWho can see it: Any app\nDomain: Home\nSource: Stated\nConfidence: High\nDetails: diet: eggetarian") },
         Target: { relation: [] },
       },
     },

@@ -21,7 +21,7 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 
 ## Sections and who can see what
 
-Every item in judwaa sits in one **section** and says **who can see it**.
+Every item in judwaa sits in one **section** and says **who can see it**. All the words are in the [Glossary](#glossary).
 
 **Sections** are the three parts your context is split into:
 
@@ -109,6 +109,57 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 - **Assistants follow judwaa's rules because they're told to, not because anything enforces them.** Check your Inboxes now and then.
 - **Your copy doesn't update itself.** When a new version of judwaa comes out, your setup app can update your copy; the steps will come with that version.
 - **So far it has been tested end to end with Claude only.**
+
+## Glossary
+
+**The basics**
+
+| Word | What it means |
+| --- | --- |
+| Item | One thing judwaa knows about you, such as a preference, a person or a project. One row in an Items table. |
+| Section | One of the three parts items live in: **Core** (who you are and how assistants should work with you), **Work** and **Personal**. |
+| Inbox | Where assistants suggest changes. Each section has one. Nothing changes until you approve. |
+| Setup app | The one assistant that builds judwaa, turns your approvals into items and runs the weekly check. |
+| Read-only app | Every other assistant. It reads judwaa and tells you what it learned instead of saving it. |
+| Weekly check | A weekly run by your setup app: files what you approved, archives what ended, flags what needs a re-check, and asks you about anything unclear. |
+| Start Here | The page every assistant reads first. It explains these words to the assistants. |
+| Agent Operating Guide | The rules every assistant follows when it reads or suggests changes. |
+
+**Labels on every item**
+
+| Label | Values | What it means |
+| --- | --- | --- |
+| Type | Self, Guidance, Intent, Work, World, Record, Knowledge | Which question the item answers: who am I, how should assistants work with me, what am I aiming for, what am I doing, who and what is around me, what happened, what do I know. |
+| Subtype | 46 values, such as "self · taste" | A finer label inside the type. |
+| Lifespan | **Ends on a date** | True until a date, then archived. For example, a trip next month. |
+| | **Changes often** | True for now, re-checked every few weeks. For example, your current role. |
+| | **Rarely changes** | Kept until you replace it, never re-checked. For example, your core values. |
+| Who can see it | **Any app** | Fine for every assistant you use. For example, a hobby. |
+| | **Trusted apps** | Names people or your employer, where you live, or your plans. For example, your home city. |
+| | **Most trusted apps** | Career moves, or anything you'd only tell a close friend. For example, a job search. |
+| Status | Active, Done, Archived, Superseded | Only Active items are used. Superseded means a newer item replaced it. Nothing is ever deleted. |
+| Source | Stated, Inferred, Imported | You said it, an assistant concluded it, or it came from another assistant's memory. |
+| Confidence | High, Medium, Low | How sure the assistant was, for anything it inferred. |
+| Last confirmed | A date | When you last confirmed the item is still true. |
+
+**Proposals in an Inbox**
+
+| Word | What it means |
+| --- | --- |
+| Pending | Waiting for you. |
+| Approved | You said yes. It becomes an item when it's filed. |
+| Rejected | You said no. Assistants won't suggest it again without something new. |
+| Filed | Done: the item was added or changed. |
+
+**The gatekeeper (selective option only)**
+
+| Word | What it means |
+| --- | --- |
+| Gatekeeper | A small server on your own Cloudflare account. Assistants connect to it instead of to Notion, and it hands each one only what its row allows. |
+| judwaa · Access | The Notion page where you set what each assistant gets, and see what it gets right now. |
+| Who sees what | The table on that page, one row per assistant. |
+| Trust level | **Basic** sees items for Any app. **Trusted** also sees items for Trusted apps. **Most trusted** sees everything in its sections. |
+| Can suggest changes | Ticked: the assistant may add proposals to an Inbox. |
 
 ## What's in this repo
 

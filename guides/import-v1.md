@@ -25,9 +25,9 @@ Use this when the person gives you a memory export (from `prompts/export.md`) or
 - **Type and subtype:** see the structure spec, section 7, and the tie-breakers in the Agent Operating Guide.
 - **Section:** Core for who the person is and how agents should work with them (Self and Guidance). Work for their working life. Personal for the rest.
 - **Lifespan:**
-  - Permanent: identity, values, rules.
-  - Living: current situation, projects, tastes and routines. Set Review every (days) between 30 and 365, by how fast the thing changes.
-  - Temporary: a single piece of work in progress or a dated plan. Expires on the end date, or 30 days from today.
+  - Rarely changes: identity, values, rules.
+  - Changes often: current situation, projects, tastes and routines. Set Review every (days) between 30 and 365, by how fast the thing changes.
+  - Ends on a date: a single piece of work in progress or a dated plan. Expires on the end date, or 30 days from today.
 - **Who can see it:**
   - Any app by default.
   - Trusted apps if it names people, employers, where they live or their plans.

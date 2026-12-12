@@ -249,6 +249,18 @@ function allowedLevels(policy) {
   return LEVELS.slice(0, policy.level + 1);
 }
 
+const LIFESPANS = ["Ends on a date", "Changes often", "Rarely changes"];
+const OLD_LIFESPANS = {
+  temporary: "Ends on a date", living: "Changes often", permanent: "Rarely changes",
+  "has an end date": "Ends on a date", "check regularly": "Changes often", fixed: "Rarely changes",
+};
+
+// Turns "Rarely changes", "changes often." or an old name such as "Living" into the current name, or null.
+export function normalizeLifespan(value) {
+  const v = String(value || "").trim().replace(/[.;,]+$/, "").toLowerCase();
+  return LIFESPANS.find((l) => l.toLowerCase() === v) || OLD_LIFESPANS[v] || null;
+}
+
 // Turns "Any app", "trusted apps." or an old name such as "Internal" into the current name, or null.
 export function normalizeLevel(value) {
   const v = String(value || "").trim().replace(/[.;,]+$/, "").toLowerCase();
@@ -322,7 +334,7 @@ function toolList(policy) {
     tools.push({
       name: "suggest_change",
       description:
-        "Adds a proposal to a judwaa Inbox. Nothing changes until the person approves it. Write the change in judwaa's format: for an Add, one line per field (Title, Summary, Lifespan, Review every (days) or Expires on, Who can see it, Domain, Source, Confidence, Details); for an Update, only the lines that change, such as 'New summary: ...', then 'Everything else unchanged.'; for a Retire, 'New status: Archived'. Who can see it is one of: Any app, Trusted apps, Most trusted apps.",
+        "Adds a proposal to a judwaa Inbox. Nothing changes until the person approves it. Write the change in judwaa's format: for an Add, one line per field (Title, Summary, Lifespan, Review every (days) or Expires on, Who can see it, Domain, Source, Confidence, Details); for an Update, only the lines that change, such as 'New summary: ...', then 'Everything else unchanged.'; for a Retire, 'New status: Archived'. Lifespan is one of: Ends on a date, Changes often, Rarely changes. Who can see it is one of: Any app, Trusted apps, Most trusted apps.",
       inputSchema: {
         type: "object",
         properties: {
@@ -544,8 +556,11 @@ export function parseChange(action, changeText) {
         props.Details = { rich_text: richText(value === "{}" ? "" : value) };
         break;
       case "lifespan":
-        if (!["Temporary", "Living", "Permanent"].includes(value)) return null;
-        props.Lifespan = { select: { name: value } };
+      {
+        const lifespan = normalizeLifespan(value);
+        if (!lifespan) return null;
+        props.Lifespan = { select: { name: lifespan } };
+      }
         break;
       case "who can see it": {
         const level = normalizeLevel(value);
