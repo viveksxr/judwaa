@@ -132,7 +132,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 | Contributor | Every other assistant. It reads judwaa and proposes what it learns, in its weekly harvest or during chats. |
 | Weekly harvest | A weekly run in each contributor, the day before the weekly check: it proposes what it learned about you that week. |
 | Weekly check | A weekly run by your setup app: files what you approved, merges proposals that say the same thing, archives what ended, asks "Still true?" about what may be out of date, and emails you a short list of what's waiting, only when something is. |
-| judwaa · Review | The one page where you decide: every waiting proposal and "Still true?" question as a row with Approve and Reject buttons, plus Approve all. Past decisions stay in each Inbox's History view. |
+| judwaa · Review | The one page where you decide: every waiting proposal and "Still true?" question as a row with Approve and Reject buttons. Past decisions stay in each Inbox's History view. |
 | Start Here | The page every assistant reads first. It explains these words to the assistants. |
 | Agent Operating Guide | The rules every assistant follows when it reads or suggests changes. |
 
