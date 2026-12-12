@@ -4,7 +4,7 @@ Use this when the person gives you a memory export (from `prompts/export.md`) or
 
 ## Before you start
 
-- Find **judwaa · Core** and read Start Here (for how much work detail goes in Work), the **Who sees what** table and the Agent Operating Guide.
+- Find **judwaa · Core** and read Start Here (for how much work detail goes in Work) and the Agent Operating Guide.
 - Open each section's **Active** view, and each Inbox's **To review** and **History** views, once, and keep what's there in mind. Don't run a query per line: on Notion's free plan, every connected app shares one query allowance.
 
 ## 1. Sort each line
@@ -23,7 +23,7 @@ Use this when the person gives you a memory export (from `prompts/export.md`) or
 **Keep everything else**, and decide for each:
 
 - **Type and subtype:** see the structure spec, section 7, and the tie-breakers in the Agent Operating Guide.
-- **Section:** Core only for Self and Guidance that every app may see. Otherwise Work or Personal.
+- **Section:** Core for who the person is and how agents should work with them (Self and Guidance). Work for their working life. Personal for the rest.
 - **Lifespan:**
   - Permanent: identity, values, rules.
   - Living: current situation, projects, tastes and routines. Set Review every (days) between 30 and 365, by how fast the thing changes.

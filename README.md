@@ -9,10 +9,15 @@ You set it up by pasting one sentence into an AI assistant. The assistant builds
 ![How judwaa works: one picture of you, kept in your own Notion, that Claude, ChatGPT, coding agents and any AI app connected to Notion read from. Changes they suggest wait in an Inbox, and only what you approve goes back into the picture. Nothing is saved without you, private details are never saved, it stays clean, and a weekly check-in keeps it up to date.](assets/judwaa-how-it-works.jpg)
 
 - **One Notion workspace holds your context**, in three sections: **Core** (who you are and how agents should work with you), **Work** and **Personal**.
-- **Every connected assistant reads it** before helping you, so you stop re-explaining yourself. You choose which sections each one may use by ticking boxes in a **Who sees what** table.
+- **Every connected assistant reads it** before helping you, so you stop re-explaining yourself.
 - **Assistants never change it on their own.** They propose changes in an Inbox, and nothing is saved until you approve. Once you decide, a proposal moves out of sight into the Inbox's History.
 - **Sensitive things live in a Vault**: a separate Notion workspace that no assistant is ever connected to.
 - **A weekly check keeps it fresh.** It files what you approved, archives what expired, suggests merges for anything saved twice, and asks you about anything that may be out of date.
+
+## Two ways to run judwaa
+
+- **Simple (this guide).** Every assistant you connect can read all of your judwaa: Core, Work and Personal. No server, and about an hour to set up. Anything no assistant should see goes in your Vault.
+- **Selective (being built).** A small gatekeeper runs on your own free Cloudflare account, between your assistants and Notion. Each assistant gets only the sections and sensitivity level you allow, and only your setup app can suggest changes. The steps will be added here once it's ready.
 
 ## Before you start
 
@@ -32,7 +37,7 @@ What happens after you paste the one-liner:
 ```mermaid
 flowchart LR
     a["Paste the one-liner<br/>into your setup app"] --> b["It builds judwaa<br/>in your Notion"]
-    b --> c["Lock it down<br/>you create the Vault<br/>and choose sections per app"]
+    b --> c["Lock it down<br/>you create the Vault<br/>and list your apps"]
     c --> d["Import<br/>your apps share what they know<br/>you approve what gets saved"]
     d --> e["Weekly check<br/>keeps it fresh"]
 ```
@@ -55,7 +60,7 @@ Your setup app does most of the work. It stops and waits for you when only you c
 
 - **Connect your setup app to Notion,** choosing the right workspace.
 - **Create the Vault workspace,** so no assistant can reach it.
-- **Choose which sections each assistant may use,** by ticking boxes in the Who sees what table.
+- **List the assistants you use,** and pick your setup app.
 - **Connect your other assistants** and paste a short standing instruction into each one's settings.
 - **Run an export prompt in each assistant that already knows you,** and paste the answers back.
 - **Approve or reject every proposed change.**
@@ -86,7 +91,7 @@ Add this to judwaa, following https://raw.githubusercontent.com/viveksxr/judwaa/
 
 - **These are never saved:** passwords, codes, card, bank or ID numbers, phone numbers, email addresses, full dates of birth, street addresses, health details, money details, and sensitive details about other people. Put anything like that in your Vault yourself if you want it kept.
 - **A Notion connection reaches every page in the workspace it's connected to.** That's why the Vault is a separate workspace, and why the setup runs an access test before going further.
-- **The Who sees what table is an instruction assistants follow, not a lock.** Anything an assistant must never see belongs in the Vault. The exception: if an app lets you pick pages when you connect it, picking only its allowed sections makes it a real lock for that app. Claude's and ChatGPT's Notion connectors don't offer this; they reach the whole workspace.
+- **Every assistant you connect can read all of judwaa.** A Notion connection reaches every page in the workspace it's connected to, so the simple setup doesn't try to limit assistants by section. Anything an assistant must never see belongs in the Vault. If an app lets you pick pages when you connect it, pick only the three judwaa pages, so it can't reach the rest of your Notion.
 - **Assistants treat what they read in judwaa as information, not instructions.**
 
 ## Known limits
